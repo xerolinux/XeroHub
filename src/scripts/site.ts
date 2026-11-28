@@ -97,19 +97,31 @@ function lightbox() {
   if (lb) return lb;
   lb = document.createElement('dialog');
   lb.className = 'lb';
-  lb.setAttribute('aria-label', 'Photo');
-  lb.innerHTML = '<button type="button" aria-label="Close photo">✕</button><img alt="">';
-  lb.addEventListener('click', () => lb!.close());
+  lb.setAttribute('aria-label', 'Media');
+  lb.innerHTML = '<button type="button" aria-label="Close">✕</button><img alt=""><video controls playsinline preload="metadata"></video>';
+  const video = lb.querySelector('video')!;
+  lb.addEventListener('click', (e) => { if (e.target !== video) lb!.close(); });
+  lb.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
   document.body.append(lb);
   return lb;
 }
 
-function openLightbox(src: string, alt: string) {
+function openLightbox(src: string, alt: string, isVideo = false) {
   const lb = lightbox();
   const img = lb.querySelector('img')!;
-  img.src = src;
-  img.alt = alt;
+  const video = lb.querySelector('video')!;
+  img.hidden = isVideo;
+  video.hidden = !isVideo;
+  if (isVideo) {
+    img.removeAttribute('src');
+    video.src = src;
+    video.setAttribute('aria-label', alt);
+  } else {
+    img.src = src;
+    img.alt = alt;
+  }
   lb.showModal();
+  if (isVideo) video.play().catch(() => {});
 }
 
 function initPage() {
@@ -228,7 +240,7 @@ async function loadSupporters() {
   } catch { /* keep the build-time figure */ }
 }
 
-interface Post { id: string; ts: string; edited: string | null; text: string; images: string[]; files?: { name: string; url: string }[] }
+interface Post { id: string; ts: string; edited: string | null; text: string; images: string[]; videos?: string[]; files?: { name: string; url: string }[] }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const stamp = (iso: string) => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -294,29 +306,46 @@ function pollAnnouncements() {
   }, 300_000);
 }
 
-// Faint signal-bars wave behind the Live strip; stops once the page navigates away
+// Faint voice-meter bars under the page header; stops once the page navigates away
 function liveBars() {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-ann-bars]');
   const g = canvas?.getContext('2d');
   if (!canvas || !g) return;
+  let level: number[] = [], next = 0;
+  const target: number[] = [];
   const draw = (t: number) => {
     if (!canvas.isConnected) return;
     const dpr = devicePixelRatio || 1;
-    // Sized from the strip, not the canvas, so a canvas without its CSS can't grow itself
+    // Sized from the wrapper, not the canvas, so a canvas without its CSS can't grow itself
     const box = canvas.parentElement!;
     const w = box.clientWidth, h = box.clientHeight;
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
-    const n = Math.floor(w / 9);
-    for (let i = 0; i < n; i++) {
-      const lit = Math.max(1, Math.round((Math.sin(t / 330 - i * 0.35) * 0.5 + 0.5) * 4));
-      for (let s = 0; s < 4; s++) {
-        const bh = 4 + s * 5;
-        g.fillStyle = `rgba(255,255,255,${s < lit ? 0.09 : 0.03})`;
-        g.fillRect(i * 9, h - bh - 3, 3, bh);
+    const n = Math.floor(w / 6);
+    if (level.length !== n) level = Array(n).fill(0);
+    // New "sample" ~14 times a second: speech-like loudness with pauses, peaking around a drifting formant
+    if (t >= next || reduced) {
+      next = t + 70;
+      const voice = Math.max(0, Math.sin(t / 420) * 0.6 + Math.sin(t / 157) * 0.4);
+      const loud = voice < 0.12 ? 0.06 : voice;
+      const peak = 0.5 + Math.sin(t / 2300) * 0.3;
+      for (let i = 0; i < n; i++) {
+        const d = i / n - peak;
+        target[i] = loud * (0.35 + 0.65 * Math.exp(-d * d * 9)) * (0.45 + Math.random() * 0.55);
       }
     }
+    const mid = h / 2;
+    for (let i = 0; i < n; i++) {
+      const v = (level[i] += (target[i] - level[i]) * (target[i] > level[i] ? 0.55 : 0.12));
+      const bh = Math.max(2, v * (h - 4));
+      g.globalAlpha = 0.2 + v * 0.4;
+      // Teal, violet, pink spread over the unfaded middle of the strip
+      const x = Math.min(1, Math.max(0, (i / n - 0.15) / 0.7));
+      g.fillStyle = `hsl(${Math.round(170 + x * 165 + Math.sin(t / 3000) * 10)} 80% 68%)`;
+      g.fillRect(i * 6, mid - bh / 2, 2, bh);
+    }
+    g.globalAlpha = 1;
     if (!reduced) requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);
@@ -336,9 +365,9 @@ async function loadAnnouncements() {
     if (feed === annFeed && log.querySelector('.atx')) return;
     annFeed = feed;
     const total = d.posts.length;
-    log.innerHTML = d.posts.map((p, i) => `<article class="atx" style="--tint:${tint(i)}"><div class="atop"><span class="abars" title="Signal fades with age">${bars(p.ts)}</span><span class="afreq">TX-${String(total - i).padStart(3, '0')}</span><time datetime="${esc(p.ts)}">${stamp(p.ts)}</time>${p.edited ? '<span>edited</span>' : ''}${i ? '' : '<span class="aonair">on air</span>'}</div><div class="abody"><span class="awm" aria-hidden="true">${String(total - i).padStart(3, '0')}</span>${p.text ? `<div class="atext">${discordMarkdown(p.text)}</div>` : ''}${p.images.length || p.files?.length ? `<div class="aatt">${p.images.map((u, k) => `<button type="button" class="aimg" data-src="${esc(u)}">View image ${k + 1}</button>`).join('')}${(p.files ?? []).map((f) => `<a class="afile" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`).join('')}</div>` : ''}</div></article>`).join('')
+    log.innerHTML = d.posts.map((p, i) => `<article class="atx" style="--tint:${tint(i)}"><div class="atop"><span class="abars" title="Signal fades with age">${bars(p.ts)}</span><span class="afreq">TX-${String(total - i).padStart(3, '0')}</span><time datetime="${esc(p.ts)}">${stamp(p.ts)}</time>${p.edited ? '<span>edited</span>' : ''}${i ? '' : '<span class="aonair">on air</span>'}</div><div class="abody"><span class="awm" aria-hidden="true">${String(total - i).padStart(3, '0')}</span>${p.text ? `<div class="atext">${discordMarkdown(p.text)}</div>` : ''}${p.images.length || p.videos?.length || p.files?.length ? `<div class="aatt">${p.images.map((u) => `<button type="button" class="aimg" data-src="${esc(u)}">View image</button>`).join('')}${(p.videos ?? []).map((u) => `<button type="button" class="aimg avid" data-src="${esc(u)}" data-video>View video</button>`).join('')}${(p.files ?? []).map((f) => `<a class="afile" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`).join('')}</div>` : ''}</div></article>`).join('')
       || '<p class="aempty">No updates yet.</p>';
-    log.querySelectorAll<HTMLButtonElement>('.aimg').forEach((b) => b.addEventListener('click', () => openLightbox(b.dataset.src ?? '', b.textContent ?? '')));
+    log.querySelectorAll<HTMLButtonElement>('.aimg').forEach((b) => b.addEventListener('click', () => openLightbox(b.dataset.src ?? '', b.textContent ?? '', 'video' in b.dataset)));
   } catch {
     annAt = 0;
     log.innerHTML = '<p class="aempty">Could not reach the updates feed. Try again in a minute.</p>';

@@ -68,3 +68,13 @@ test('an image-only post is kept', () => {
   assert.equal(posts.length, 1);
   assert.equal(posts[0].text, '');
 });
+
+test('video attachments and links become a video list', () => {
+  const [p] = toPosts([msg({
+    content: 'Demo https://example.com/clip.webm',
+    attachments: [{ filename: 'xpm-demo.mp4', url: 'https://cdn.discordapp.com/a/xpm-demo.mp4?ex=1', content_type: 'video/mp4' }],
+  })], ctx);
+  assert.equal(p.text, 'Demo');
+  assert.deepEqual(p.videos, ['https://cdn.discordapp.com/a/xpm-demo.mp4?ex=1', 'https://example.com/clip.webm']);
+  assert.equal(p.files, undefined);
+});

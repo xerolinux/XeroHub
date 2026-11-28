@@ -3,6 +3,7 @@
 // Plain messages only: replies to people (type 19) and system notices stay on Discord.
 const POST_TYPE = 0;
 const IMAGE_URL = /https?:\/\/\S+\.(?:png|jpe?g|gif|webp|avif)(?:\?\S*)?/gi;
+const VIDEO_URL = /https?:\/\/\S+\.(?:mp4|webm|mov)(?:\?\S*)?/gi;
 
 const utc = (unix) => `${new Date(unix * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
@@ -28,15 +29,16 @@ export function toPosts(messages, ctx) {
   const posts = [];
   for (const m of messages) {
     if (m.type !== POST_TYPE || !ctx.authors.has(m.author?.id)) continue;
-    const linked = (m.content ?? '').match(IMAGE_URL) ?? [];
-    const text = cleanText((m.content ?? '').replace(IMAGE_URL, ''), m.mentions ?? [], ctx);
+    const content = m.content ?? '';
+    const text = cleanText(content.replace(IMAGE_URL, '').replace(VIDEO_URL, ''), m.mentions ?? [], ctx);
     const attached = m.attachments ?? [];
-    const isImage = (a) => a.content_type?.startsWith('image/');
+    const kind = (a) => a.content_type?.split('/')[0];
 
-    const images = [...attached.filter(isImage).map((a) => a.url), ...linked];
-    const files = attached.filter((a) => !isImage(a)).map((a) => ({ name: a.filename, url: a.url }));
-    if (!text && !images.length && !files.length) continue;
-    posts.push({ id: m.id, ts: m.timestamp, edited: m.edited_timestamp, text, images, ...(files.length && { files }) });
+    const images = [...attached.filter((a) => kind(a) === 'image').map((a) => a.url), ...(content.match(IMAGE_URL) ?? [])];
+    const videos = [...attached.filter((a) => kind(a) === 'video').map((a) => a.url), ...(content.match(VIDEO_URL) ?? [])];
+    const files = attached.filter((a) => !['image', 'video'].includes(kind(a))).map((a) => ({ name: a.filename, url: a.url }));
+    if (!text && !images.length && !videos.length && !files.length) continue;
+    posts.push({ id: m.id, ts: m.timestamp, edited: m.edited_timestamp, text, images, ...(videos.length && { videos }), ...(files.length && { files }) });
   }
   return posts;
 }
