@@ -1,6 +1,6 @@
 import { STACKED } from './layout';
 import { applyTheme, currentTheme } from './theme';
-import { setStaffToken, staffToken } from './staff';
+import { initStaffPopup, setStaffToken, staffToken } from './staff';
 import { DL_API } from '../config';
 import './picker';
 import { initFestive } from './festive';
@@ -215,6 +215,7 @@ function initPage() {
   loadStats();
   applyStaff();
   checkStaff();
+  initStaffPopup();
   void loadSupporters();
   void loadAnnouncements();
   pollAnnouncements();
