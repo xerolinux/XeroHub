@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 :root{--blur:blur(16px) saturate(150%);color-scheme:dark}
 html{background:color-mix(in srgb,var(--c2) 15%,var(--bg))}
 html,body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif}
@@ -13,75 +12,90 @@ html,body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif}
 .dk[aria-pressed="true"]{border-color:var(--accentL)}
 .themebtn{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text2)}
 .fescanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.6}
-:root:not([data-festive="christmas"]):not([data-festive="valentines"]):not([data-festive="st-patricks"]) .fescanvas{display:none}
+:root:not([data-festive="christmas"]):not([data-festive="valentines"]):not([data-festive="st-patricks"]):not([data-festive="greek-independence"]):not([data-festive="lebanese-independence"]):not([data-festive="independence-day"]):not([data-festive="new-year"]) .fescanvas{display:none}
+:root[data-festive="greek-independence"] .fescanvas,:root[data-festive="lebanese-independence"] .fescanvas,:root[data-festive="independence-day"] .fescanvas,:root[data-festive="new-year"] .fescanvas{opacity:.85}
 .fesbtn{display:inline-flex;align-items:center;justify-content:center;padding:0 9px}
 .fesbtn[aria-pressed="true"]{color:var(--accentL);border-color:var(--accentL)}
 .fxc{flex:1 1 0;min-width:0;height:46px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none;order:0}
 .fxc>svg{height:46px;width:auto;flex:none}
-.fxc>.fxsanta{position:absolute;left:-260px;top:0;z-index:1;animation:fxfly 22s linear infinite}
-.fxc>.fxtree{position:absolute;bottom:0;height:44px;width:auto}.fxc>.fxtree.l{left:4%}.fxc>.fxtree.r{right:4%;height:36px}.fxc>.fxdrift{position:absolute;left:0;right:0;bottom:0;width:100%;height:5px}
-.fxorn{animation:fxtwk 1.6s ease-in-out infinite}.fxstar{transform-box:fill-box;transform-origin:center;animation:fxstar 2s ease-in-out infinite alternate}
+.fxc>.fxgreet{position:relative;z-index:1;width:100%;height:auto;max-height:48px}
+.fxc>.fxfl{position:absolute;width:calc(8px*var(--k));height:calc(8px*var(--k));opacity:.75}.fxfl svg{display:block;width:100%;height:100%}
 .fxlights{position:absolute;left:16px;right:16px;top:-15px;height:16px;z-index:8;pointer-events:none}.fxlights .fxwire{position:absolute;left:0;top:0;width:100%;height:12px}.fxlights i{position:absolute;top:5px;width:5px;height:8px;margin-left:-2.5px;border-radius:45% 45% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 5px var(--c),0 0 10px var(--c);animation:fxbulb 2.4s ease-in-out infinite}
-.fxc>.fxfwk{position:absolute;bottom:0;z-index:0;overflow:visible}.fxrocket{opacity:0;animation:fxrocket 3.2s linear infinite}.fxexpl{opacity:0;transform-origin:25px 16px;animation:fxexpl 3.2s ease-out infinite}
-.fxdeer{animation:fxbob .9s ease-in-out infinite alternate}.fxlegf,.fxlegb{transform-box:fill-box;transform-origin:top center;animation:fxleg .45s ease-in-out infinite alternate}.fxlegb{animation-direction:alternate-reverse}.fxnose{animation:fxpulse 1.2s ease-in-out infinite alternate}.fxtrail{animation:fxtwk 1s steps(2) infinite}
-.fxflagwrap{position:relative;z-index:1;display:flex;align-items:flex-start;height:46px}
-.fxpole{position:relative;width:3px;height:43px;margin-top:3px;background:linear-gradient(90deg,#9aa1ad,#e4e7ec,#9aa1ad);border-radius:2px}.fxpole b{position:absolute;left:-2.5px;top:-2px;width:8px;height:8px;border-radius:50%;background:#f5c451}
-.fxflag{display:flex;margin-top:5px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.fxflag i{display:block;width:5px;height:34px;background-size:60px 34px;animation:fxwave 1.3s ease-in-out infinite alternate}
-.fxbat{animation:fxbat 7.2s ease-in-out infinite}
-.fxwing{transform-box:fill-box;transform-origin:center;animation:fxflap .22s ease-in-out infinite alternate}
-.fxbeat{animation:fxheart 1.4s ease-in-out infinite}.fxrise{transform-box:fill-box;animation:fxrise 3.6s ease-out infinite}
-.fxcoin{animation:fxglint 1.6s ease-in-out infinite}
-.fxc>.fxegg{position:absolute;bottom:1px;width:10px;height:13px;z-index:1}.fxc>.fxgrass{position:absolute;left:0;right:0;bottom:0;width:100%;height:12px}
-.fxhopper{position:absolute;bottom:4px;left:-50px;width:40px;height:40px;animation:fxfly 16s linear infinite}.fxbunny{width:40px;height:40px;animation:fxhop .45s ease-in-out infinite alternate}
-.fxspin{animation:fxrot 40s linear infinite}
-.fxfan{animation:fxfan 3s ease-in-out infinite alternate}
-.fxc>.fxground{position:absolute;left:0;right:0;bottom:0;width:100%;height:9px}.fxc>.fxhay{position:absolute;left:2%;bottom:3px;height:30px;width:50px}
-.fxc>.fxroast,.fxc>.fxplatter,.fxc>.fxpoof{position:absolute;right:4%;bottom:0;height:46px;width:96px;z-index:1}.fxc>.fxroast{z-index:2;transform-origin:50% 85%;animation:fxbird 16s ease-in-out infinite}.fxc>.fxpoof{z-index:4;animation:fxpoof 16s ease-out infinite}.fxsteam{animation:fxsteam 2.7s ease-out infinite}
-.fxstrut{position:absolute;bottom:3px;left:14%;width:52px;height:40px;z-index:3;transform-origin:bottom center;animation:fxstrut 16s linear infinite}.fxstrut svg{width:100%;height:100%;display:block}
-.fxstep{transform-box:fill-box;transform-origin:top center;animation:fxleg .5s ease-in-out infinite alternate}.fxstep.b{animation-direction:alternate-reverse}.fxgobble{animation:fxgob .7s ease-in-out infinite alternate}
-.fxny{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:46px}.fxglasses{height:46px;width:44px}.fxclinks{opacity:0;transform-box:fill-box;transform-origin:center;animation:fxclinks 3s ease-in-out infinite}
-.fxyear{font-family:'Chakra Petch',sans-serif;font-size:30px;line-height:1;background:linear-gradient(90deg,#d4af37,#fff3c4,#d4af37) 0 0/200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxshine 3s linear infinite}
-.fxclinkL{animation:fxclinkL 3s ease-in-out infinite}.fxclinkR{animation:fxclinkR 3s ease-in-out infinite}.fxbub{transform-box:fill-box;animation:fxrise 1.8s ease-out infinite}
-.fxswing{animation:fxswing 3.2s ease-in-out infinite alternate}.fxcrack{animation:fxtwk 1.1s steps(2) infinite}
 .fxfoot{position:absolute;right:28px;top:-25px;width:110px;height:30px;pointer-events:none;z-index:7}.fxfoot svg{width:100%;height:100%;display:block}
 .fxfoot .flame,.fxc .flame{transform-box:fill-box;transform-origin:bottom center;animation:fxflick 1.1s ease-in-out infinite alternate}
 .fxglow{animation:fxflick2 1.3s ease-in-out infinite alternate}
 .fxtw{animation:fxtwk 2s ease-in-out infinite}
 .htitle{position:relative}.fxhat{position:absolute;pointer-events:none;z-index:2;transform:rotate(-14deg);transform-origin:bottom center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.fxhat svg{display:block;width:100%;height:auto}
+.fxc:has(>.fxlock),.fxc:has(>.fxparty){container-type:inline-size}
+.fxdisco{overflow:visible}.fxdisco::before{content:"";position:absolute;left:calc(50% - .5px);bottom:100%;width:1px;height:60px;background:linear-gradient(transparent,#c9ccd6)}
+.fxc:has(>.fxxmas){container-type:inline-size}
+.fxxmas{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2cqi,16px);height:46px;white-space:nowrap}
+.fxxtree{display:block;flex:none;height:clamp(28px,10cqi,44px);width:auto}
+.fxbulbs{align-self:center;display:flex;font:700 clamp(14px,5.4cqi,30px)/1 'Chakra Petch',sans-serif;letter-spacing:.04em}
+.fxbulbs i{width:.35em}
+.fxbulbs b{animation:fxbulbs 2.4s steps(1) infinite}
+.fxgrotto{container-type:size;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.fxcreche{position:relative;width:100%;height:100%}
+.fxcreche .fxcstar{position:absolute;left:50%;bottom:88%;width:46%;height:auto;transform:translateX(-50%);overflow:visible}
+.fxcreche img{display:block;width:100%;height:100%;object-fit:contain}
+.fxcsnow circle{animation:fxcflake 6s linear infinite;opacity:.9}
+.fxcreche .fxcarc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,214,140,.55))}
+.fxnstar{transform-origin:60px 15px;animation:fxnstar 3s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff6c8)}
+.fxparty{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;white-space:nowrap}
+.fxmark{position:relative;display:inline-block;transform:rotate(-2deg);font:400 clamp(15px,5.6cqi,31px)/1.1 'Permanent Marker',cursive;color:#fbfbff;animation:fxglow 3.2s ease-in-out infinite,fxflick 7s steps(1) infinite}
+.fxmark em{font-style:normal;color:#eaffff;text-shadow:0 0 2px #fff,0 0 6px #3ad4ff,0 0 12px rgba(58,212,255,.45)}
+.fxmark svg{position:absolute;left:-4%;bottom:-.42em;width:108%;height:.45em;stroke:var(--c3L);filter:drop-shadow(0 0 4px var(--c3L))}
+.fxdood{position:absolute;font:normal .62em/1 sans-serif;color:#ffe066;text-shadow:0 0 8px rgba(255,224,102,.7)}.fxdood.a{left:-.9em;top:-.25em}.fxdood.b{right:-.95em;bottom:-.1em}
+.fxled{position:absolute;left:20px;right:20px;top:-4px;height:8px;z-index:8;pointer-events:none;background:linear-gradient(90deg,#ff3b5c,#ffb020,#ffe94a,#3dff8a,#3ad4ff,#6b6bff,#e14cff,#ff3b5c) 0 0/360px 100% repeat-x;-webkit-mask:radial-gradient(circle at 7px 50%,#000 2.4px,transparent 3.2px) 0 0/14px 100% repeat-x;mask:radial-gradient(circle at 7px 50%,#000 2.4px,transparent 3.2px) 0 0/14px 100% repeat-x;filter:drop-shadow(0 0 3px rgba(255,255,255,.55)) drop-shadow(0 0 6px rgba(255,120,220,.45));animation:fxchase 6s linear infinite}
+.fxpop{position:fixed;bottom:14px;width:46px;height:46px;z-index:8;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}.fxpop svg{display:block;width:100%;height:100%}
+.fxpop.l{left:14px}.fxpop.r{right:14px;transform:scaleX(-1)}
+.fxpop.go{animation:fxkick .45s ease-out}.fxpop.r.go{animation-name:fxkickr}
+@media (max-width:600px){.fxpop{width:34px;height:34px;bottom:72px}}
+.hdr:has(>.fxhang){z-index:4 !important}
+.fxhang{position:absolute;left:0;right:0;top:100%;height:0;z-index:7;pointer-events:none}
+.fxhang i{position:absolute;top:-2px;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:fxdangle2 3.6s ease-in-out infinite alternate}
+.fxhang i::before{content:"";width:1px;height:var(--len);background:linear-gradient(rgba(230,230,240,.15),rgba(230,230,240,.7))}
+.fxhang svg{width:calc(var(--sz)*1.45);height:calc(var(--sz)*1.45);margin-top:-1px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+@media (max-width:1023px){.fxhang i{--len:14px !important}.fxhang svg{width:var(--sz);height:var(--sz)}}
+.fxspecks{position:fixed;inset:-40%;z-index:3;pointer-events:none;animation:fxrot 120s linear infinite}
+.fxspecks i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;box-shadow:0 0 6px currentColor;animation:fxtwk 3.4s ease-in-out infinite}
+.fxlock{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.fxlflag{flex:none;display:flex;align-items:flex-start;height:44px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.fxlflag .fxpole{position:relative;width:3px;height:44px;border-radius:2px;background:linear-gradient(90deg,#5d6170,#e9ebf0 45%,#a7abb7 60%,#4c505d)}
+.fxlflag .fxpole::before{content:"";position:absolute;left:-2.5px;top:-3px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8de,#e6c370 45%,#8a6420)}
+.fxlflag canvas{display:block;width:58px;aspect-ratio:16/13.4;margin:2px 0 0 -1px}
+.fxseal{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}.fxseal[hidden]{display:none}.htitle.fxtop{align-items:flex-start}.htitle.fxtop .archlogo{align-self:flex-start;margin-top:4px}.fxseal svg{display:block;width:100%;height:100%}
+.fxlt{display:flex;flex-direction:column;gap:5px;line-height:1;white-space:nowrap}
+.fxlt small{display:flex;align-items:center;gap:7px;font:500 8.5px 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#e2cc8f}
+.fxlt small i{width:20px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--n1) 0 33%,var(--n2) 33% 66%,var(--n3) 66%)}
+.fxlt b{font:700 24px/1 'Cinzel',serif;letter-spacing:.05em;color:transparent;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 160% 0/260% 100% no-repeat,linear-gradient(180deg,#fff8e3 0%,#f0d38b 52%,#b8892c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(0,0,0,.65));animation:fxglint 7s ease-in-out infinite}
+@container (max-width:320px){.fxlock{gap:6px}.fxlflag,.fxlflag .fxpole{height:28px}.fxlflag canvas{width:34px}.fxlt{gap:3px}.fxlt small{font-size:6px;letter-spacing:.14em}.fxlt small i{display:none}.fxlt b{font-size:12.5px;letter-spacing:.02em}}
+.fxaccent{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;z-index:7;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,transparent,var(--n1) 18%,var(--n2) 50%,var(--n3) 82%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--n1) 60%,transparent)}
+.fxaura{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--n1) 14%,transparent),transparent 70%),radial-gradient(60% 45% at 100% 100%,color-mix(in srgb,var(--n3) 12%,transparent),transparent 70%)}
+.fxseal svg{display:block;width:100%;height:100%}
+.fxringtxt{transform-origin:50px 50px;animation:fxrot 90s linear infinite}
 .fxcorner{position:absolute;top:0;left:0;width:56px;height:56px;pointer-events:none;z-index:7}.fxcorner svg{width:100%;height:100%;display:block}
-.fxcorner-new-year,.fxcorner-valentines,.fxcorner-thanksgiving{top:-12px;left:-12px;width:64px;height:64px}
-.fxcorner-independence-day{left:auto;right:28px;width:84px;height:46px}
+.fxcorner-valentines,.fxcorner-thanksgiving{top:-12px;left:-12px;width:64px;height:64px}
 .fxcap{position:absolute;left:12px;right:12px;top:-13px;height:18px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Cpath d='M0 16V11Q4 5 10 8Q15 2 22 6Q28 1 35 6Q41 3 46 8Q53 2 58 7Q61 5 64 9V16Z' fill='%23f4f8ff'/%3E%3Cpath d='M0 15Q16 12 32 14T64 14V16H0Z' fill='%23c9dcf2'/%3E%3C/svg%3E") repeat-x 0 0/64px 18px;transform-origin:bottom;animation:fxgrow 60s ease-out forwards;filter:drop-shadow(0 -1px 2px rgba(255,255,255,.25))}
 .fxfrost{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;box-shadow:inset 0 0 26px rgba(190,225,255,.2),inset 0 0 2px rgba(220,240,255,.45)}
-.fxice{position:absolute;left:20px;right:20px;top:100%;height:calc(max(12px,calc(1.8*var(--qh))) - 3px);max-height:30px;margin-top:-1px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f2faff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23a9d6ff' stop-opacity='.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H240V2.5Q120 4 0 2.5Z' fill='%23eaf6ff' opacity='.8'/%3E%3Cpath d='M4 0l3.0 7l3.0 -7zM24 0l2.0 5l2.0 -5zM30 0l3.0 16l3.0 -16zM38 0l2.5 5l2.5 -5zM45 0l3.5 12l3.5 -12zM54 0l2.5 5l2.5 -5zM73 0l2.0 28l2.0 -28zM79 0l2.5 22l2.5 -22zM86 0l3.5 5l3.5 -5zM98 0l2.0 16l2.0 -16zM107 0l3.0 12l3.0 -12zM118 0l2.0 16l2.0 -16zM131 0l2.5 5l2.5 -5zM141 0l3.0 5l3.0 -5zM149 0l2.0 16l2.0 -16zM158 0l3.5 22l3.5 -22zM179 0l3.0 12l3.0 -12zM199 0l3.0 9l3.0 -9zM210 0l2.5 22l2.5 -22zM220 0l2.0 16l2.0 -16z' fill='url(%23i)'/%3E%3C/svg%3E") repeat-x 0 0/auto 100%;animation:fxglint 5s ease-in-out infinite}
 .fxtoran{position:absolute;left:24px;right:24px;top:100%;height:24px;z-index:7;pointer-events:none;background-repeat:repeat-x;background-size:48px 24px}
 .fxspiderwrap{position:absolute;top:100%;left:calc(41.67% - 9px);width:18px;height:72px;z-index:7;pointer-events:none;transform-origin:top;animation:fxdangle 6s ease-in-out infinite alternate}.fxspiderwrap svg{width:100%;height:100%}
 .fxlan{position:fixed;inset:0 0 auto;z-index:3;pointer-events:none}.fxlan .lan{position:absolute;top:0;width:clamp(26px,2.4vw,40px);transform-origin:top center;animation:fxswing 4s ease-in-out infinite alternate}.fxlan .lan:first-child{left:max(2px,.3vw)}.fxlan .lan:last-child{right:max(2px,.3vw);animation-delay:-2s}
 @media (max-width:1023px){.fxspiderwrap{display:none}}
 @media (max-width:700px){.fxlan{display:none}}
-@keyframes fxfly{0%{left:-260px}75%,100%{left:100%}}
-@keyframes fxbob{to{transform:translateY(-2px)}}
-@keyframes fxpulse{to{opacity:.55}}@keyframes fxtwk{50%{opacity:.25}}
-@keyframes fxwave{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
-@keyframes fxrocket{0%{opacity:1;stroke-dashoffset:28}26%{opacity:1;stroke-dashoffset:0}32%,100%{opacity:0;stroke-dashoffset:0}}
-@keyframes fxexpl{0%,27%{opacity:0;transform:scale(.1)}31%{opacity:1}62%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1.08) translateY(3px)}}
-@keyframes fxbulb{50%{opacity:.35;box-shadow:none}}@keyframes fxstar{from{transform:scale(.9);filter:drop-shadow(0 0 1px #ffd95e)}to{transform:scale(1.1);filter:drop-shadow(0 0 4px #ffd95e)}}
-@keyframes fxsteam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
-@keyframes fxstrut{0%{left:14%;opacity:0;transform:scale(1)}4%{opacity:1}57%{left:calc(96% - 76px);opacity:1;transform:scale(1)}61%,100%{left:calc(96% - 76px);opacity:0;transform:scale(.5)}}
-@keyframes fxbird{0%,60%{opacity:0;transform:scale(.7)}66%{opacity:1;transform:scale(1)}91%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-@keyframes fxpoof{0%,56%{opacity:0;transform:scale(.3)}61%{opacity:1;transform:scale(1)}69%,100%{opacity:0;transform:scale(1.35)}}
-@keyframes fxleg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes fxclinks{0%,68%,90%,100%{opacity:0;transform:scale(.4)}76%{opacity:1;transform:scale(1.2)}}
-@keyframes fxbat{0%,100%{transform:translate(-48px,-6px) scale(.9)}25%{transform:translate(-8px,-16px) scale(1)}50%{transform:translate(46px,-4px) scale(.85)}75%{transform:translate(10px,15px) scale(1.05)}}
-@keyframes fxflap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
-@keyframes fxheart{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}28%{transform:scale(1.05)}}
-@keyframes fxrise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
-@keyframes fxglint{50%{filter:brightness(1.4)}}
-@keyframes fxhop{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes fxtwk{50%{opacity:.25}}
+@keyframes fxbulbs{0%{color:#ff4d5e;text-shadow:0 0 10px #ff4d5e}25%{color:#ffd95e;text-shadow:0 0 10px #ffd95e}50%{color:#35c27a;text-shadow:0 0 10px #35c27a}75%{color:#5ec8ff;text-shadow:0 0 10px #5ec8ff}}
+@keyframes fxcflake{from{transform:translateY(-14px);opacity:0}15%{opacity:.9}85%{opacity:.9}to{transform:translateY(26px);opacity:0}}
+@keyframes fxnstar{50%{transform:scale(1.12);opacity:.85}}
+@keyframes fxglow{0%,100%{text-shadow:0 0 2px rgba(255,255,255,.7),0 0 6px rgba(255,95,174,.55),0 0 12px rgba(255,95,174,.3)}50%{text-shadow:0 0 2px #fff,0 0 8px rgba(255,95,174,.85),0 0 18px rgba(255,95,174,.5)}}
+@keyframes fxflick{0%,90%,93%,100%{opacity:1}91.5%{opacity:.65}}
+@keyframes fxchase{to{background-position:360px 0}}
+@keyframes fxkick{30%{transform:translate(-3px,4px) rotate(-8deg)}}
+@keyframes fxkickr{30%{transform:scaleX(-1) translate(-3px,4px) rotate(-8deg)}}
+@keyframes fxdangle2{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes fxglint{0%,55%{background-position:160% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
 @keyframes fxrot{to{transform:rotate(360deg)}}
-@keyframes fxfan{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes fxgob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-@keyframes fxshine{to{background-position:200% 0}}
-@keyframes fxclinkL{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(7deg)}}@keyframes fxclinkR{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(-7deg)}}
+@keyframes fxbulb{50%{opacity:.35;box-shadow:none}}
 @keyframes fxswing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes fxflick{from{transform:scale(.85,.9);opacity:.8}to{transform:scale(1.05,1.1);opacity:1}}@keyframes fxflick2{from{opacity:.6}to{opacity:1}}
 @keyframes fxgrow{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
@@ -456,7 +470,6 @@ section:has(>.term:not([hidden]))>:not(.term):not([data-winbar]):not(.ring):not(
   .ctas{gap:6px}
   .ghl{display:none}
   [data-btnrow]>*{flex:1 1 auto}
-
   .ctas a,.ctas button{padding-left:9px !important;padding-right:9px !important;font-size:14px !important;gap:6px}
   .slg{grid-template-columns:minmax(0,1fr)}
   .cap{display:none}
@@ -464,7 +477,7 @@ section:has(>.term:not([hidden]))>:not(.term):not([data-winbar]):not(.ring):not(
   .ti{width:100%}
   .ftr{grid-template-columns:1fr;justify-items:center;text-align:center}.ftr>:last-child{justify-self:center}
 }
-@media (prefers-reduced-motion:reduce){[data-fx],[data-fx] *{animation:none !important}.fxc>.fxpoof{display:none}.clwrap,.clbody{animation:none}
+@media (prefers-reduced-motion:reduce){[data-fx],[data-fx] *{animation:none !important}.clwrap,.clbody{animation:none}
   .orb,.c-xero .orb,.scan::after,.c-xero .hl,.ring::before,.c-xero .main>section h1::after{animation:none !important}
   .fade{transition:none}
   .disc{animation:none}

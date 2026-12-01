@@ -1,4 +1,4 @@
-export type FestiveId = 'new-year' | 'lunar-new-year' | 'valentines' | 'st-patricks' | 'easter' | 'independence-day' | 'halloween' | 'diwali' | 'thanksgiving' | 'christmas';
+export type FestiveId = 'new-year' | 'lunar-new-year' | 'valentines' | 'st-patricks' | 'easter' | 'independence-day' | 'greek-independence' | 'lebanese-independence' | 'halloween' | 'diwali' | 'thanksgiving' | 'christmas';
 
 type Window = (year: number) => [Date, Date];
 
@@ -31,6 +31,8 @@ export const FESTIVITIES: Record<FestiveId, { name: string; window: Window }> = 
   'st-patricks': { name: "St Patrick's Day", window: fixed(3, 16, 3, 18) },
   easter: { name: 'Easter', window: (y) => [shift(easter(y), -2), shift(easter(y), 1)] },
   'independence-day': { name: 'Independence Day', window: fixed(7, 3, 7, 5) },
+  'greek-independence': { name: 'Greek Independence Day', window: fixed(3, 24, 3, 26) },
+  'lebanese-independence': { name: 'Lebanese Independence Day', window: fixed(11, 21, 11, 23) },
   halloween: { name: 'Halloween', window: fixed(10, 24, 11, 1) },
   diwali: { name: 'Diwali', window: around(DIWALI) },
   thanksgiving: {

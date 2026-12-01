@@ -9,217 +9,347 @@ interface Decor {
   corner?: string;
   caps?: boolean;
   lights?: boolean;
-  icicles?: boolean;
   toran?: boolean;
   lanterns?: boolean;
   spider?: boolean;
+  nation?: Nation;
+  party?: boolean;
+  grotto?: boolean;
+  fireworks?: string[];
+  foil?: string[];
+  poppers?: boolean;
   fall?: Fall;
 }
 
 const svg = (vb: string, body: string, cls = '') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${body}</svg>`;
 
-const reindeer = (x: number, nose = false, d = 0) => `<g transform="translate(${x} 9)"><g class="fxdeer" style="animation-delay:${d}s">
-  <path d="M4 14l-3-2" stroke="#c9a27a" stroke-width="2" stroke-linecap="round"/>
-  <path class="fxlegb" style="animation-delay:${d}s" d="M10 19l-6 6M13 20l-3 8" stroke="#6b4429" stroke-width="2.2" stroke-linecap="round"/>
-  <path class="fxlegf" style="animation-delay:${d}s" d="M30 19l6 7M27 20l4 8" stroke="#6b4429" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M4 15q2-8 14-8h10q8 0 10 6q1 5-4 7H10q-6 0-6-5z" fill="#8a5a3c"/>
-  <path d="M12 19h16" stroke="#c9a27a" stroke-width="2"/>
-  <path d="M30 9q2-6 6-8q4 0 6 3l-1 3-5 1q-2 3-4 4z" fill="#8a5a3c"/>
-  <ellipse cx="41.5" cy="5.6" rx="3" ry="2" fill="#9b6a48"/>
-  <circle cx="37" cy="3.4" r=".9" fill="#111"/><path d="M34 2l-3-3 1 4z" fill="#6b4429"/>
-  <path d="M35 1q-2-6-6-7M32-3l-3 0M36 0q1-6 5-8M38-5l3-1" stroke="#e2c49a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-  <path d="M26 8v11" stroke="#c8102e" stroke-width="2"/><circle cx="26" cy="19.5" r="1.5" fill="#f5c451"/>
-  ${nose ? '<circle class="fxnose" cx="44.4" cy="5.6" r="2.4" fill="#ff3b3b"/>' : '<circle cx="44" cy="5.6" r="1.1" fill="#2b1a10"/>'}
-</g></g>`;
+const flame = (x: number, y: number) => `<path class="flame" d="M${x} ${y}q3.5 4.5 0 9q-3.5-4.5 0-9z" fill="#ffd166"/>`;
+const diya = (x: number, y: number) => `<g><path d="M${x - 8} ${y}q8 8 16 0z" fill="#c2410c"/><path d="M${x - 8} ${y}h16" stroke="#fbbf24" stroke-width="1.4"/>${flame(x, y - 10)}</g>`;
 
-const santa = () => svg('0 0 256 46', `
-  <g class="fxtrail">${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${28 - i * 5}" cy="${38 + (i % 2) * 3}" r="${1.7 - i * 0.22}" fill="#ffe08a"/>`).join('')}</g>
-  <path d="M87 22Q115 30 142 23M87 22Q140 32 186 23M87 22Q170 34 230 23" stroke="#d4af37" stroke-width=".9" fill="none"/>
-  ${reindeer(116, false, -0.4)}${reindeer(160, false, -0.2)}${reindeer(204, true)}
-  <g transform="translate(30 6)">
-    <path d="M6 8q-5-11 9-13q13 0 11 13z" fill="#7a5230"/><rect x="9" y="-7" width="7" height="7" rx="1" fill="#22a05a"/><rect x="12" y="-7" width="1.6" height="7" fill="#f5c451"/><rect x="17" y="-5" width="6" height="6" rx="1" fill="#3a6ff7"/>
-    <path d="M30 22q-2-14 10-16q10 2 8 16z" fill="#c8102e"/><rect x="30" y="15" width="18" height="2.6" fill="#1d1d22"/><rect x="38" y="14.6" width="3.4" height="3.4" fill="#f5c451"/>
-    <circle cx="40" cy="2" r="5" fill="#f2c9a0"/><path d="M35 3q5 10 10 0q-2 4-5 4t-5-4z" fill="#fff"/><circle cx="42" cy="1" r=".8" fill="#222"/>
-    <path d="M45 0q-3-9-12-4l-5 6 5-1z" fill="#c8102e"/><circle cx="27.6" cy="2.4" r="2" fill="#fff"/><rect x="34" y="-1.6" width="12" height="2.6" rx="1.3" fill="#fff"/>
-    <path d="M46 12l10 3" stroke="#c8102e" stroke-width="3.6" stroke-linecap="round"/><circle cx="57" cy="15.6" r="2.2" fill="#2f5a2f"/>
-    <path d="M2 18h54q7 0 9-7l5-3q3 15-9 20H8q-8 0-6-10z" fill="#b3122a"/>
-    <path d="M5 21h54M66 10q5-6 8 0" stroke="#d4af37" stroke-width="1.6" fill="none"/><path d="M10 25q8-4 14 0t14 0" stroke="#d4af37" stroke-width="1.1" fill="none"/>
-    <path d="M14 28v6M48 28v6" stroke="#d4af37" stroke-width="2"/>
-    <path d="M-2 34h62q10 0 12-8q2-4-1-6" stroke="#d4af37" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  </g>`, 'fxsanta');
+interface Greeting {
+  text: string;
+  colors: [string, string, string];
+  rim?: string;
+  hang: (i: number) => string;
+  end: string;
+  bit: string;
+  stem?: string;
+}
 
-const tree = (cls: string) => svg('0 0 40 46', `
-  <rect x="18" y="39" width="4" height="7" fill="#6b4429"/>
-  <path d="M20 5L9 20h6L6 31h7L3 41h34l-10-10h7l-9-11h6z" fill="#1f7a3a"/>
-  <path d="M15 20h4M13 31h5M24 31h4M8 41h6M26 41h6" stroke="#f4f8ff" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M12 17q8 5 16 0M9 27q11 6 22 0M6 37q14 6 28 0" stroke="#f5c451" stroke-width="1" fill="none"/>
-  ${[[15, 19, '#ef4444'], [25, 18, '#60a5fa'], [12, 29, '#facc15'], [21, 30, '#ef4444'], [29, 28, '#e879f9'], [9, 39, '#60a5fa'], [18, 40, '#facc15'], [27, 39, '#ef4444'], [33, 38, '#22d3ee']].map(([x, y, c], i) => `<circle class="fxorn" style="animation-delay:${-i * 0.37}s" cx="${x}" cy="${y}" r="1.7" fill="${c}"/>`).join('')}
-  <path class="fxstar" d="M20 0l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ffd95e"/>`, cls);
+const heartBit = (c: string) => `<path d="M0 3C-5-.5-2.5-4.5 0-1.5C2.5-4.5 5-.5 0 3Z" fill="${c}"/>`;
+const clover = (c: string, k = 1) => `<g transform="scale(${k})" fill="${c}">${[0, 120, 240].map((r) => `<path transform="rotate(${r})" d="M0 0C-3-1-3.4-4.6-1.4-4.6C-.6-4.6 0-4 0-3.4C0-4 .6-4.6 1.4-4.6C3.4-4.6 3-1 0 0Z"/>`).join('')}<path d="M0 0q1 3 2.4 4" stroke="${c}" stroke-width=".7" fill="none"/></g>`;
+const star = (c: string, k = 1) => `<path transform="scale(${k})" d="M0-3.6l1 2.4 2.5.2-1.9 1.6.6 2.5L0 1.8-2.2 3.1l.6-2.5-1.9-1.6 2.5-.2z" fill="${c}"/>`;
+const leaf = (c: string, k = 1, r = 0) => `<g transform="rotate(${r}) scale(${k})"><path d="M0-4Q3.4 0 0 4Q-3.4 0 0-4Z" fill="${c}"/><path d="M0-3.4V4" stroke="#5a3420" stroke-width=".4"/></g>`;
+const sparkle = (c: string, k = 1) => `<path transform="scale(${k})" d="M0-3.6Q.5-.5 3.6 0Q.5.5 0 3.6Q-.5.5-3.6 0Q-.5-.5 0-3.6Z" fill="${c}"/>`;
+const lantern = '<path d="M0-1.4v1.4" stroke="#f5c451" stroke-width=".5"/><rect x="-1.4" y="-.2" width="2.8" height=".8" fill="#f5c451"/><ellipse cy="2.8" rx="2.6" ry="2.4" fill="#e11d48"/><rect x="-1.4" y="4.9" width="2.8" height=".8" fill="#f5c451"/>';
+const egg = (c: string, b: string) => `<ellipse cy="2.4" rx="1.9" ry="2.6" fill="${c}"/><path d="M-1.8 2.2q.9-.8 1.8 0t1.8 0" stroke="${b}" stroke-width=".5" fill="none"/>`;
+const pumpkin = (k = 1) => `<g transform="scale(${k})"><ellipse cx="-1.6" rx="2.4" ry="2.6" fill="#e8741c"/><ellipse cx="1.6" rx="2.4" ry="2.6" fill="#e8741c"/><ellipse rx="1.8" ry="2.7" fill="#f28c28"/><path d="M0-2.6q0-1.4 1-2" stroke="#4d7a2a" stroke-width=".8" fill="none"/></g>`;
+const batBit = '<path d="M0 0q-1.6-2-4.4-.8q1.2.8.8 2q-1.2-.4-2 .4q1.6.4 2.4 1.6q1.2-1.2 3.2-1.2zM0 0q1.6-2 4.4-.8q-1.2.8-.8 2q1.2-.4 2 .4q-1.6.4-2.4 1.6q-1.2-1.2-3.2-1.2z" fill="#1a1422"/><circle r="1.1" fill="#1a1422"/>';
 
-const xmas = () => `${tree('fxtree l')}${santa()}${tree('fxtree r')}${svg('0 0 100 6', '<path d="M0 6V3Q12 0 25 3T50 3T75 3T100 3V6z" fill="#f4f8ff"/>', 'fxdrift').replace('<svg ', '<svg preserveAspectRatio="none" ')}`;
+const ends = {
+  lantern: '<g transform="translate(0 -14)"><path d="M0 0v3" stroke="#f5c451"/><rect x="-4" y="3" width="8" height="2" rx=".8" fill="#f5c451"/><ellipse cy="11" rx="7.4" ry="6.6" fill="#d7263d"/><path d="M0 4.6v12.8M-4 6q-2.4 5 0 10M4 6q2.4 5 0 10" stroke="#b01e30" stroke-width=".9" fill="none"/><rect x="-4" y="16.6" width="8" height="2" rx=".8" fill="#f5c451"/><path d="M-1.6 18.6v5M0 18.6v6M1.6 18.6v5" stroke="#f5c451" stroke-width=".8"/></g>',
+  heart: `<g transform="translate(0 -6)">${heartBit('#e63946').replace('<path ', '<path transform="scale(2.6)" ')}${heartBit('#ff8fab').replace('<path ', '<path transform="translate(-1.4 -1.6) scale(.9)" ')}</g>`,
+  clover: `<g transform="translate(0 -6)">${clover('#2fa84f', 2.4)}</g>`,
+  egg: '<g transform="translate(0 -7)"><ellipse rx="6" ry="8" fill="#ffc8dd"/><path d="M-6-1q3-3 6 0t6 0M-5.4 3.6q2.7-2.4 5.4 0t5.4 0" stroke="#7aa2ff" stroke-width="1.3" fill="none"/><circle cx="-2" cy="-4.6" r="1" fill="#fff1a8"/><circle cx="2.4" cy="-4" r="1" fill="#caffbf"/></g>',
+  pumpkin: `<g transform="translate(0 -5)">${pumpkin(2.6)}<path d="M-3-2l1.4 1.2h-2.8zM3-2l-1.4 1.2h2.8zM-3.4 2q3.4 2.4 6.8 0" fill="#ffd166" stroke="#ffd166" stroke-width=".5" class="fxglow"/></g>`,
+  diya: `<g transform="translate(0 -2)"><path d="M-8 0q8 8 16 0z" fill="#c2410c"/><path d="M-8 0h16" stroke="#fbbf24" stroke-width="1.4"/>${flame(0, -10)}</g>`,
+  acorn: '<g transform="translate(0 -6)"><ellipse cy="2" rx="5" ry="6.4" fill="#b5652b"/><path d="M-6-1q6-6 12 0q-6 2.4-12 0z" fill="#6b4429"/><path d="M0-4q1-3 3-3.4" stroke="#6b4429" stroke-width="1.2" fill="none"/></g>',
+};
+
+
+const GREETINGS: Partial<Record<FestiveId, Greeting>> = {
+  'lunar-new-year': { text: 'Happy Lunar New Year', colors: ['#ff4d4d', '#ffd95e', '#ff4d4d'], rim: '#ffd95e', hang: () => lantern, end: ends.lantern, bit: sparkle('#ffd95e'), stem: '#f5c451' },
+  valentines: { text: "Happy Valentine's Day", colors: ['#ff5d8f', '#ffb3c7', '#e63946'], hang: (i) => `<g transform="translate(0 2)">${heartBit(i % 2 ? '#ff8fab' : '#e63946')}</g>`, end: ends.heart, bit: heartBit('#ff8fab'), stem: '#ffb3c7' },
+  'st-patricks': { text: "Happy St. Patrick's Day", colors: ['#2fa84f', '#f5c451', '#7ee08a'], hang: () => `<g transform="translate(0 3)">${clover('#2fa84f', .6)}</g>`, end: ends.clover, bit: clover('#5fd38a', .8), stem: '#f5c451' },
+  easter: { text: 'Happy Easter', colors: ['#ff9ec7', '#fff1a8', '#8fd3ff'], hang: (i) => egg(['#ffc8dd', '#bde0fe', '#fff1a8', '#caffbf', '#e4c1f9'][i % 5], '#ffffff'), end: ends.egg, bit: sparkle('#fff1a8'), stem: '#caffbf' },
+  halloween: { text: 'Happy Halloween', colors: ['#ff8a1f', '#ffd166', '#a855f7'], hang: (i) => (i % 2 ? `<g transform="translate(0 3)">${pumpkin(.6)}</g>` : `<g transform="translate(0 2.6) scale(.55)">${batBit}</g>`), end: ends.pumpkin, bit: batBit, stem: '#6b5a7a' },
+  diwali: { text: 'Happy Diwali', colors: ['#ff9933', '#ffd95e', '#e11d48'], hang: (i) => `<circle cy="1.8" r="1.7" fill="${i % 2 ? '#fbbf24' : '#f97316'}"/>`, end: ends.diya, bit: sparkle('#ffd95e'), stem: '#c2410c' },
+  thanksgiving: { text: 'Happy Thanksgiving', colors: ['#d9631e', '#e3a33b', '#b5452b'], hang: (i) => `<g transform="translate(0 2.6)">${leaf(['#d9631e', '#b5452b', '#e3a33b', '#8c4a2f'][i % 4], .7, i * 37)}</g>`, end: ends.acorn, bit: 'leaf', stem: '#6b4429' },
+};
+
+const SCATTER = [[3, 8, 1], [11, 22, .8], [19, 6, 1.1], [26, 18, .7], [74, 7, .9], [81, 20, 1.1], [88, 9, .8], [96, 19, 1]];
+
+// Big centred greeting under its own garland, with small themed bits scattered across the rest of the header bar.
+const greeting = (id: FestiveId) => () => {
+  const g = GREETINGS[id]!;
+  const tl = Math.round(g.text.length * 13.6);
+  const w = tl + 92;
+  const n = Math.max(9, Math.round(tl / 11));
+  const hang = Array.from({ length: n }, (_, i) => {
+    const x = 40 + (i * (w - 80)) / (n - 1);
+    const y = 2.4 + Math.sin((i / (n - 1)) * Math.PI) * 3;
+    return `<g class="fxtw" style="animation-delay:${-((i * 0.53) % 2.4).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${g.hang(i)}</g>`;
+  }).join('');
+  const t = (y: number, fill: string, extra = '') => `<text x="${w / 2}" y="${y}" textLength="${tl}" lengthAdjust="spacingAndGlyphs" fill="${fill}"${extra}>${g.text}</text>`;
+  const bit = (i: number) => (g.bit === 'leaf' ? leaf(['#d9631e', '#b5452b', '#e3a33b'][i % 3], 1, i * 53) : g.bit);
+  return `${svg(`0 0 ${w} 40`, `
+  <defs><linearGradient id="fxg-${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${g.colors[0]}"/><stop offset=".5" stop-color="${g.colors[1]}"/><stop offset="1" stop-color="${g.colors[2]}"/></linearGradient></defs>
+  <path d="M40 2.4Q${w / 2} 9.4 ${w - 40} 2.4" stroke="${g.stem ?? '#d4af37'}" stroke-width=".7" fill="none"/>${hang}
+  <g font-family="'Chakra Petch',sans-serif" font-weight="700" font-size="29" text-anchor="middle">
+    ${g.rim ? t(34.2, g.rim) : ''}${t(36, `url(#fxg-${id})`, ' stroke="rgba(10,8,20,.75)" stroke-width=".7" paint-order="stroke"')}
+  </g>
+  <g transform="translate(22 34)">${g.end}</g><g transform="translate(${w - 22} 34) scale(-1 1)">${g.end}</g>`, 'fxgreet').replace('<svg ', `<svg style="max-width:${Math.round(w * 1.2)}px" `)}${SCATTER.map(([l, tp, k], i) => `<b class="fxfl" style="left:${l}%;top:${tp}px;--k:${k}">${svg('-4.5 -4.5 9 9', bit(i))}</b>`).join('')}`;
+};
 
 const LIGHTS = ['#ef4444', '#facc15', '#22c55e', '#60a5fa', '#e879f9', '#fb923c'];
 const lights = (n = 36) => `${svg(`0 0 ${n * 10} 12`, `<path d="M0 2${Array.from({ length: n }, () => 'q5 8 10 0').join('')}" stroke="#2f4a2b" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/>`, 'fxwire').replace('<svg ', '<svg preserveAspectRatio="none" ')}${Array.from({ length: n }, (_, i) => `<i style="left:${((i + 0.5) / n) * 100}%;--c:${LIGHTS[i % LIGHTS.length]};animation-delay:${-((i * 0.53) % 2.4).toFixed(2)}s"></i>`).join('')}`;
 
-const firework = (left: number, colors: string[], d: number, size = 1) => {
-  const sparks = Array.from({ length: 14 }, (_, i) => {
-    const a = (i / 14) * Math.PI * 2;
-    const c = colors[i % colors.length];
-    return `<line x1="${25 + Math.cos(a) * 3}" y1="${16 + Math.sin(a) * 3}" x2="${25 + Math.cos(a) * 13}" y2="${16 + Math.sin(a) * 13}" stroke="${c}" stroke-width="1.3" stroke-linecap="round"/><circle cx="${25 + Math.cos(a) * 15}" cy="${16 + Math.sin(a) * 15}" r="1.3" fill="${c}"/>`;
-  }).join('');
-  const glitter = Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + 0.3; return `<circle cx="${25 + Math.cos(a) * 8}" cy="${16 + Math.sin(a) * 8}" r=".9" fill="#fff"/>`; }).join('');
-  return svg('0 0 50 46', `<line class="fxrocket" style="animation-delay:${d}s" x1="25" y1="46" x2="25" y2="18" stroke="${colors[0]}" stroke-width="1.4" stroke-dasharray="28" stroke-linecap="round"/><g class="fxexpl" style="animation-delay:${d}s">${sparks}${glitter}</g>`, 'fxfwk').replace('<svg ', `<svg style="left:${left}%;height:${46 * size}px;width:${50 * size}px" `);
-};
-// Bursts stay in the outer 38% on each side so the centrepiece is never crossed.
-const show = (palette: string[][], n: number) => Array.from({ length: n }, (_, i) => {
-  const side = i % 2;
-  const k = Math.floor(i / 2) / Math.max(1, Math.ceil(n / 2) - 1);
-  const left = side ? 62 + k * 32 : 2 + k * 32;
-  return firework(left, palette[i % palette.length], -((i * 1.37) % 3.2), 0.75 + ((i * 29) % 30) / 100);
-}).join('');
-
-const flag = () => {
-  const stripes = Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 34) / 13}" width="60" height="${34 / 13 + 0.05}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`).join('');
-  const dots = Array.from({ length: 30 }, (_, i) => `<circle cx="${2.4 + (i % 6) * 4 + (Math.floor(i / 6) % 2) * 2}" cy="${2.2 + Math.floor(i / 6) * 3.4}" r=".8" fill="#fff"/>`).join('');
-  const img = `url(data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34' width='60' height='34'>${stripes}<rect width='26' height='18.3' fill='#3c3b6e'/>${dots}</svg>`).replace(/'/g, '%27')})`;
-  const slices = Array.from({ length: 12 }, (_, i) => `<i style="background-image:${img};background-position:${-i * 5}px 0;animation-delay:${-i * 0.11}s"></i>`).join('');
-  return `${show([['#e63946', '#fff'], ['#4d7cff', '#fff'], ['#f1faee', '#e63946'], ['#e63946', '#4d7cff']], 8)}<div class="fxflagwrap"><div class="fxpole"><b></b></div><div class="fxflag">${slices}</div></div>`;
-};
-
-const bat = (cls: string, d: number) => `<g class="${cls}" style="animation-delay:${d}s"><g class="fxwing" style="animation-delay:${d}s"><path d="M0 0q-4-5-11-2q3 2 2 5q-3-1-5 1q4 1 6 4q3-3 8-3zM0 0q4-5 11-2q-3 2-2 5q3-1 5 1q-4 1-6 4q-3-3-8-3z" fill="#120d18" stroke="rgba(255,190,110,.75)" stroke-width=".7"/></g><circle r="2.2" fill="#120d18" stroke="rgba(255,190,110,.75)" stroke-width=".7"/></g>`;
-
-const moon = () => svg('0 0 120 46', `
-  <defs><radialGradient id="fxmg"><stop offset="0" stop-color="#fff6d5"/><stop offset=".7" stop-color="#f6d77a"/><stop offset="1" stop-color="#e9b949"/></radialGradient></defs>
-  <circle cx="60" cy="23" r="21" fill="#f6d77a" opacity=".18"/>
-  <circle cx="60" cy="23" r="16" fill="url(#fxmg)"/>
-  <circle cx="54" cy="19" r="2.6" fill="#e2b85a" opacity=".6"/><circle cx="65" cy="28" r="3.4" fill="#e2b85a" opacity=".5"/>
-  <g transform="translate(60 23)">${bat('fxbat', 0)}${bat('fxbat', -2.4)}${bat('fxbat', -4.8)}</g>`, 'fxmoon');
-
 const heartPath = (s: number, c: string, x = 0, y = 0) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-10-1-5-9 0-3C5-9 10-1 0 6Z" fill="${c}"/>`;
 
-const cupid = () => svg('0 0 80 46', `
-  ${[0, 1, 2, 3].map((i) => `<g class="fxrise" style="animation-delay:${-i * 0.9}s">${heartPath(0.45, i % 2 ? '#ff8fab' : '#ff5d8f', 22 + i * 12, 40)}</g>`).join('')}
-  <g class="fxbeat" style="transform-origin:40px 22px">${heartPath(2.2, '#e63946', 40, 22)}${heartPath(1.4, '#ff5d8f', 40, 21)}</g>
-  <path d="M14 34L66 10" stroke="#d4af37" stroke-width="1.8"/><path d="M66 10l-7 1 3 3z" fill="#d4af37"/><path d="M14 34l-4-1m4 1l-1 4m3-3l-4-1m4 1l-1 4" stroke="#fff" stroke-width="1.4"/>`, 'fxcupid');
+// National days: a commemorative lockup, a cloth-shaded waving flag, a gold seal and a faint aura in the flag colours.
+export interface Nation { sparks: string[]; cloth: string; emblem: string; kicker: string; title: string; ring: string; colors: [string, string, string] }
 
-const rainbow = () => svg('0 0 140 46', `
-  ${['#e63946', '#f4a261', '#f9e45b', '#52b788', '#4d96ff', '#5e60ce', '#9d4edd'].map((c, i) => `<path d="M${12 + i * 3} 44A${58 - i * 3} ${40 - i * 3} 0 0 1 ${128 - i * 3} 44" stroke="${c}" stroke-width="3" fill="none" opacity=".85"/>`).join('')}
-  <g transform="translate(6 30)"><circle cx="6" cy="8" r="6" fill="#fff"/><circle cx="14" cy="6" r="7" fill="#fff"/><circle cx="22" cy="9" r="5" fill="#fff"/></g>
-  <g transform="translate(112 26)"><ellipse cx="12" cy="6" rx="11" ry="3.5" fill="#f5c451"/>${[4, 9, 14, 19].map((x, i) => `<circle class="fxcoin" style="animation-delay:${-i * 0.4}s" cx="${x + 1}" cy="${4 - (i % 2) * 2}" r="2.6" fill="#ffd95e"/>`).join('')}<path d="M0 7h24l-3 13H3z" fill="#1c1c22"/><rect x="-1" y="6" width="26" height="3" rx="1.5" fill="#2b2b33"/></g>`, 'fxrainbow');
+const CEDAR = (() => {
+  const r = [[10, 2], [11.6, 4.4], [11, 4.5], [13.6, 6.8], [12.4, 7], [15.8, 9.6], [14, 9.8], [18.2, 12.8], [15.6, 13], [19.6, 15.4], [11, 15.2], [11, 18.6]];
+  const pts = [...r, ...r.slice(1).reverse().map(([x, y]) => [20 - x, y])];
+  return `M${pts.map(([x, y]) => `${x} ${y}`).join('L')}Z`;
+})();
+const LEBANON = `<rect width="16" height="10.4" fill="#fff"/><rect width="16" height="2.6" fill="#ed1c24"/><rect y="7.8" width="16" height="2.6" fill="#ed1c24"/><path transform="translate(4.75 1.85) scale(.325)" d="${CEDAR}" fill="#00a651"/>`;
+const USA = `${Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 10.4) / 13}" width="16" height="${10.4 / 13 + 0.02}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`).join('')}<rect width="6.4" height="5.6" fill="#3c3b6e"/>${Array.from({ length: 9 }, (_, r) => Array.from({ length: r % 2 ? 5 : 6 }, (_, c) => `<circle cx="${0.53 + c * 1.07 + (r % 2) * 0.53}" cy="${0.4 + r * 0.6}" r=".2" fill="#fff"/>`).join('')).join('')}`;
+const GREECE = `${Array.from({ length: 9 }, (_, i) => `<rect y="${(i * 10.4) / 9}" width="16" height="${10.4 / 9 + 0.02}" fill="${i % 2 ? '#fff' : '#0d5eaf'}"/>`).join('')}<rect width="5.8" height="5.8" fill="#0d5eaf"/><path d="M2.9 0v5.8M0 2.9h5.8" stroke="#fff" stroke-width="1.15"/>`;
 
-const bunny = () => `<div class="fxhopper">${svg('0 0 44 44', `
-  <ellipse cx="22" cy="30" rx="11" ry="9" fill="#f4f1ec"/><circle cx="12" cy="31" r="4" fill="#fff"/>
-  <circle cx="31" cy="21" r="7" fill="#f4f1ec"/>
-  <path d="M28 15q-3-14 1-14q3 1 2 14z" fill="#f4f1ec"/><path d="M29 14q-1-10 1-11" stroke="#ffb3c7" stroke-width="2"/>
-  <path d="M33 15q2-14 6-12q2 3-3 13z" fill="#f4f1ec"/><path d="M35 14q1-9 3-10" stroke="#ffb3c7" stroke-width="2"/>
-  <circle cx="34" cy="20" r="1.3" fill="#3a2a2a"/><circle cx="37.5" cy="23" r="1.2" fill="#ff8fab"/>
-  <path d="M15 38h6M26 38h6" stroke="#e6ded3" stroke-width="3" stroke-linecap="round"/>`, 'fxbunny')}</div>
-  ${svg('0 0 300 14', `<path d="M0 14V9${Array.from({ length: 50 }, (_, i) => `l3 -${4 + (i % 3) * 2}l3 ${4 + (i % 3) * 2}`).join('')}V14z" fill="#4c9a52"/>`, 'fxgrass').replace('<svg ', '<svg preserveAspectRatio="none" ')}
-  ${['#ffc8dd', '#bde0fe', '#fff1a8', '#caffbf', '#e4c1f9'].map((c, i) => `<svg class="fxegg" style="left:${10 + i * 19}%" viewBox="0 0 10 13" aria-hidden="true"><ellipse cx="5" cy="6.5" rx="4.5" ry="6" fill="${c}"/><path d="M1 6.5q4-2.5 8 0" stroke="#fff" stroke-width="1" fill="none"/></svg>`).join('')}`;
+const GOLD = (id: string) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".35" stop-color="#e6c370"/><stop offset=".7" stop-color="#b88a2d"/><stop offset="1" stop-color="#f1d58b"/></linearGradient>`;
 
-const flame = (x: number, y: number) => `<path class="flame" d="M${x} ${y}q3.5 4.5 0 9q-3.5-4.5 0-9z" fill="#ffd166"/>`;
-const diya = (x: number, y: number) => `<g><path d="M${x - 8} ${y}q8 8 16 0z" fill="#c2410c"/><path d="M${x - 8} ${y}h16" stroke="#fbbf24" stroke-width="1.4"/>${flame(x, y - 10)}</g>`;
+const YEAR = new Date().getMonth() >= 6 ? new Date().getFullYear() + 1 : new Date().getFullYear();
 
-const rangoli = () => svg('0 0 140 46', `
-  ${diya(16, 34)}${diya(124, 34)}
-  <g class="fxspin" style="transform-origin:70px 23px">
-    ${Array.from({ length: 12 }, (_, i) => `<ellipse cx="70" cy="9" rx="4" ry="9" fill="${['#f97316', '#e11d48', '#facc15', '#a855f7'][i % 4]}" transform="rotate(${i * 30} 70 23)"/>`).join('')}
-    ${Array.from({ length: 8 }, (_, i) => `<ellipse cx="70" cy="15" rx="3" ry="5" fill="${i % 2 ? '#22c55e' : '#38bdf8'}" transform="rotate(${i * 45 + 22} 70 23)"/>`).join('')}
-    <circle cx="70" cy="23" r="5" fill="#fde047"/><circle cx="70" cy="23" r="2.2" fill="#e11d48"/>
-  </g>`, 'fxrangoli');
+const NATIONS: Record<'lebanon' | 'greece' | 'usa', Nation> = {
 
-const liveTurkey = () => svg('0 0 60 46', `
-  <g class="fxfan" style="transform-origin:22px 26px">${['#5a3420', '#8c4a2f', '#b5452b', '#d9631e', '#e3a33b', '#d9631e', '#b5452b', '#8c4a2f', '#5a3420'].map((c, i) => `<g transform="rotate(${-80 + i * 20} 22 26)"><ellipse cx="22" cy="12" rx="4.4" ry="12" fill="${c}"/><ellipse cx="22" cy="3.6" rx="2.6" ry="2.6" fill="#f2c94c"/><circle cx="22" cy="3.6" r="1.2" fill="#2b1a10"/></g>`).join('')}</g>
-  <g class="fxstep a"><path d="M24 34l-1 9M23 43l-3 1M23 43l2 1" stroke="#e8a03a" stroke-width="1.8" stroke-linecap="round"/></g>
-  <g class="fxstep b"><path d="M31 34l1 9M32 43l-2 1M32 43l3 1" stroke="#e8a03a" stroke-width="1.8" stroke-linecap="round"/></g>
-  <ellipse cx="27" cy="27" rx="12.5" ry="10" fill="#5e3a22"/>
-  <path d="M17 24q6 9 18 5" stroke="#8a5a3c" stroke-width="2.4" fill="none"/><path d="M20 22q5 5 12 3" stroke="#7a4a2c" stroke-width="1.6" fill="none"/>
-  <ellipse cx="34" cy="28" rx="5.5" ry="7" fill="#7a4a2c"/>
-  <g class="fxgobble" style="transform-origin:36px 22px">
-    <path d="M35 24q-1-9 4-12q4-1 5 3q1 3-2 5q-2 2-3 5z" fill="#c9b49a"/>
-    <circle cx="41" cy="12.4" r="3.4" fill="#d9c6ad"/><circle cx="42.2" cy="11.6" r=".9" fill="#111"/>
-    <path d="M44 12.4l3.4 1-3.4 1.2z" fill="#f5b500"/>
-    <path d="M43.6 10.4q2.4 2 .4 6" stroke="#e63946" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <path d="M41.6 15q1.4 3.6-1.2 6.4" stroke="#e63946" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  </g>`, 'fxlive');
-
-const platter = () => svg('0 0 96 46', `<ellipse cx="48" cy="40" rx="45" ry="6" fill="#d9d4ca"/><ellipse cx="48" cy="39" rx="41" ry="4.6" fill="#f4f1ea"/>
-  ${[[10, 37], [17, 40], [80, 40], [87, 37], [24, 42], [72, 42]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#4c9a52"/>`).join('')}
-  ${[[13, 36], [84, 36], [21, 40], [76, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#e5383b"/><circle cx="${x - 0.6}" cy="${y - 0.7}" r=".6" fill="#fff" opacity=".6"/>`).join('')}
-  ${[[30, 42], [66, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#f59e0b"/><path d="M${x - 3} ${y}h6M${x} ${y - 3}v6" stroke="#fde68a" stroke-width=".6"/>`).join('')}`, 'fxplatter');
-
-const roast = () => svg('0 0 96 46', `<defs>
-    <radialGradient id="fxskin" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#f6c06a"/><stop offset=".45" stop-color="#d98a32"/><stop offset="1" stop-color="#8f4512"/></radialGradient>
-    <radialGradient id="fxleg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f2b25c"/><stop offset="1" stop-color="#9a4f16"/></radialGradient>
-  </defs>
-  ${[0, 1, 2].map((i) => `<path class="fxsteam" style="animation-delay:${-i * 0.9}s" d="M${38 + i * 9} 12q-3-4 0-7t0-7" stroke="rgba(255,255,255,.55)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('')}
-  <path d="M22 37q-4-16 12-22q14-5 28 0q16 6 12 22z" fill="url(#fxskin)"/>
-  <path d="M30 24q8-6 20-5M28 30q10-4 24-3" stroke="#a4561a" stroke-width="1" fill="none" opacity=".55"/>
-  <ellipse cx="42" cy="21" rx="9" ry="3.6" fill="#fff" opacity=".28"/>
-  <g transform="rotate(-28 26 30)"><ellipse cx="26" cy="30" rx="7" ry="9.5" fill="url(#fxleg)"/><rect x="24.6" y="16" width="2.8" height="7" rx="1.4" fill="#f4ead6"/><path d="M23 16l1-2 1 2 1-2 1 2 1-2 1 2" stroke="#fff" stroke-width="1.2" fill="none"/></g>
-  <g transform="rotate(28 70 30)"><ellipse cx="70" cy="30" rx="7" ry="9.5" fill="url(#fxleg)"/><rect x="68.6" y="16" width="2.8" height="7" rx="1.4" fill="#f4ead6"/><path d="M67 16l1-2 1 2 1-2 1 2 1-2 1 2" stroke="#fff" stroke-width="1.2" fill="none"/></g>
-  <ellipse cx="68" cy="22" rx="3" ry=".9" fill="#fff" opacity=".35" transform="rotate(28 70 30)"/>`, 'fxroast');
-
-const poof = () => svg('0 0 96 46', `${[[36, 26, 9], [50, 20, 11], [62, 27, 9], [44, 32, 8], [56, 33, 8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f4f1ea" opacity=".92"/>`).join('')}${[[24, 14], [74, 12], [30, 38], [70, 38], [48, 6]].map(([x, y]) => `<path d="M${x} ${y - 3}l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffd95e"/>`).join('')}`, 'fxpoof');
-
-const farm = () => `${svg('0 0 300 10', `<path d="M0 10V5${Array.from({ length: 60 }, (_, i) => `l2.5 -${2 + (i % 3)}l2.5 ${2 + (i % 3)}`).join('')}V10z" fill="#7a6a2e"/>${Array.from({ length: 22 }, (_, i) => `<path transform="translate(${6 + i * 13.5} ${4 + (i % 3)}) rotate(${i * 47})" d="M0-2.6Q2.2 0 0 2.6Q-2.2 0 0-2.6Z" fill="${['#d9631e', '#b5452b', '#e3a33b', '#8c4a2f'][i % 4]}"/>`).join('')}`, 'fxground').replace('<svg ', '<svg preserveAspectRatio="none" ')}
-  ${svg('0 0 50 30', '<rect x="2" y="10" width="30" height="18" rx="3" fill="#d9b25b"/><path d="M4 15h26M4 21h26M4 26h26" stroke="#b8913f" stroke-width="1"/><path d="M10 10v18M24 10v18" stroke="#8c6234" stroke-width="1.4"/><ellipse cx="40" cy="23" rx="8" ry="6.5" fill="#e3843b"/><ellipse cx="40" cy="23" rx="3" ry="6.5" fill="#f0a35a"/><path d="M40 16.5q1-4 4-4" stroke="#4d7a2a" stroke-width="1.6" fill="none"/><ellipse cx="16" cy="8" rx="5" ry="4" fill="#d9631e"/><path d="M16 4q0-3 2-3" stroke="#4d7a2a" stroke-width="1.4" fill="none"/>', 'fxhay')}
-  ${platter()}${roast()}<div class="fxstrut">${liveTurkey()}</div>${poof()}`;
-
-const newYear = () => {
-  const now = new Date();
-  const year = now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear();
-  const flute = (x: number, cls: string, tilt: number) => `<g transform="rotate(${tilt} ${x} 44)"><g class="${cls}" style="transform-origin:${x}px 44px"><path d="M${x - 5} 6h10l-1.4 16q-3.6 3-7.2 0z" fill="#ffe08a" opacity=".9"/><path d="M${x - 5} 6h10" stroke="#fff" stroke-width="1"/><circle class="fxbub" cx="${x - 1}" cy="16" r=".9" fill="#fff"/><circle class="fxbub" style="animation-delay:-.8s" cx="${x + 1.5}" cy="19" r=".7" fill="#fff"/><path d="M${x} 24v16M${x - 5} 42h10" stroke="#e8e8f0" stroke-width="1.6" stroke-linecap="round"/></g></g>`;
-  return `${show([['#f5c451', '#fff3c4'], ['#ff5d8f', '#f5c451'], ['#7e9bff', '#fff'], ['#5fd38a', '#f5c451'], ['#e879f9', '#fff']], 9)}<div class="fxny">${svg('0 0 44 46', flute(12, 'fxclinkL', 10) + flute(32, 'fxclinkR', -10) + '<path class="fxclinks" d="M22 1l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff3c4"/>', 'fxglasses')}<b class="fxyear">${year}</b></div>`;
+  lebanon: {
+    sparks: ['#ff3b46', '#fff6e8', '#22c55e', '#f1d58b'],
+    cloth: LEBANON,
+    emblem: `<circle r="26" fill="#fbfaf6"/><circle r="26" fill="none" stroke="#ed1c24" stroke-width="3.2"/><path transform="translate(-16 -16.5) scale(1.6)" d="${CEDAR}" fill="#00a651"/>`,
+    kicker: 'Lebanon · 22 November 1943', title: 'Independence Day', ring: 'Lebanese Republic · 1943 ·', colors: ['#ed1c24', '#f4f1ea', '#00a651'],
+  },
+  greece: {
+    sparks: ['#4f8fe6', '#fff6e8', '#8cc0ff', '#f1d58b'],
+    cloth: GREECE,
+    emblem: `<circle r="26" fill="#0d5eaf"/><path d="M-4.6-17h9.2v12.4h12.4v9.2H4.6v12.4h-9.2V4.6h-12.4v-9.2h12.4z" fill="#fbfaf6"/><circle r="26" fill="none" stroke="#0a4a8c" stroke-width="1.4"/>`,
+    kicker: 'Greece · 25 March 1821', title: 'Independence Day', ring: 'Hellenic Republic · 1821 ·', colors: ['#0d5eaf', '#f4f1ea', '#0d5eaf'],
+  },
+  usa: {
+    sparks: ['#ff4d5e', '#fff6e8', '#5b8cff', '#f1d58b'],
+    cloth: USA,
+    emblem: `<circle r="26" fill="#2b2f6b"/>${star('#fbfaf6', 5.2)}<circle r="21" fill="none" stroke="#b22234" stroke-width="1.6"/><circle r="26" fill="none" stroke="#1d2050" stroke-width="1.4"/>`,
+    kicker: 'United States · 4 July 1776', title: 'Independence Day', ring: 'United States of America · 1776 ·', colors: ['#d23a4a', '#f4f1ea', '#5b6bff'],
+  },
 };
 
-const fu = () => svg('0 0 120 46', `
-  ${[16, 104].map((x, k) => `<g class="fxswing" style="transform-origin:${x}px 0;animation-delay:${-k * 1.5}s"><line x1="${x}" y1="0" x2="${x}" y2="10" stroke="#f5c451"/><ellipse cx="${x}" cy="20" rx="9" ry="10" fill="#d7263d"/><path d="M${x - 5} 11h10M${x - 5} 29h10" stroke="#f5c451" stroke-width="2"/><path d="M${x} 30v10" stroke="#f5c451"/></g>`).join('')}
-  <g class="fxswing" style="transform-origin:60px 0"><line x1="60" y1="0" x2="60" y2="6" stroke="#f5c451"/><rect x="47" y="8" width="26" height="26" transform="rotate(45 60 21)" fill="#d7263d" stroke="#f5c451" stroke-width="1.6"/><text x="60" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#f5c451" transform="rotate(180 60 22)">福</text></g>
-  ${[34, 86].map((x) => `<g>${[0, 1, 2, 3, 4].map((i) => `<rect class="fxcrack" style="animation-delay:${-i * 0.3}s" x="${x - 2.5}" y="${4 + i * 7}" width="5" height="6" rx="1" fill="#e63946"/>`).join('')}<line x1="${x}" y1="0" x2="${x}" y2="4" stroke="#f5c451"/></g>`).join('')}`, 'fxfu');
+const medallion = (n: Nation, key: string) => svg('0 0 100 100', `
+  <defs>${GOLD(`fxgd-${key}`)}<path id="fxring-${key}" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs>
+  <circle cx="50" cy="50" r="48" fill="url(#fxgd-${key})"/><circle cx="50" cy="50" r="44.6" fill="#11131d"/><circle cx="50" cy="50" r="43.4" fill="none" stroke="url(#fxgd-${key})" stroke-width=".7"/>
+  <g class="fxringtxt"><text font-family="Cinzel,serif" font-weight="600" font-size="${n.ring.length > 28 ? 7.2 : 8.4}" fill="url(#fxgd-${key})"><textPath href="#fxring-${key}" startOffset="0" textLength="224" lengthAdjust="spacing">${n.ring.toUpperCase()}</textPath></text></g>
+  <circle cx="50" cy="50" r="29.5" fill="none" stroke="url(#fxgd-${key})" stroke-width="1.2"/>
+  <g transform="translate(50 50)">${n.emblem}</g>`);
+
+const lockup = (n: Nation) => () => `<div class="fxlock" style="--n1:${n.colors[0]};--n2:${n.colors[1]};--n3:${n.colors[2]}"><span class="fxlflag"><span class="fxpole"></span><canvas></canvas></span><span class="fxlt"><small><i></i>${n.kicker}</small><b>${n.title}</b></span></div>`;
+
+// Draws the flag in thin vertical strips displaced by a travelling wave, then shades each strip by the wave's slope.
+function waveFlag(canvas: HTMLCanvasElement, cloth: string) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return () => {};
+  const img = new Image();
+  img.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10.4" width="480" height="312" preserveAspectRatio="none">${cloth}</svg>`)}`;
+  let raf = 0;
+  let w = 0, h = 0;
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const draw = (t: number) => {
+    const pad = h * 0.12, fh = h - pad * 2, strips = Math.max(60, Math.round(w)), sw = w / strips;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+    const wave = (u: number) => u * Math.PI * 2.4 - t / 520;
+    for (let i = 0; i < strips; i++) {
+      const u = i / strips;
+      const y = pad + Math.sin(wave(u)) * pad * 0.85 * Math.pow(u, 0.9);
+      ctx.drawImage(img, u * img.width, 0, img.width / strips, img.height, i * sw, y, sw + 0.5, fh);
+    }
+    ctx.globalCompositeOperation = 'source-atop';
+    const g = ctx.createLinearGradient(0, 0, w, 0);
+    for (let j = 0; j <= 24; j++) {
+      const u = j / 24;
+      const k = Math.cos(wave(u)) * Math.min(1, u * 3);
+      g.addColorStop(u, k > 0 ? `rgba(255,255,255,${(k * 0.22).toFixed(3)})` : `rgba(0,0,0,${(-k * 0.34).toFixed(3)})`);
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  };
+  const ro = new ResizeObserver(() => { size(); draw(performance.now()); });
+  img.decode().then(() => {
+    ro.observe(canvas);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (!document.hidden) draw(t); };
+    raf = requestAnimationFrame(loop);
+  }, () => {});
+  return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+}
+
+let stopFlag: (() => void) | null = null;
+let resizeBeside: (() => void) | null = null;
+
+// Puts a piece wherever the hero title leaves the most room: right of its longest line, or under the Arch logo on narrow screens.
+function placeBeside(title: HTMLElement, seal: HTMLElement, reach = 14, cap = 170, min = 64, gap = 14, shift = 0) {
+  title.append(seal);
+  const h1 = title.querySelector('h1');
+  const logo = title.querySelector('.archlogo');
+  if (!h1 || !logo) return;
+  const fit = () => {
+    title.classList.remove('fxtop');
+    const k = title.getBoundingClientRect().width / title.offsetWidth || 1;
+    const px = (v: number) => `${v / k}px`;
+    const range = document.createRange();
+    range.selectNodeContents(h1);
+    const box = title.getBoundingClientRect();
+    const lines: { top: number; right: number }[] = [];
+    for (const r of range.getClientRects()) {
+      const l = lines.find((x) => Math.abs(x.top - r.top) < r.height / 2);
+      if (l) l.right = Math.max(l.right, r.right);
+      else lines.push({ top: r.top, right: r.right });
+    }
+    const panel = title.closest('section')?.getBoundingClientRect();
+    const edge = Math.min(box.right + reach * k, (panel?.right ?? box.right) - 10 * k);
+    let best = { size: 0, top: 0 };
+    lines.forEach((l, j) => {
+      const right = Math.max(...lines.slice(j).map((x) => x.right));
+      const h = box.bottom - (j ? l.top : box.top);
+      const size = Math.min(edge - right - gap * k, h, cap * k);
+      if (size > best.size) best = { size, top: (j ? l.top : box.top) - box.top + (h - size) / 2 };
+    });
+    if (best.size >= min * k) {
+      seal.hidden = false;
+      seal.style.width = seal.style.height = px(best.size);
+      seal.style.left = px(edge - box.left - best.size - shift * k);
+      seal.style.top = px(best.top);
+      return;
+    }
+    title.classList.add('fxtop');
+    const t = title.getBoundingClientRect();
+    const lr = logo.getBoundingClientRect();
+    const room = t.bottom - lr.bottom - 10 * k;
+    const size = Math.min(room, lr.width * 1.3, cap * 0.65 * k);
+    seal.hidden = size < 48 * k;
+    if (seal.hidden) { title.classList.remove('fxtop'); return; }
+    seal.style.width = seal.style.height = px(size);
+    seal.style.left = px(lr.left - t.left + (lr.width - size) / 2);
+    seal.style.top = px(lr.bottom - t.top + 10 * k + (room - size) / 2);
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  resizeBeside = fit;
+  window.addEventListener('resize', fit);
+}
+
+function loadFont(family: string) {
+  if (document.querySelector(`link[data-fx-font="${family}"]`)) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}&display=swap`;
+  l.dataset.fxFont = family;
+  document.head.append(l);
+}
+
+function mountNation(n: Nation, hdr: HTMLElement | null) {
+  const vars = `--n1:${n.colors[0]};--n2:${n.colors[1]};--n3:${n.colors[2]}`;
+  loadFont('Cinzel:wght@600;700');
+  if (hdr) { const a = el('', 'fxaccent'); a.setAttribute('style', vars); hdr.append(a); }
+  const aura = el('', 'fxaura'); aura.setAttribute('style', vars); document.body.append(aura);
+  const title = document.querySelector<HTMLElement>('.htitle');
+  if (title) placeBeside(title, el(medallion(n, 'seal'), 'fxseal'));
+  const canvas = hdr?.querySelector<HTMLCanvasElement>('.fxlflag canvas');
+  if (canvas) stopFlag = waveFlag(canvas, n.cloth);
+}
+
+// New Year: neon lettering over a mirror-tiled year, a mirror ball in the hero and disco light specks drifting over the page.
+const DISCO_TONES = ['#e9ecf4', '#9aa1b5', '#ffffff', '#6c7388', '#c6ccdb', '#858ca0', '#b4bbcc', '#dfe3ee', '#7c8398', '#f4f6fb', '#a9b0c2', '#5f6679', '#d0d5e2', '#8d94a8', '#bfc5d4', '#ececf3'];
+const mirror = (id: string, t = 8) => `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${t * 4}" height="${t * 4}">${DISCO_TONES.map((c, i) => `<rect x="${(i % 4) * t}" y="${Math.floor(i / 4) * t}" width="${t}" height="${t}" fill="${c}" stroke="#2c3041" stroke-width="${t / 11}"/>`).join('')}<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="${t * 4} 0" dur="6s" repeatCount="indefinite"/></pattern>`;
+const glint = (x: number, y: number, k: number, d: number) => `<path class="fxtw" style="animation-delay:${d}s" transform="translate(${x} ${y}) scale(${k})" d="M0-5Q.6-.6 5 0Q.6.6 0 5Q-.6.6-5 0Q-.6-.6 0-5Z" fill="#fff"/>`;
+
+// Hand-lettered marker greeting with a scribbled underline and doodled stars, wrapped in a softly breathing neon glow.
+const partyTitle = () => `<div class="fxparty"><span class="fxmark">Happy New Year <em>${YEAR}</em>${svg('0 0 200 14', '<path d="M3 9C50 3 110 13 197 5M20 12C80 8 130 10 180 9" fill="none" stroke-width="2.4" stroke-linecap="round"/>').replace('<svg ', '<svg preserveAspectRatio="none" ')}<i class="fxdood a">✦</i><i class="fxdood b">✧</i></span></div>`;
+
+const POPPER = svg('0 0 40 40', `<defs><linearGradient id="fxpc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff6fa8"/></linearGradient></defs><path d="M6 36L16 6l18 18z" fill="url(#fxpc)" stroke="#2a1f45" stroke-width="1"/><path d="M10 24l12-8M8 30l18-9M13 15l8-3" stroke="#f1d58b" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="25" cy="15" rx="10.5" ry="3.2" transform="rotate(45 25 15)" fill="#f1d58b" stroke="#a77a22" stroke-width=".8"/>`);
+
+const DISCO = svg('0 0 100 100', `<defs>
+    ${mirror('fxdisco')}
+    <radialGradient id="fxdhi" cx=".34" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="fxdtint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cff" stop-opacity=".22"/><stop offset="1" stop-color="#ff6fa8" stop-opacity=".22"/></linearGradient>
+  </defs>
+  <rect x="45" y="0" width="10" height="7" rx="1.5" fill="#c9a24a"/>
+  <circle cx="50" cy="53" r="45" fill="url(#fxdisco)"/><circle cx="50" cy="53" r="45" fill="url(#fxdtint)"/><circle cx="50" cy="53" r="45" fill="url(#fxdhi)"/>
+  ${glint(30, 32, 1.4, 0)}${glint(64, 70, 1, -0.7)}${glint(44, 84, 0.8, -1.3)}`);
+
+// Gold stars and small mirror balls dangling on strings from the header, over the gaps between the panels' content.
+const HANGING = (() => {
+  const star = '<svg viewBox="-10 -10 20 20"><defs><linearGradient id="fxhs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#e6c370"/><stop offset="1" stop-color="#a77a22"/></linearGradient></defs><path d="M0-9.5l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L0 5 -5.7 8 -4.6 1.7-9.2-2.8l6.4-.9z" fill="url(#fxhs)" stroke="#8a6420" stroke-width=".5"/></svg>';
+  const ball = '<svg viewBox="-10 -10 20 20"><defs><radialGradient id="fxhb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c6ccdb"/><stop offset="1" stop-color="#5f6679"/></radialGradient></defs><rect x="-1.6" y="-10" width="3.2" height="2.2" fill="#c9a24a"/><circle r="8" cy="1" fill="url(#fxhb)"/><path d="M-8 1h16M-7 -3h14M-7 5h14M0-7v16M-4-6v14M4-6v14" stroke="#4a5063" stroke-width=".45" opacity=".55"/></svg>';
+  const items: [number, number, 'star' | 'ball', number][] = [[25, 26, 'star', 15], [28.5, 44, 'ball', 13], [32, 18, 'star', 11], [35.5, 36, 'ball', 15], [38.5, 22, 'star', 13], [56, 30, 'ball', 14], [60, 16, 'star', 12], [63.5, 40, 'star', 16], [67, 24, 'ball', 12], [71, 34, 'star', 13]];
+  return items.map(([x, len, kind, size], i) => `<i style="left:${x}%;--len:${len}px;--sz:${size}px;animation-delay:${(-i * 0.43).toFixed(2)}s">${kind === 'star' ? star : ball}</i>`).join('');
+})();
+
+const SPECK_COLORS = ['rgba(255,255,255,.55)', 'rgba(255,170,210,.5)', 'rgba(150,190,255,.5)', 'rgba(241,213,139,.55)'];
+const specks = () => Array.from({ length: 46 }, (_, i) => `<i style="left:${((i * 37) % 100) + ((i * 13) % 7) / 10}%;top:${((i * 61) % 100) + ((i * 7) % 5) / 10}%;--s:${2 + (i % 4)}px;background:${SPECK_COLORS[i % 4]};animation-delay:${(-i * 0.29).toFixed(2)}s"></i>`).join('');
+
+function mountParty() {
+  loadFont('Permanent Marker');
+  const hdr = document.querySelector<HTMLElement>('.hdr');
+  if (hdr) hdr.append(el(HANGING, 'fxhang'));
+  for (const p of document.querySelectorAll<HTMLElement>('.main>section,.ftr')) p.prepend(el('', 'fxled'));
+  document.body.append(el(POPPER, 'fxpop l'), el(POPPER, 'fxpop r'));
+  document.body.append(el(specks(), 'fxspecks'));
+  const title = document.querySelector<HTMLElement>('.htitle');
+  if (title) placeBeside(title, el(DISCO, 'fxseal fxdisco'));
+}
+
+// Christmas: bulb letters between two trees in the header, and the grotto of the Nativity under the North Star in the hero.
+const TREE = (cls: string) => svg('0 0 40 46', `<rect x="18" y="39" width="4" height="7" fill="#6b4429"/><path d="M20 5L9 20h6L6 31h7L3 41h34l-10-10h7l-9-11h6z" fill="#1f7a3a"/><path d="M15 20h4M13 31h5M24 31h4M8 41h6M26 41h6" stroke="#f4f8ff" stroke-width="1.6" stroke-linecap="round"/><path d="M12 17q8 5 16 0M9 27q11 6 22 0M6 37q14 6 28 0" stroke="#f5c451" stroke-width="1" fill="none"/>${[[15, 19, '#ef4444'], [25, 18, '#60a5fa'], [12, 29, '#facc15'], [21, 30, '#ef4444'], [29, 28, '#e879f9'], [9, 39, '#60a5fa'], [18, 40, '#facc15'], [27, 39, '#ef4444'], [33, 38, '#22d3ee']].map(([x, y, c], i) => `<circle class="fxtw" style="animation-delay:${-i * 0.37}s" cx="${x}" cy="${y}" r="1.7" fill="${c}"/>`).join('')}<path d="M20 0l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ffd95e"/>`, cls);
+
+const xmasTitle = () => `<div class="fxxmas">${TREE('fxxtree')}<span class="fxbulbs">${[...'MERRY CHRISTMAS'].map((c, i) => (c === ' ' ? '<i></i>' : `<b style="animation-delay:${(-i * 0.3).toFixed(2)}s">${c}</b>`)).join('')}</span>${TREE('fxxtree')}</div>`;
+
+const GROTTO = `<div class="fxcreche">${svg('0 0 120 40', `<defs><linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
+  <path d="M60 18L46 40h28z" fill="url(#gBeam)"/>
+  <g class="fxnstar"><path d="M60 0l2.6 12.4L76 15l-13.4 2.6L60 34l-2.6-16.4L44 15l13.4-2.6z" fill="#fff6c8"/><path d="M60 6l1.4 7.6L69 15l-7.6 1.4L60 26l-1.4-9.6L51 15l7.6-1.4z" fill="#ffd95e"/><circle cx="60" cy="15" r="2.4" fill="#fff"/></g>`, 'fxcstar')}<img src="/media/creche.webp" alt="" width="480" height="429" decoding="async">${svg('0 0 120 120', `<defs><path id="fxarc" d="M-4 100Q60 140 124 100"/></defs><path transform="translate(0 33) scale(1 .62) translate(0 -31)" d="M15.5 34.2Q17 30.4 21 30.6Q25 28.4 30 29.6Q36 27.6 42 29.4Q48 27.4 54 29Q60 27 66 28.8Q72 27 78 28.8Q84 27.2 90 29.6Q95 29 98.8 34Q96.6 32.6 94 33.2Q92.6 35.8 91 33.4Q86 32 80 32.6Q78.6 35.2 77 32.4Q70 31.6 62 32Q60.4 34.6 59 31.8Q50 31.8 42 32.4Q40.4 35 39 32.4Q32 32.2 26 32.8Q24.6 35.4 23 33Q19 33 15.5 34.2z" fill="#f7fbff" fill-opacity=".92" stroke="rgba(160,190,230,.5)" stroke-width=".3"/><g class="fxcsnow">${[[14, 18, .9], [30, 44, .7], [52, 12, .8], [70, 52, .6], [88, 22, .9], [104, 46, .7], [40, 70, .6], [96, 74, .8], [22, 62, .7], [62, 36, .6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" style="animation-delay:${(-i * 0.6).toFixed(1)}s"/>`).join('')}</g><text text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="700" font-size="14.5" letter-spacing="1.2" fill="#fff8ea" stroke="rgba(20,12,8,.75)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><textPath href="#fxarc" startOffset="50%">Jesus is Born</textPath></text>`, 'fxcarc')}</div>`;
 
 const HATS = {
   santa: svg('0 0 60 40', '<path d="M8 30q14-30 38-24q8 3 4 14q-4-7-12-6l4 16z" fill="#c8102e"/><rect x="4" y="28" width="44" height="8" rx="4" fill="#fff"/><circle cx="51" cy="21" r="5" fill="#fff"/>'),
   party: svg('0 0 60 40', '<path d="M18 36L30 2l12 34z" fill="#7b5cd6"/><path d="M22 26l14-8M24 33l16-8M26 16l8-5" stroke="#f5c451" stroke-width="2.4"/><circle cx="30" cy="3" r="4" fill="#ff5d8f"/>'),
   leprechaun: svg('0 0 60 40', '<rect x="16" y="6" width="28" height="24" rx="2" fill="#1f7a3a"/><rect x="6" y="28" width="48" height="7" rx="3.5" fill="#1f7a3a"/><rect x="16" y="22" width="28" height="5" fill="#111"/><rect x="26" y="20" width="8" height="9" rx="1" fill="none" stroke="#f5c451" stroke-width="2"/><g transform="translate(40 12)" fill="#5fd38a"><circle cy="-3" r="3"/><circle cx="-3" cy="1" r="3"/><circle cx="3" cy="1" r="3"/></g>'),
   ears: svg('0 0 60 40', '<path d="M18 38q-10-36 2-36q8 2 4 36z" fill="#f4f1ec"/><path d="M19 34q-5-26 1-28q3 2 1 28z" fill="#ffb3c7"/><path d="M36 38q-2-36 10-34q8 4-4 36z" fill="#f4f1ec"/><path d="M38 34q1-24 7-26q2 3-4 26z" fill="#ffb3c7"/>'),
-  uncleSam: svg('0 0 60 40', '<rect x="16" y="2" width="28" height="28" rx="2" fill="#fff"/>' + [0, 1, 2].map((i) => `<rect x="${18 + i * 9}" y="2" width="4.5" height="28" fill="#b22234"/>`).join('') + '<rect x="16" y="20" width="28" height="6" fill="#3c3b6e"/><circle cx="24" cy="23" r="1.2" fill="#fff"/><circle cx="30" cy="23" r="1.2" fill="#fff"/><circle cx="36" cy="23" r="1.2" fill="#fff"/><rect x="6" y="29" width="48" height="6" rx="3" fill="#3c3b6e"/>'),
   witch: svg('0 0 60 40', '<path d="M14 32Q30 22 34 2q2 10 14 30z" fill="#2a1f3d"/><path d="M34 2q8 4 12 0" stroke="#2a1f3d" stroke-width="3" fill="none"/><ellipse cx="30" cy="33" rx="28" ry="5" fill="#2a1f3d"/><rect x="18" y="26" width="26" height="5" fill="#a855f7"/><rect x="28" y="25.5" width="6" height="6" fill="none" stroke="#f5c451" stroke-width="1.6"/>'),
   pilgrim: svg('0 0 60 40', '<path d="M18 30l3-26h18l3 26z" fill="#1d1d22"/><rect x="6" y="28" width="48" height="7" rx="3.5" fill="#1d1d22"/><rect x="18" y="22" width="24" height="5" fill="#6b4429"/><rect x="25" y="20.5" width="10" height="8" fill="none" stroke="#f5c451" stroke-width="2"/>'),
 };
 
 const FOOT = {
-  christmas: svg('0 0 110 30', '<g transform="translate(0 2)"><circle cx="16" cy="21" r="8" fill="#f4f8ff"/><circle cx="16" cy="9" r="6" fill="#f4f8ff"/><circle cx="14" cy="8" r=".9" fill="#222"/><circle cx="18" cy="8" r=".9" fill="#222"/><path d="M16 10l4 1-4 1z" fill="#f97316"/><path d="M10 14h12" stroke="#c8102e" stroke-width="2.4"/><path d="M11 6h10l-2-6h-6z" fill="#222"/><rect x="9" y="5" width="14" height="2" fill="#222"/><path d="M8 18l-6-4M24 18l6-4" stroke="#6b4429" stroke-width="1.4"/></g><rect x="40" y="13" width="20" height="17" rx="1.5" fill="#d7263d"/><rect x="48" y="13" width="4" height="17" fill="#f5c451"/><path d="M50 13q-7-7-8 0M50 13q7-7 8 0" stroke="#f5c451" stroke-width="2" fill="none"/><rect x="64" y="17" width="15" height="13" rx="1.5" fill="#22a05a"/><rect x="70" y="17" width="3" height="13" fill="#f1faee"/><rect x="83" y="20" width="12" height="10" rx="1.5" fill="#3a6ff7"/><rect x="88" y="20" width="2.5" height="10" fill="#f5c451"/>'),
-  'new-year': svg('0 0 110 30', `<g transform="rotate(-18 30 20)"><rect x="24" y="8" width="11" height="22" rx="4" fill="#1f4d2e"/><rect x="27" y="2" width="5" height="8" fill="#1f4d2e"/><rect x="26" y="1" width="7" height="3" fill="#d4af37"/><rect x="24" y="14" width="11" height="7" fill="#f5c451"/></g>${Array.from({ length: 14 }, (_, i) => `<rect x="${44 + ((i * 37) % 60)}" y="${18 + ((i * 13) % 11)}" width="3" height="${i % 2 ? 3 : 5}" transform="rotate(${i * 40} ${45 + ((i * 37) % 60)} ${20 + ((i * 13) % 11)})" fill="${['#f5c451', '#ff5d8f', '#7e9bff', '#5fd38a'][i % 4]}"/>`).join('')}`),
   'lunar-new-year': svg('0 0 110 30', '<g transform="translate(20 0)"><rect x="0" y="6" width="18" height="24" rx="2" fill="#d7263d"/><path d="M0 8l9 7 9-7" stroke="#f5c451" stroke-width="1.4" fill="none"/><circle cx="9" cy="20" r="3.5" fill="#f5c451"/></g>' + [52, 66, 80].map((x) => `<circle cx="${x}" cy="23" r="7" fill="#f97316"/><path d="M${x} 16q2-4 5-3" stroke="#3f8f4f" stroke-width="1.6" fill="none"/>`).join('')),
   valentines: svg('0 0 110 30', `${heartPath(1.6, '#8c1d2c', 40, 20)}${heartPath(1.4, '#c8102e', 40, 19)}<circle cx="34" cy="17" r="2" fill="#5a2d1a"/><circle cx="40" cy="20" r="2" fill="#5a2d1a"/><circle cx="46" cy="17" r="2" fill="#5a2d1a"/><path d="M72 30q2-12-1-20" stroke="#3f8f4f" stroke-width="1.8" fill="none"/><path d="M72 16q-6-2-6 4" stroke="#3f8f4f" stroke-width="1.4" fill="none"/><circle cx="71" cy="9" r="5.5" fill="#c8102e"/><path d="M68 8q3-4 6 0q-3 3-6 0" fill="#8c1d2c"/>`),
   'st-patricks': svg('0 0 110 30', '<g transform="translate(18 2)"><ellipse cx="20" cy="9" rx="13" ry="3.5" fill="#f5c451"/><circle cx="13" cy="7" r="3" fill="#ffd95e"/><circle cx="20" cy="5" r="3" fill="#ffd95e"/><circle cx="27" cy="7" r="2.6" fill="#ffd95e"/><path d="M6 10h28l-4 18H10z" fill="#1c1c22"/><rect x="5" y="9" width="30" height="3.5" rx="1.75" fill="#2b2b33"/></g><path d="M66 28v-14q0-9 9-9t9 9v14" stroke="#c0c4cc" stroke-width="4" fill="none"/><circle cx="66" cy="16" r="1" fill="#555"/><circle cx="84" cy="16" r="1" fill="#555"/>'),
   easter: svg('0 0 110 30', '<path d="M18 16h40l-5 14H23z" fill="#b8874a"/><path d="M20 20h36M22 25h32" stroke="#8c6234" stroke-width="1.4"/><path d="M20 16q18-22 36 0" stroke="#8c6234" stroke-width="2.4" fill="none"/><ellipse cx="28" cy="14" rx="5" ry="6.5" fill="#ffc8dd"/><ellipse cx="38" cy="13" rx="5" ry="6.5" fill="#bde0fe"/><ellipse cx="48" cy="14" rx="5" ry="6.5" fill="#fff1a8"/><path d="M33 13l2 1.5 3-2 3 2 2-1.5" stroke="#fff" fill="none"/><ellipse cx="78" cy="22" rx="6" ry="7.5" fill="#caffbf"/><path d="M72 22h12" stroke="#fff" stroke-width="1.6"/><ellipse cx="94" cy="23" rx="5" ry="6.5" fill="#e4c1f9"/><circle cx="92" cy="21" r="1.2" fill="#fff"/><circle cx="96" cy="25" r="1.2" fill="#fff"/>'),
-  'independence-day': svg('0 0 110 30', [20, 38, 56, 74, 92].map((x, i) => `<path class="fxtw" style="animation-delay:${-i * 0.5}s" d="M${x} ${10 + (i % 2) * 6}l2 5h5.3l-4.3 3.2 1.6 5.3-4.6-3.3-4.6 3.3 1.6-5.3-4.3-3.2h5.3z" fill="${['#e63946', '#f1faee', '#4d7cff'][i % 3]}"/>`).join('')),
   halloween: svg('0 0 110 30', `${[[20, 12, 9], [50, 9, 7]].map(([x, rx, ry]) => `<ellipse cx="${x}" cy="${30 - ry}" rx="${rx}" ry="${ry}" fill="#e8741c"/><ellipse cx="${x}" cy="${30 - ry}" rx="${rx / 2.4}" ry="${ry}" fill="#f28c28"/><path d="M${x} ${30 - ry * 2}c0-3 2-4 3-5" stroke="#4d7a2a" stroke-width="2" fill="none"/><path class="fxglow" d="M${x - rx / 2} ${28 - ry * 1.3}l2.4 2.4h-4.8zM${x + rx / 2} ${28 - ry * 1.3}l-2.4 2.4h4.8zM${x - rx / 2} ${30 - ry * 0.6}q${rx / 2} ${ry / 2.2} ${rx} 0" fill="#ffd166" stroke="#ffd166"/>`).join('')}<g transform="translate(74 14) rotate(-20)"><rect x="0" y="4" width="14" height="8" rx="4" fill="#a855f7"/><path d="M0 8l-5-4v8zM14 8l5-4v8z" fill="#a855f7"/></g><g transform="translate(90 18) rotate(15)"><rect x="0" y="4" width="12" height="7" rx="3.5" fill="#22c55e"/><path d="M0 7.5l-4-3v6zM12 7.5l4-3v6z" fill="#22c55e"/></g>`),
   diwali: svg('0 0 110 30', [20, 42, 64, 86].map((x) => diya(x, 22)).join('')),
   thanksgiving: svg('0 0 110 30', '<ellipse cx="34" cy="27" rx="26" ry="3.4" fill="#d9d4ca"/><path d="M12 26L34 10l22 16z" fill="#c76a1e"/><path d="M12 26L34 10l22 16" stroke="#e9b26a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M14 26h40" stroke="#a65314" stroke-width="1"/><path d="M28 13q6-6 12 0q-3 4-6 2q-3 2-6-2z" fill="#fffaf0"/><path d="M33 9q1-3 2 0" stroke="#fffaf0" stroke-width="2" stroke-linecap="round"/><g transform="translate(70 4)"><path d="M6 24q-6-12 2-22q8 10 2 22z" fill="#f2c94c"/><path d="M5 8l3 1M4 12l4 1M4 16l4 1M5 20l3 1M10 8l-2 1M11 12l-3 1M11 16l-3 1" stroke="#c99a2a" stroke-width=".8"/><path d="M6 24q-8-4-10-14q6 4 10 14zM8 24q8-4 10-14q-6 4-10 14z" fill="#9bb36a"/></g><path d="M96 28l6-12l5 9z" fill="#b5452b"/>'),
-} satisfies Record<FestiveId, string>;
+} satisfies Partial<Record<FestiveId, string>>;
 
 const CORNER = {
   web: svg('0 0 70 70', '<g stroke="rgba(230,230,240,.5)" stroke-width=".9" fill="none"><path d="M0 0L70 24M0 0L52 52M0 0L24 70M0 0L70 0M0 0L0 70"/><path d="M18 0Q15 6 0 18M36 0Q31 13 0 36M56 0Q48 22 0 56M70 9Q58 36 9 70"/></g>'),
   rose: svg('0 0 70 70', '<path d="M8 66q14-26 30-36" stroke="#3f8f4f" stroke-width="2.4" fill="none"/><path d="M20 50q-12-2-10 8q8 0 10-8zM26 42q10-10 14 0q-8 4-14 0z" fill="#4c9a52"/><circle cx="42" cy="26" r="11" fill="#c8102e"/><path d="M36 24q6-8 12 0q-6 5-12 0M38 30q4 4 8 0" stroke="#8c1d2c" stroke-width="1.6" fill="none"/>'),
-  streamers: svg('0 0 70 70', '<path d="M4 4q20 4 14 14t14 14q-6 10 14 14" stroke="#f5c451" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 10q10 14 2 22t10 18" stroke="#d9dde6" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10 4q14 8 26 0t18 10" stroke="#ff5d8f" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
-  fan: svg('0 0 80 44', `<g transform="translate(40 0)">${Array.from({ length: 9 }, (_, i) => `<path d="M0 0L${Math.cos(Math.PI * (i / 9)) * 38} ${Math.sin(Math.PI * (i / 9)) * 38}L${Math.cos(Math.PI * ((i + 1) / 9)) * 38} ${Math.sin(Math.PI * ((i + 1) / 9)) * 38}z" fill="${['#b22234', '#fff', '#3c3b6e'][i % 3]}"/>`).join('')}<circle r="9" fill="#3c3b6e"/><path d="M0-4l1.2 3h3.2l-2.6 2 1 3.2L0 2.3-2.8 4.2l1-3.2-2.6-2h3.2z" fill="#fff" transform="translate(0 2)"/></g>`),
   leaves: svg('0 0 70 70', '<path d="M6 8q20 20 46 22" stroke="#6b4429" stroke-width="2" fill="none"/>' + [[16, 16, 30, '#d9631e'], [30, 24, -10, '#b5452b'], [44, 28, 50, '#e3a33b'], [24, 8, 80, '#8c4a2f']].map(([x, y, r, c]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0-9Q8 0 0 9Q-8 0 0-9Z" fill="${c}"/>`).join('') + '<g transform="translate(52 34)"><ellipse cy="4" rx="4" ry="5" fill="#a0692f"/><path d="M-5 0h10q0-4-5-4t-5 4z" fill="#6b4429"/></g>'),
 };
 
 export const DECOR: Record<FestiveId, Decor> = {
-  christmas: { center: xmas, hat: HATS.santa, foot: FOOT.christmas, caps: true, lights: true, icicles: true, fall: 'snow' },
-  'new-year': { center: newYear, hat: HATS.party, foot: FOOT['new-year'], corner: CORNER.streamers },
-  'lunar-new-year': { center: fu, foot: FOOT['lunar-new-year'], lanterns: true },
-  valentines: { center: cupid, foot: FOOT.valentines, corner: CORNER.rose, fall: 'hearts' },
-  'st-patricks': { center: rainbow, hat: HATS.leprechaun, foot: FOOT['st-patricks'], fall: 'clovers' },
-  easter: { center: bunny, hat: HATS.ears, foot: FOOT.easter },
-  'independence-day': { center: flag, hat: HATS.uncleSam, foot: FOOT['independence-day'], corner: CORNER.fan },
-  halloween: { center: moon, hat: HATS.witch, foot: FOOT.halloween, corner: CORNER.web, spider: true },
-  diwali: { center: rangoli, foot: FOOT.diwali, toran: true },
-  thanksgiving: { center: farm, hat: HATS.pilgrim, foot: FOOT.thanksgiving, corner: CORNER.leaves },
+  christmas: { center: xmasTitle, hat: HATS.santa, caps: true, lights: true, fall: 'snow', grotto: true },
+  'new-year': { center: partyTitle, hat: HATS.party, party: true, fireworks: ['#f1d58b', '#fff6e8', '#ff6fa8', '#7fb2ff', '#b48cff'], foil: ['#e6c370', '#f6e7b8', '#c9ced9', '#eef1f6', '#e8a1bf'], poppers: true },
+  'lunar-new-year': { center: greeting('lunar-new-year'), foot: FOOT['lunar-new-year'], lanterns: true },
+  valentines: { center: greeting('valentines'), foot: FOOT.valentines, corner: CORNER.rose, fall: 'hearts' },
+  'st-patricks': { center: greeting('st-patricks'), hat: HATS.leprechaun, foot: FOOT['st-patricks'], fall: 'clovers' },
+  easter: { center: greeting('easter'), hat: HATS.ears, foot: FOOT.easter },
+  'independence-day': { center: lockup(NATIONS.usa), nation: NATIONS.usa, fireworks: NATIONS.usa.sparks },
+  'greek-independence': { center: lockup(NATIONS.greece), nation: NATIONS.greece, fireworks: NATIONS.greece.sparks },
+  'lebanese-independence': { center: lockup(NATIONS.lebanon), nation: NATIONS.lebanon, fireworks: NATIONS.lebanon.sparks },
+  halloween: { center: greeting('halloween'), hat: HATS.witch, foot: FOOT.halloween, corner: CORNER.web, spider: true },
+  diwali: { center: greeting('diwali'), foot: FOOT.diwali, toran: true },
+  thanksgiving: { center: greeting('thanksgiving'), hat: HATS.pilgrim, foot: FOOT.thanksgiving, corner: CORNER.leaves },
 };
 
 const LANTERN = svg('0 0 40 90', '<line x1="20" y1="0" x2="20" y2="22" stroke="#f5c451" stroke-width="1.5"/><rect x="12" y="20" width="16" height="5" rx="1.5" fill="#f5c451"/><ellipse cx="20" cy="42" rx="17" ry="18" fill="#d7263d"/><path d="M20 24v36M11 27q-5 15 0 30M29 27q5 15 0 30" stroke="#b01e30" stroke-width="1.5" fill="none"/><rect x="12" y="58" width="16" height="5" rx="1.5" fill="#f5c451"/><path d="M16 63v20M20 63v24M24 63v20" stroke="#f5c451" stroke-width="1.5"/>', 'lan');
@@ -241,6 +371,10 @@ export function clearDecor() {
   document.querySelectorAll('[data-fx]').forEach((n) => n.remove());
   if (resizeHat) window.removeEventListener('resize', resizeHat);
   resizeHat = null;
+  stopFlag?.();
+  stopFlag = null;
+  if (resizeBeside) window.removeEventListener('resize', resizeBeside);
+  resizeBeside = null;
 }
 
 export function mountDecor(id: FestiveId) {
@@ -256,7 +390,9 @@ export function mountDecor(id: FestiveId) {
   if (d.corner && hero) hero.prepend(el(d.corner, `fxcorner fxcorner-${id}`));
   if (d.caps) for (const p of panels) p.prepend(el('', 'fxcap'), el('', 'fxfrost'));
   if (d.lights && hdr) hdr.prepend(el(lights(), 'fxlights'));
-  if (d.icicles) for (const p of panels.slice(0, -1)) p.prepend(el('', 'fxice'));
+  if (d.nation) mountNation(d.nation, hdr);
+  if (d.party) mountParty();
+  if (d.grotto) { loadFont('Cinzel Decorative:wght@700'); const title = document.querySelector<HTMLElement>('.htitle'); if (title) placeBeside(title, el(GROTTO, 'fxseal fxgrotto'), 28, 260, 96, 4, 14); }
   if (d.toran && hdr) { const t = el('', 'fxtoran'); t.style.backgroundImage = TORAN; hdr.prepend(t); }
   if (d.spider && hdr) hdr.prepend(el(SPIDER, 'fxspiderwrap'));
   if (d.lanterns) document.body.append(el(LANTERN + LANTERN, 'fxlan'));
