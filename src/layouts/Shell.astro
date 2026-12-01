@@ -48,6 +48,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           document.querySelector('meta[name="theme-color"]').setAttribute('content', ACCENTS[i]);
         }
       } catch (e) {}
+      // Software-rendered browsers (no GPU compositing) redraw the frosted glass on the CPU every frame; give them a lighter mode.
+      try {
+        var gl = document.createElement('canvas').getContext('webgl');
+        var dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        var gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) document.documentElement.classList.add('lowfx');
+        var lose = gl && gl.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+      } catch (e) {}
     </script>
     <ClientRouter />
   </head>

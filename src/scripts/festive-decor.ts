@@ -14,7 +14,6 @@ interface Decor {
   spider?: boolean;
   nation?: Nation;
   party?: boolean;
-  grotto?: boolean;
   fireworks?: string[];
   foil?: string[];
   poppers?: boolean;
@@ -38,7 +37,6 @@ interface Greeting {
 
 const heartBit = (c: string) => `<path d="M0 3C-5-.5-2.5-4.5 0-1.5C2.5-4.5 5-.5 0 3Z" fill="${c}"/>`;
 const clover = (c: string, k = 1) => `<g transform="scale(${k})" fill="${c}">${[0, 120, 240].map((r) => `<path transform="rotate(${r})" d="M0 0C-3-1-3.4-4.6-1.4-4.6C-.6-4.6 0-4 0-3.4C0-4 .6-4.6 1.4-4.6C3.4-4.6 3-1 0 0Z"/>`).join('')}<path d="M0 0q1 3 2.4 4" stroke="${c}" stroke-width=".7" fill="none"/></g>`;
-const star = (c: string, k = 1) => `<path transform="scale(${k})" d="M0-3.6l1 2.4 2.5.2-1.9 1.6.6 2.5L0 1.8-2.2 3.1l.6-2.5-1.9-1.6 2.5-.2z" fill="${c}"/>`;
 const leaf = (c: string, k = 1, r = 0) => `<g transform="rotate(${r}) scale(${k})"><path d="M0-4Q3.4 0 0 4Q-3.4 0 0-4Z" fill="${c}"/><path d="M0-3.4V4" stroke="#5a3420" stroke-width=".4"/></g>`;
 const sparkle = (c: string, k = 1) => `<path transform="scale(${k})" d="M0-3.6Q.5-.5 3.6 0Q.5.5 0 3.6Q-.5.5-3.6 0Q-.5-.5 0-3.6Z" fill="${c}"/>`;
 const lantern = '<path d="M0-1.4v1.4" stroke="#f5c451" stroke-width=".5"/><rect x="-1.4" y="-.2" width="2.8" height=".8" fill="#f5c451"/><ellipse cy="2.8" rx="2.6" ry="2.4" fill="#e11d48"/><rect x="-1.4" y="4.9" width="2.8" height=".8" fill="#f5c451"/>';
@@ -84,11 +82,11 @@ const greeting = (id: FestiveId) => () => {
   const bit = (i: number) => (g.bit === 'leaf' ? leaf(['#d9631e', '#b5452b', '#e3a33b'][i % 3], 1, i * 53) : g.bit);
   return `${svg(`0 0 ${w} 40`, `
   <defs><linearGradient id="fxg-${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${g.colors[0]}"/><stop offset=".5" stop-color="${g.colors[1]}"/><stop offset="1" stop-color="${g.colors[2]}"/></linearGradient></defs>
-  <path d="M40 2.4Q${w / 2} 9.4 ${w - 40} 2.4" stroke="${g.stem ?? '#d4af37'}" stroke-width=".7" fill="none"/>${hang}
+  <g class="fxdeco"><path d="M40 2.4Q${w / 2} 9.4 ${w - 40} 2.4" stroke="${g.stem ?? '#d4af37'}" stroke-width=".7" fill="none"/>${hang}</g>
   <g font-family="'Chakra Petch',sans-serif" font-weight="700" font-size="29" text-anchor="middle">
     ${g.rim ? t(34.2, g.rim) : ''}${t(36, `url(#fxg-${id})`, ' stroke="rgba(10,8,20,.75)" stroke-width=".7" paint-order="stroke"')}
   </g>
-  <g transform="translate(22 34)">${g.end}</g><g transform="translate(${w - 22} 34) scale(-1 1)">${g.end}</g>`, 'fxgreet').replace('<svg ', `<svg style="max-width:${Math.round(w * 1.2)}px" `)}${SCATTER.map(([l, tp, k], i) => `<b class="fxfl" style="left:${l}%;top:${tp}px;--k:${k}">${svg('-4.5 -4.5 9 9', bit(i))}</b>`).join('')}`;
+  <g class="fxdeco"><g transform="translate(22 34)">${g.end}</g><g transform="translate(${w - 22} 34) scale(-1 1)">${g.end}</g></g>`, 'fxgreet').replace('<svg ', `<svg style="max-width:${Math.round(w * 1.2)}px" `)}${SCATTER.map(([l, tp, k], i) => `<b class="fxfl" style="left:${l}%;top:${tp}px;--k:${k}">${svg('-4.5 -4.5 9 9', bit(i))}</b>`).join('')}`;
 };
 
 const LIGHTS = ['#ef4444', '#facc15', '#22c55e', '#60a5fa', '#e879f9', '#fb923c'];
@@ -96,8 +94,8 @@ const lights = (n = 36) => `${svg(`0 0 ${n * 10} 12`, `<path d="M0 2${Array.from
 
 const heartPath = (s: number, c: string, x = 0, y = 0) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-10-1-5-9 0-3C5-9 10-1 0 6Z" fill="${c}"/>`;
 
-// National days: a commemorative lockup, a cloth-shaded waving flag, a gold seal and a faint aura in the flag colours.
-export interface Nation { sparks: string[]; cloth: string; emblem: string; kicker: string; title: string; ring: string; colors: [string, string, string] }
+// National days: a commemorative lockup with a cloth-shaded waving flag and a faint aura in the flag colours.
+export interface Nation { sparks: string[]; cloth: string; kicker: string; title: string; colors: [string, string, string] }
 
 const CEDAR = (() => {
   const r = [[10, 2], [11.6, 4.4], [11, 4.5], [13.6, 6.8], [12.4, 7], [15.8, 9.6], [14, 9.8], [18.2, 12.8], [15.6, 13], [19.6, 15.4], [11, 15.2], [11, 18.6]];
@@ -108,7 +106,6 @@ const LEBANON = `<rect width="16" height="10.4" fill="#fff"/><rect width="16" he
 const USA = `${Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 10.4) / 13}" width="16" height="${10.4 / 13 + 0.02}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`).join('')}<rect width="6.4" height="5.6" fill="#3c3b6e"/>${Array.from({ length: 9 }, (_, r) => Array.from({ length: r % 2 ? 5 : 6 }, (_, c) => `<circle cx="${0.53 + c * 1.07 + (r % 2) * 0.53}" cy="${0.4 + r * 0.6}" r=".2" fill="#fff"/>`).join('')).join('')}`;
 const GREECE = `${Array.from({ length: 9 }, (_, i) => `<rect y="${(i * 10.4) / 9}" width="16" height="${10.4 / 9 + 0.02}" fill="${i % 2 ? '#fff' : '#0d5eaf'}"/>`).join('')}<rect width="5.8" height="5.8" fill="#0d5eaf"/><path d="M2.9 0v5.8M0 2.9h5.8" stroke="#fff" stroke-width="1.15"/>`;
 
-const GOLD = (id: string) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".35" stop-color="#e6c370"/><stop offset=".7" stop-color="#b88a2d"/><stop offset="1" stop-color="#f1d58b"/></linearGradient>`;
 
 const YEAR = new Date().getMonth() >= 6 ? new Date().getFullYear() + 1 : new Date().getFullYear();
 
@@ -117,29 +114,20 @@ const NATIONS: Record<'lebanon' | 'greece' | 'usa', Nation> = {
   lebanon: {
     sparks: ['#ff3b46', '#fff6e8', '#22c55e', '#f1d58b'],
     cloth: LEBANON,
-    emblem: `<circle r="26" fill="#fbfaf6"/><circle r="26" fill="none" stroke="#ed1c24" stroke-width="3.2"/><path transform="translate(-16 -16.5) scale(1.6)" d="${CEDAR}" fill="#00a651"/>`,
-    kicker: 'Lebanon · 22 November 1943', title: 'Independence Day', ring: 'Lebanese Republic · 1943 ·', colors: ['#ed1c24', '#f4f1ea', '#00a651'],
+    kicker: 'Lebanon · 22 November 1943', title: 'Independence Day', colors: ['#ed1c24', '#f4f1ea', '#00a651'],
   },
   greece: {
     sparks: ['#4f8fe6', '#fff6e8', '#8cc0ff', '#f1d58b'],
     cloth: GREECE,
-    emblem: `<circle r="26" fill="#0d5eaf"/><path d="M-4.6-17h9.2v12.4h12.4v9.2H4.6v12.4h-9.2V4.6h-12.4v-9.2h12.4z" fill="#fbfaf6"/><circle r="26" fill="none" stroke="#0a4a8c" stroke-width="1.4"/>`,
-    kicker: 'Greece · 25 March 1821', title: 'Independence Day', ring: 'Hellenic Republic · 1821 ·', colors: ['#0d5eaf', '#f4f1ea', '#0d5eaf'],
+    kicker: 'Greece · 25 March 1821', title: 'Independence Day', colors: ['#0d5eaf', '#f4f1ea', '#0d5eaf'],
   },
   usa: {
     sparks: ['#ff4d5e', '#fff6e8', '#5b8cff', '#f1d58b'],
     cloth: USA,
-    emblem: `<circle r="26" fill="#2b2f6b"/>${star('#fbfaf6', 5.2)}<circle r="21" fill="none" stroke="#b22234" stroke-width="1.6"/><circle r="26" fill="none" stroke="#1d2050" stroke-width="1.4"/>`,
-    kicker: 'United States · 4 July 1776', title: 'Independence Day', ring: 'United States of America · 1776 ·', colors: ['#d23a4a', '#f4f1ea', '#5b6bff'],
+    kicker: 'United States · 4 July 1776', title: 'Independence Day', colors: ['#d23a4a', '#f4f1ea', '#5b6bff'],
   },
 };
 
-const medallion = (n: Nation, key: string) => svg('0 0 100 100', `
-  <defs>${GOLD(`fxgd-${key}`)}<path id="fxring-${key}" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs>
-  <circle cx="50" cy="50" r="48" fill="url(#fxgd-${key})"/><circle cx="50" cy="50" r="44.6" fill="#11131d"/><circle cx="50" cy="50" r="43.4" fill="none" stroke="url(#fxgd-${key})" stroke-width=".7"/>
-  <g class="fxringtxt"><text font-family="Cinzel,serif" font-weight="600" font-size="${n.ring.length > 28 ? 7.2 : 8.4}" fill="url(#fxgd-${key})"><textPath href="#fxring-${key}" startOffset="0" textLength="224" lengthAdjust="spacing">${n.ring.toUpperCase()}</textPath></text></g>
-  <circle cx="50" cy="50" r="29.5" fill="none" stroke="url(#fxgd-${key})" stroke-width="1.2"/>
-  <g transform="translate(50 50)">${n.emblem}</g>`);
 
 const lockup = (n: Nation) => () => `<div class="fxlock" style="--n1:${n.colors[0]};--n2:${n.colors[1]};--n3:${n.colors[2]}"><span class="fxlflag"><span class="fxpole"></span><canvas></canvas></span><span class="fxlt"><small><i></i>${n.kicker}</small><b>${n.title}</b></span></div>`;
 
@@ -181,7 +169,8 @@ function waveFlag(canvas: HTMLCanvasElement, cloth: string) {
   img.decode().then(() => {
     ro.observe(canvas);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (!document.hidden) draw(t); };
+    let last = 0;
+    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (document.hidden || t - last < 32) return; last = t; draw(t); };
     raf = requestAnimationFrame(loop);
   }, () => {});
   return () => { cancelAnimationFrame(raf); ro.disconnect(); };
@@ -191,7 +180,7 @@ let stopFlag: (() => void) | null = null;
 let resizeBeside: (() => void) | null = null;
 
 // Puts a piece wherever the hero title leaves the most room: right of its longest line, or under the Arch logo on narrow screens.
-function placeBeside(title: HTMLElement, seal: HTMLElement, reach = 14, cap = 170, min = 64, gap = 14, shift = 0) {
+function placeBeside(title: HTMLElement, seal: HTMLElement) {
   title.append(seal);
   const h1 = title.querySelector('h1');
   const logo = title.querySelector('.archlogo');
@@ -210,18 +199,18 @@ function placeBeside(title: HTMLElement, seal: HTMLElement, reach = 14, cap = 17
       else lines.push({ top: r.top, right: r.right });
     }
     const panel = title.closest('section')?.getBoundingClientRect();
-    const edge = Math.min(box.right + reach * k, (panel?.right ?? box.right) - 10 * k);
+    const edge = Math.min(box.right + 14 * k, (panel?.right ?? box.right) - 10 * k);
     let best = { size: 0, top: 0 };
     lines.forEach((l, j) => {
       const right = Math.max(...lines.slice(j).map((x) => x.right));
       const h = box.bottom - (j ? l.top : box.top);
-      const size = Math.min(edge - right - gap * k, h, cap * k);
+      const size = Math.min(edge - right - 14 * k, h, 170 * k);
       if (size > best.size) best = { size, top: (j ? l.top : box.top) - box.top + (h - size) / 2 };
     });
-    if (best.size >= min * k) {
+    if (best.size >= 64 * k) {
       seal.hidden = false;
       seal.style.width = seal.style.height = px(best.size);
-      seal.style.left = px(edge - box.left - best.size - shift * k);
+      seal.style.left = px(edge - box.left - best.size);
       seal.style.top = px(best.top);
       return;
     }
@@ -229,7 +218,7 @@ function placeBeside(title: HTMLElement, seal: HTMLElement, reach = 14, cap = 17
     const t = title.getBoundingClientRect();
     const lr = logo.getBoundingClientRect();
     const room = t.bottom - lr.bottom - 10 * k;
-    const size = Math.min(room, lr.width * 1.3, cap * 0.65 * k);
+    const size = Math.min(room, lr.width * 1.3, 110 * k);
     seal.hidden = size < 48 * k;
     if (seal.hidden) { title.classList.remove('fxtop'); return; }
     seal.style.width = seal.style.height = px(size);
@@ -251,13 +240,13 @@ function loadFont(family: string) {
   document.head.append(l);
 }
 
-function mountNation(n: Nation, hdr: HTMLElement | null) {
+function mountNation(n: Nation, hdr: HTMLElement | null, lite: boolean) {
   const vars = `--n1:${n.colors[0]};--n2:${n.colors[1]};--n3:${n.colors[2]}`;
   loadFont('Cinzel:wght@600;700');
-  if (hdr) { const a = el('', 'fxaccent'); a.setAttribute('style', vars); hdr.append(a); }
-  const aura = el('', 'fxaura'); aura.setAttribute('style', vars); document.body.append(aura);
-  const title = document.querySelector<HTMLElement>('.htitle');
-  if (title) placeBeside(title, el(medallion(n, 'seal'), 'fxseal'));
+  if (!lite) {
+    if (hdr) { const a = el('', 'fxaccent'); a.setAttribute('style', vars); hdr.append(a); }
+    const aura = el('', 'fxaura'); aura.setAttribute('style', vars); document.body.append(aura);
+  }
   const canvas = hdr?.querySelector<HTMLCanvasElement>('.fxlflag canvas');
   if (canvas) stopFlag = waveFlag(canvas, n.cloth);
 }
@@ -293,7 +282,6 @@ const SPECK_COLORS = ['rgba(255,255,255,.55)', 'rgba(255,170,210,.5)', 'rgba(150
 const specks = () => Array.from({ length: 46 }, (_, i) => `<i style="left:${((i * 37) % 100) + ((i * 13) % 7) / 10}%;top:${((i * 61) % 100) + ((i * 7) % 5) / 10}%;--s:${2 + (i % 4)}px;background:${SPECK_COLORS[i % 4]};animation-delay:${(-i * 0.29).toFixed(2)}s"></i>`).join('');
 
 function mountParty() {
-  loadFont('Permanent Marker');
   const hdr = document.querySelector<HTMLElement>('.hdr');
   if (hdr) hdr.append(el(HANGING, 'fxhang'));
   for (const p of document.querySelectorAll<HTMLElement>('.main>section,.ftr')) p.prepend(el('', 'fxled'));
@@ -303,14 +291,11 @@ function mountParty() {
   if (title) placeBeside(title, el(DISCO, 'fxseal fxdisco'));
 }
 
-// Christmas: bulb letters between two trees in the header, and the grotto of the Nativity under the North Star in the hero.
+// Christmas: bulb letters between two trees in the header.
 const TREE = (cls: string) => svg('0 0 40 46', `<rect x="18" y="39" width="4" height="7" fill="#6b4429"/><path d="M20 5L9 20h6L6 31h7L3 41h34l-10-10h7l-9-11h6z" fill="#1f7a3a"/><path d="M15 20h4M13 31h5M24 31h4M8 41h6M26 41h6" stroke="#f4f8ff" stroke-width="1.6" stroke-linecap="round"/><path d="M12 17q8 5 16 0M9 27q11 6 22 0M6 37q14 6 28 0" stroke="#f5c451" stroke-width="1" fill="none"/>${[[15, 19, '#ef4444'], [25, 18, '#60a5fa'], [12, 29, '#facc15'], [21, 30, '#ef4444'], [29, 28, '#e879f9'], [9, 39, '#60a5fa'], [18, 40, '#facc15'], [27, 39, '#ef4444'], [33, 38, '#22d3ee']].map(([x, y, c], i) => `<circle class="fxtw" style="animation-delay:${-i * 0.37}s" cx="${x}" cy="${y}" r="1.7" fill="${c}"/>`).join('')}<path d="M20 0l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ffd95e"/>`, cls);
 
 const xmasTitle = () => `<div class="fxxmas">${TREE('fxxtree')}<span class="fxbulbs">${[...'MERRY CHRISTMAS'].map((c, i) => (c === ' ' ? '<i></i>' : `<b style="animation-delay:${(-i * 0.3).toFixed(2)}s">${c}</b>`)).join('')}</span>${TREE('fxxtree')}</div>`;
 
-const GROTTO = `<div class="fxcreche">${svg('0 0 120 40', `<defs><linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
-  <path d="M60 18L46 40h28z" fill="url(#gBeam)"/>
-  <g class="fxnstar"><path d="M60 0l2.6 12.4L76 15l-13.4 2.6L60 34l-2.6-16.4L44 15l13.4-2.6z" fill="#fff6c8"/><path d="M60 6l1.4 7.6L69 15l-7.6 1.4L60 26l-1.4-9.6L51 15l7.6-1.4z" fill="#ffd95e"/><circle cx="60" cy="15" r="2.4" fill="#fff"/></g>`, 'fxcstar')}<img src="/media/creche.webp" alt="" width="480" height="429" decoding="async">${svg('0 0 120 120', `<defs><path id="fxarc" d="M-4 100Q60 140 124 100"/></defs><path transform="translate(0 33) scale(1 .62) translate(0 -31)" d="M15.5 34.2Q17 30.4 21 30.6Q25 28.4 30 29.6Q36 27.6 42 29.4Q48 27.4 54 29Q60 27 66 28.8Q72 27 78 28.8Q84 27.2 90 29.6Q95 29 98.8 34Q96.6 32.6 94 33.2Q92.6 35.8 91 33.4Q86 32 80 32.6Q78.6 35.2 77 32.4Q70 31.6 62 32Q60.4 34.6 59 31.8Q50 31.8 42 32.4Q40.4 35 39 32.4Q32 32.2 26 32.8Q24.6 35.4 23 33Q19 33 15.5 34.2z" fill="#f7fbff" fill-opacity=".92" stroke="rgba(160,190,230,.5)" stroke-width=".3"/><g class="fxcsnow">${[[14, 18, .9], [30, 44, .7], [52, 12, .8], [70, 52, .6], [88, 22, .9], [104, 46, .7], [40, 70, .6], [96, 74, .8], [22, 62, .7], [62, 36, .6]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" style="animation-delay:${(-i * 0.6).toFixed(1)}s"/>`).join('')}</g><text text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="700" font-size="14.5" letter-spacing="1.2" fill="#fff8ea" stroke="rgba(20,12,8,.75)" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><textPath href="#fxarc" startOffset="50%">Jesus is Born</textPath></text>`, 'fxcarc')}</div>`;
 
 const HATS = {
   santa: svg('0 0 60 40', '<path d="M8 30q14-30 38-24q8 3 4 14q-4-7-12-6l4 16z" fill="#c8102e"/><rect x="4" y="28" width="44" height="8" rx="4" fill="#fff"/><circle cx="51" cy="21" r="5" fill="#fff"/>'),
@@ -338,7 +323,7 @@ const CORNER = {
 };
 
 export const DECOR: Record<FestiveId, Decor> = {
-  christmas: { center: xmasTitle, hat: HATS.santa, caps: true, lights: true, fall: 'snow', grotto: true },
+  christmas: { center: xmasTitle, hat: HATS.santa, caps: true, lights: true, fall: 'snow' },
   'new-year': { center: partyTitle, hat: HATS.party, party: true, fireworks: ['#f1d58b', '#fff6e8', '#ff6fa8', '#7fb2ff', '#b48cff'], foil: ['#e6c370', '#f6e7b8', '#c9ced9', '#eef1f6', '#e8a1bf'], poppers: true },
   'lunar-new-year': { center: greeting('lunar-new-year'), foot: FOOT['lunar-new-year'], lanterns: true },
   valentines: { center: greeting('valentines'), foot: FOOT.valentines, corner: CORNER.rose, fall: 'hearts' },
@@ -377,6 +362,11 @@ export function clearDecor() {
   resizeBeside = null;
 }
 
+// Phones and software-rendered browsers get the header greeting as still text only (plus the national days' waving flag); everything else costs paint time and crowds a small screen.
+const LITE = '(max-width: 600px)';
+export const liteFestive = () => window.matchMedia(LITE).matches || document.documentElement.classList.contains('lowfx');
+export const onLiteChange = (fn: () => void) => window.matchMedia(LITE).addEventListener('change', fn);
+
 export function mountDecor(id: FestiveId) {
   clearDecor();
   const d = DECOR[id];
@@ -386,18 +376,21 @@ export function mountDecor(id: FestiveId) {
   const ftr = document.querySelector<HTMLElement>('.ftr');
   const brand = hdr?.querySelector(':scope > a');
   if (d.center && brand) brand.after(el(d.center(), `fxc fxc-${id}`));
+  const lite = liteFestive();
+  if (d.party) loadFont('Permanent Marker');
+  if (d.nation) mountNation(d.nation, hdr, lite);
+  if (!lite) {
   if (d.foot && ftr) ftr.prepend(el(d.foot, 'fxfoot'));
   if (d.corner && hero) hero.prepend(el(d.corner, `fxcorner fxcorner-${id}`));
   if (d.caps) for (const p of panels) p.prepend(el('', 'fxcap'), el('', 'fxfrost'));
   if (d.lights && hdr) hdr.prepend(el(lights(), 'fxlights'));
-  if (d.nation) mountNation(d.nation, hdr);
   if (d.party) mountParty();
-  if (d.grotto) { loadFont('Cinzel Decorative:wght@700'); const title = document.querySelector<HTMLElement>('.htitle'); if (title) placeBeside(title, el(GROTTO, 'fxseal fxgrotto'), 28, 260, 96, 4, 14); }
   if (d.toran && hdr) { const t = el('', 'fxtoran'); t.style.backgroundImage = TORAN; hdr.prepend(t); }
   if (d.spider && hdr) hdr.prepend(el(SPIDER, 'fxspiderwrap'));
   if (d.lanterns) document.body.append(el(LANTERN + LANTERN, 'fxlan'));
+  }
   const logo = document.querySelector<SVGElement>('.archlogo');
-  if (d.hat && logo?.parentElement) {
+  if (d.hat && !lite && logo?.parentElement) {
     const hat = el(d.hat, `fxhat fxhat-${id}`);
     logo.parentElement.append(hat);
     resizeHat = () => {

@@ -1,5 +1,5 @@
 import { FESTIVE_IDS, FESTIVITIES, festiveFor, type FestiveId } from '../data/festive';
-import { DECOR, clearDecor, mountDecor, type Fall } from './festive-decor';
+import { DECOR, clearDecor, liteFestive, mountDecor, onLiteChange, type Fall } from './festive-decor';
 
 interface Flake { x: number; y: number; vy: number; r: number; ph: number; a: number; c: string }
 
@@ -72,7 +72,7 @@ function falling(kind: Fall) {
   if (reduced()) { draw(0); stopLoop = () => ctx.clearRect(0, 0, w, h); return; }
   let raf = 0;
   let last = performance.now();
-  const loop = (ts: number) => { raf = requestAnimationFrame(loop); draw(Math.min(50, ts - last)); last = ts; };
+  const loop = (ts: number) => { raf = requestAnimationFrame(loop); if (ts - last < 32) return; draw(Math.min(66, ts - last)); last = ts; };
   raf = requestAnimationFrame(loop);
   const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   document.addEventListener('visibilitychange', vis);
@@ -198,7 +198,7 @@ function fireworks(colors: string[], foil: string[] = [], poppers = false) {
   };
   let raf = 0;
   let last = performance.now();
-  const loop = (ts: number) => { raf = requestAnimationFrame(loop); draw(ts, Math.min(50, ts - last)); last = ts; };
+  const loop = (ts: number) => { raf = requestAnimationFrame(loop); if (ts - last < 32) return; draw(ts, Math.min(66, ts - last)); last = ts; };
   raf = requestAnimationFrame(loop);
   const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); next = last + 400; raf = requestAnimationFrame(loop); } };
   document.addEventListener('visibilitychange', vis);
@@ -222,8 +222,10 @@ export function applyFestive() {
   if (id && on) {
     mountDecor(id);
     const { fall, fireworks: sparks, foil, poppers } = DECOR[id];
-    if (fall) falling(fall);
-    else if (sparks) fireworks(sparks, foil, poppers);
+    if (!liteFestive()) {
+      if (fall) falling(fall);
+      else if (sparks) fireworks(sparks, foil, poppers);
+    }
   } else clearDecor();
   document.dispatchEvent(new CustomEvent('xero-festive'));
 }
@@ -242,6 +244,7 @@ export function forceFestive(id: FestiveId | null) {
 }
 
 export function initFestive() {
+  onLiteChange(applyFestive);
   document.querySelector('[data-festive-toggle]')?.addEventListener('click', () => setFestiveOn(!festiveState().on));
   document.addEventListener('astro:after-swap', () => {
     const { id, on } = festiveState();

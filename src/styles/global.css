@@ -34,13 +34,6 @@ html,body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif}
 .fxbulbs{align-self:center;display:flex;font:700 clamp(14px,5.4cqi,30px)/1 'Chakra Petch',sans-serif;letter-spacing:.04em}
 .fxbulbs i{width:.35em}
 .fxbulbs b{animation:fxbulbs 2.4s steps(1) infinite}
-.fxgrotto{container-type:size;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
-.fxcreche{position:relative;width:100%;height:100%}
-.fxcreche .fxcstar{position:absolute;left:50%;bottom:88%;width:46%;height:auto;transform:translateX(-50%);overflow:visible}
-.fxcreche img{display:block;width:100%;height:100%;object-fit:contain}
-.fxcsnow circle{animation:fxcflake 6s linear infinite;opacity:.9}
-.fxcreche .fxcarc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,214,140,.55))}
-.fxnstar{transform-origin:60px 15px;animation:fxnstar 3s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff6c8)}
 .fxparty{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;white-space:nowrap}
 .fxmark{position:relative;display:inline-block;transform:rotate(-2deg);font:400 clamp(15px,5.6cqi,31px)/1.1 'Permanent Marker',cursive;color:#fbfbff;animation:fxglow 3.2s ease-in-out infinite,fxflick 7s steps(1) infinite}
 .fxmark em{font-style:normal;color:#eaffff;text-shadow:0 0 2px #fff,0 0 6px #3ad4ff,0 0 12px rgba(58,212,255,.45)}
@@ -73,7 +66,6 @@ html,body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif}
 .fxaccent{position:absolute;left:28px;right:28px;bottom:-1px;height:2px;z-index:7;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,transparent,var(--n1) 18%,var(--n2) 50%,var(--n3) 82%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--n1) 60%,transparent)}
 .fxaura{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--n1) 14%,transparent),transparent 70%),radial-gradient(60% 45% at 100% 100%,color-mix(in srgb,var(--n3) 12%,transparent),transparent 70%)}
 .fxseal svg{display:block;width:100%;height:100%}
-.fxringtxt{transform-origin:50px 50px;animation:fxrot 90s linear infinite}
 .fxcorner{position:absolute;top:0;left:0;width:56px;height:56px;pointer-events:none;z-index:7}.fxcorner svg{width:100%;height:100%;display:block}
 .fxcorner-valentines,.fxcorner-thanksgiving{top:-12px;left:-12px;width:64px;height:64px}
 .fxcap{position:absolute;left:12px;right:12px;top:-13px;height:18px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Cpath d='M0 16V11Q4 5 10 8Q15 2 22 6Q28 1 35 6Q41 3 46 8Q53 2 58 7Q61 5 64 9V16Z' fill='%23f4f8ff'/%3E%3Cpath d='M0 15Q16 12 32 14T64 14V16H0Z' fill='%23c9dcf2'/%3E%3C/svg%3E") repeat-x 0 0/64px 18px;transform-origin:bottom;animation:fxgrow 60s ease-out forwards;filter:drop-shadow(0 -1px 2px rgba(255,255,255,.25))}
@@ -83,10 +75,11 @@ html,body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif}
 .fxlan{position:fixed;inset:0 0 auto;z-index:3;pointer-events:none}.fxlan .lan{position:absolute;top:0;width:clamp(26px,2.4vw,40px);transform-origin:top center;animation:fxswing 4s ease-in-out infinite alternate}.fxlan .lan:first-child{left:max(2px,.3vw)}.fxlan .lan:last-child{right:max(2px,.3vw);animation-delay:-2s}
 @media (max-width:1023px){.fxspiderwrap{display:none}}
 @media (max-width:700px){.fxlan{display:none}}
+@media (max-width:600px){[data-fx],[data-fx] *{animation:none !important}.fxxtree,.fxfl,.fxdood,.fxmark svg,.fxdeco,.fxlt small i{display:none !important}.fxbulbs b{text-shadow:none}.fxbulbs b:nth-child(3n+1){color:#ff4d5e}.fxbulbs b:nth-child(3n+2){color:#ffd95e}.fxbulbs b:nth-child(3n){color:#35c27a}.fxmark,.fxmark em,.fxhny{text-shadow:none !important}}
+/* Software renderers get the same still, text-only festive mode as phones. */
+.lowfx [data-fx],.lowfx [data-fx] *{animation:none !important}.lowfx .fxxtree,.lowfx .fxfl,.lowfx .fxdood,.lowfx .fxmark svg,.lowfx .fxdeco,.lowfx .fxlt small i{display:none !important}.lowfx .fxbulbs b{text-shadow:none}.lowfx .fxbulbs b:nth-child(3n+1){color:#ff4d5e}.lowfx .fxbulbs b:nth-child(3n+2){color:#ffd95e}.lowfx .fxbulbs b:nth-child(3n){color:#35c27a}.lowfx .fxmark,.lowfx .fxmark em,.lowfx .fxhny{text-shadow:none !important}
 @keyframes fxtwk{50%{opacity:.25}}
 @keyframes fxbulbs{0%{color:#ff4d5e;text-shadow:0 0 10px #ff4d5e}25%{color:#ffd95e;text-shadow:0 0 10px #ffd95e}50%{color:#35c27a;text-shadow:0 0 10px #35c27a}75%{color:#5ec8ff;text-shadow:0 0 10px #5ec8ff}}
-@keyframes fxcflake{from{transform:translateY(-14px);opacity:0}15%{opacity:.9}85%{opacity:.9}to{transform:translateY(26px);opacity:0}}
-@keyframes fxnstar{50%{transform:scale(1.12);opacity:.85}}
 @keyframes fxglow{0%,100%{text-shadow:0 0 2px rgba(255,255,255,.7),0 0 6px rgba(255,95,174,.55),0 0 12px rgba(255,95,174,.3)}50%{text-shadow:0 0 2px #fff,0 0 8px rgba(255,95,174,.85),0 0 18px rgba(255,95,174,.5)}}
 @keyframes fxflick{0%,90%,93%,100%{opacity:1}91.5%{opacity:.65}}
 @keyframes fxchase{to{background-position:360px 0}}
@@ -267,16 +260,21 @@ button{font:inherit;cursor:pointer}
 .c-xero .hdr,.c-xero .main>section,.c-xero .ftr{position:relative;border-color:transparent !important}
 .ring{display:none}
 .c-xero .ring,.clbody>.ring{display:block;position:absolute;inset:0;z-index:6;border-radius:inherit;padding:1px;overflow:hidden;container-type:size;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.ring::before{content:'';position:absolute;left:50%;top:50%;width:calc(100cqw + 100cqh);height:calc(100cqw + 100cqh);background:conic-gradient(color-mix(in srgb,var(--c1) 90%,transparent),color-mix(in srgb,var(--c2) 85%,transparent),color-mix(in srgb,var(--c3) 75%,transparent),color-mix(in srgb,var(--c2) 85%,transparent),color-mix(in srgb,var(--c1) 90%,transparent));transform:translate(-50%,-50%);animation:ring 10s linear infinite;animation-delay:var(--rd,0s)}
+.ring::before{content:'';position:absolute;left:50%;top:50%;width:calc(100cqw + 100cqh);height:calc(100cqw + 100cqh);background:conic-gradient(color-mix(in srgb,var(--c1) 90%,transparent),color-mix(in srgb,var(--c2) 85%,transparent),color-mix(in srgb,var(--c3) 75%,transparent),color-mix(in srgb,var(--c2) 85%,transparent),color-mix(in srgb,var(--c1) 90%,transparent));transform:translate(-50%,-50%);animation:ring 10s steps(200) infinite;animation-delay:var(--rd,0s)}
+/* Software rendering: no live backdrop blur (more opaque glass instead), still border rings and orbs, fewer frames elsewhere. */
+:root.lowfx{--blur:none;--glass:color-mix(in srgb,var(--glassSolid) 88%,transparent)}
+.lowfx .ring::before,.lowfx .orb{animation:none !important}
+.lowfx .disc{animation-timing-function:steps(84) !important}
+.lowfx .kring{animation-timing-function:steps(160) !important}
 @keyframes ring{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .c-xero .hdr,.c-xero .ftr{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--c1) 12%,transparent)}
 .c-xero .main>section:first-child{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--c2) 12%,transparent)}
 .c-xero .main>section:last-child{box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--c3) 12%,transparent)}
 .bgtint{position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));mix-blend-mode:color;opacity:var(--tint)}
 .bgdim{position:absolute;inset:0;background:var(--dimc);opacity:var(--bgdim)}
-.c-xero .o1{opacity:calc(.3*var(--orb));background:var(--c1);animation:drift 14s ease-in-out infinite alternate}
-.c-xero .o2{opacity:calc(.22*var(--orb));background:var(--c2);animation:drift 17s ease-in-out -7s infinite alternate}
-.c-xero .o3{opacity:calc(.2*var(--orb));background:var(--c3);animation:drift 20s ease-in-out -14s infinite alternate}
+.c-xero .o1{opacity:calc(.3*var(--orb));background:var(--c1);animation:drift 14s steps(8) infinite alternate}
+.c-xero .o2{opacity:calc(.22*var(--orb));background:var(--c2);animation:drift 17s steps(9) -7s infinite alternate}
+.c-xero .o3{opacity:calc(.2*var(--orb));background:var(--c3);animation:drift 20s steps(10) -14s infinite alternate}
 .c-xero .grid{opacity:.06}
 .c-xero .scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
 .c-xero .scan::after{display:none}
@@ -287,11 +285,12 @@ button{font:inherit;cursor:pointer}
 .c-xero .main>section h1::after{content:'_';color:var(--c3L);margin-left:.08em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .c-xero .kick::before{content:'> ';color:var(--c3L)}
-.orb{display:none;position:absolute;border-radius:50%;filter:blur(90px);animation:drift 24s ease-in-out infinite alternate}
+.orb{display:none;position:absolute;border-radius:50%;filter:blur(90px);animation:drift 24s steps(12) infinite alternate}
 .o1{width:48vmax;height:48vmax;left:-10vmax;top:-12vmax;background:var(--o1);opacity:.55}
 .o2{width:42vmax;height:42vmax;right:-8vmax;bottom:-14vmax;background:var(--o2);opacity:.38;animation-delay:-8s}
 .o3{width:30vmax;height:30vmax;left:42%;top:28%;background:var(--o3);opacity:.22;animation-delay:-16s}
-@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.1)}}
+/* Sampled ease-in-out so the slow drift can step at a few frames a second instead of 60. */
+@keyframes drift{0%{transform:translate(0.000vmax,0.000vmax) scale(1.0000)}10%{transform:translate(0.147vmax,0.098vmax) scale(1.0024)}20%{transform:translate(0.573vmax,0.382vmax) scale(1.0095)}30%{transform:translate(1.237vmax,0.824vmax) scale(1.0206)}40%{transform:translate(2.073vmax,1.382vmax) scale(1.0345)}50%{transform:translate(3.000vmax,2.000vmax) scale(1.0500)}60%{transform:translate(3.927vmax,2.618vmax) scale(1.0655)}70%{transform:translate(4.763vmax,3.176vmax) scale(1.0794)}80%{transform:translate(5.427vmax,3.618vmax) scale(1.0905)}90%{transform:translate(5.853vmax,3.902vmax) scale(1.0976)}100%{transform:translate(6.000vmax,4.000vmax) scale(1.1000)}}
 .grid{display:none;position:absolute;inset:0;background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);background-size:56px 56px;opacity:.16;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 .c-xero .orb{display:block}
 .c-xero .grid{display:block}

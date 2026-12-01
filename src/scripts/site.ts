@@ -322,10 +322,13 @@ function liveBars() {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-ann-bars]');
   const g = canvas?.getContext('2d');
   if (!canvas || !g) return;
-  let level: number[] = [], next = 0;
+  let level: number[] = [], next = 0, last = 0;
   const target: number[] = [];
   const draw = (t: number) => {
     if (!canvas.isConnected) return;
+    // 30 frames a second is plenty; the smoothing below is tuned for that rate.
+    if (!reduced && t - last < 32) { requestAnimationFrame(draw); return; }
+    last = t;
     const dpr = devicePixelRatio || 1;
     // Sized from the wrapper, not the canvas, so a canvas without its CSS can't grow itself
     const box = canvas.parentElement!;
@@ -348,7 +351,7 @@ function liveBars() {
     }
     const mid = h / 2;
     for (let i = 0; i < n; i++) {
-      const v = (level[i] += (target[i] - level[i]) * (target[i] > level[i] ? 0.55 : 0.12));
+      const v = (level[i] += (target[i] - level[i]) * (target[i] > level[i] ? 0.8 : 0.226));
       const bh = Math.max(2, v * (h - 4));
       g.globalAlpha = 0.2 + v * 0.4;
       // Teal, violet, pink spread over the unfaded middle of the strip
