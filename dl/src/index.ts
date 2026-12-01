@@ -121,14 +121,12 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, edition: 
     return text(MSG.unavailable, 503);
   }
 
-  // Count only when the byte that ends the file has gone out; cancelled or partial transfers never count.
-  let sent = 0;
-  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>({
-    transform(chunk, out) { sent += chunk.byteLength; out.enqueue(chunk); },
-  });
+  // Native pipe: a JS transform per chunk runs out of Worker CPU after a few MB. The pipe only resolves once
+  // every byte has gone to the client, so cancelled or partial transfers never count.
+  const { readable, writable } = new FixedLengthStream(part.length);
   const finished = obj.body.pipeTo(writable).then(
     async () => {
-      if (staff || sent !== part.length || part.offset + part.length !== size) return;
+      if (staff || part.offset + part.length !== size) return;
       await env.DB.batch([
         env.DB.prepare('INSERT INTO links (user, n) VALUES (?, 1) ON CONFLICT(user) DO UPDATE SET n = n + 1').bind(user),
         env.DB.prepare('INSERT INTO counts (edition, file, n) VALUES (?, ?, 1) ON CONFLICT(edition, file) DO UPDATE SET n = n + 1').bind(edition, file.name),
