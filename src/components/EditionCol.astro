@@ -14,4 +14,5 @@ const fmt = (n: number) => n.toLocaleString('en-US');
   <div data-stat={`${e.id}.file`} style="font-family: 'JetBrains Mono', monospace; font-size: .9em; color: var(--text); overflow-wrap: anywhere;">{e.file}</div>
   <div style="margin-top: 6px; font-size: .92em;"><b class="big" data-stat={`${e.id}.release`} style={`font-size: 1.5em; color: ${e.c1};`}>{fmt(e.release)}</b> this release · <span data-stat={`${e.id}.total`}>{fmt(e.total)}</span> all-time</div>
   <div class="chips" style="margin-top: 4px;"><span class="chip" style="background: var(--glass);">{e.date}</span><span class="chip" style="background: var(--glass);">x86_64</span><span class="chip" style="background: var(--glass);">{e.sizeGB}</span></div>
+  <span class="qled" data-quota={e.id} hidden role="status"><i aria-hidden="true"></i><span data-quota-text></span></span>
 </div>

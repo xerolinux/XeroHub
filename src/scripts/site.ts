@@ -197,6 +197,21 @@ function initPage() {
     pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   });
 
+  document.querySelectorAll<HTMLButtonElement>('[data-qr-open]').forEach((open) => {
+    const pop = document.getElementById(open.getAttribute('aria-controls') ?? '');
+    const close = pop?.querySelector<HTMLButtonElement>('[data-qr-close]');
+    if (!pop || !close) return;
+    const set = (on: boolean) => {
+      pop.hidden = !on;
+      (on ? close : open).focus({ preventScroll: true });
+      if (on) pop.querySelector('.clbody')?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    };
+    open.addEventListener('click', () => set(true));
+    close.addEventListener('click', () => set(false));
+    pop.addEventListener('click', (e) => { if (e.target === pop) set(false); });
+    pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-cl-open]').forEach((clOpen) => {
     const cl = clOpen.nextElementSibling as HTMLElement | null;
     const clClose = cl?.querySelector<HTMLButtonElement>('[data-cl-close]');
@@ -215,6 +230,8 @@ function initPage() {
   loadStats();
   applyStaff();
   checkStaff();
+  watchQuota();
+  guardDownloads();
   initStaffPopup();
   void loadSupporters();
   void loadAnnouncements();
@@ -369,6 +386,86 @@ async function loadAnnouncements() {
   }
 }
 
+interface Quota { busy: boolean; editions: Record<string, { left: number; reset: number }> }
+
+let quota: Quota | null = null;
+let quotaAt = 0;
+let quotaTimer = 0;
+
+const fetchQuota = () => fetch(`${DL_API}/quota`, { signal: AbortSignal.timeout(4000) })
+  .then((r) => (r.ok ? r.json() as Promise<Quota> : null))
+  .catch(() => null);
+
+const untilReset = (reset: number) => {
+  const m = Math.max(1, Math.ceil((reset * 1000 - Date.now()) / 60000));
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
+};
+
+// One light per ISO. Red: that ISO's limit is used up until its 3-hour window resets. Green: it can be downloaded.
+function showQuota() {
+  document.querySelectorAll<HTMLElement>('[data-quota]').forEach((el) => {
+    const e = quota?.editions[el.dataset.quota ?? ''];
+    el.hidden = !e || !!staffToken();
+    if (!e) return;
+    el.dataset.state = e.left < 1 ? 'red' : quota!.busy ? 'amber' : 'green';
+    el.querySelector('[data-quota-text]')!.textContent = e.left < 1 ? `Limit reached · resets in ${untilReset(e.reset)}`
+      : quota!.busy ? '4 downloads running' : `Ready · ${e.left} of 5 left`;
+  });
+}
+
+async function refreshQuota() {
+  quotaAt = Date.now();
+  quota = await fetchQuota();
+  showQuota();
+}
+
+function watchQuota() {
+  window.clearInterval(quotaTimer);
+  if (!document.querySelector('[data-quota]')) return;
+  void refreshQuota();
+  quotaTimer = window.setInterval(() => {
+    if (!document.querySelector('[data-quota]')) return window.clearInterval(quotaTimer);
+    const expired = Object.values(quota?.editions ?? {}).some((e) => e.left < 1 && Date.now() >= e.reset * 1000);
+    if (expired || Date.now() - quotaAt > 300_000) void refreshQuota();
+    else showQuota();
+  }, 30_000);
+}
+
+const at = (reset: number) => new Date(reset * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const LIMIT_MSG = {
+  limit: (name: string, reset: number) => ['// Download limit', 'Limit reached', `Each ISO can be downloaded 5 times every 3 hours. Your ${name} limit resets in ${untilReset(reset)}, at ${at(reset)}. Its light turns green once it does, and you can download it again.`],
+  busy: () => ['// Hold on', '4 downloads already running', 'This connection already has 4 downloads in progress. Let one finish, then try again.'],
+};
+
+// Ask the Worker first so a visitor at the limit gets a popup instead of a plain-text error page.
+function guardDownloads() {
+  const pop = document.querySelector<HTMLElement>('[data-limit]');
+  if (!pop) return;
+  const set = (mode: keyof typeof LIMIT_MSG | '', name = '', reset = 0) => {
+    pop.hidden = !mode;
+    if (!mode) return;
+    const [kick, title, text] = LIMIT_MSG[mode](name, reset);
+    pop.querySelector('[data-limit-kick]')!.textContent = kick;
+    pop.querySelector('[data-limit-title]')!.textContent = title;
+    pop.querySelector('[data-limit-text]')!.textContent = text;
+    pop.querySelector<HTMLElement>('[data-limit-close]')?.focus({ preventScroll: true });
+    pop.querySelector('.clbody')?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  };
+  pop.querySelectorAll('[data-limit-close]').forEach((b) => b.addEventListener('click', () => set('')));
+  pop.addEventListener('click', (e) => { if (e.target === pop) set(''); });
+  pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(''); });
+  document.querySelectorAll<HTMLAnchorElement>('[data-dl]').forEach((a) => a.addEventListener('click', async (e) => {
+    if (staffToken()) return;
+    e.preventDefault();
+    const href = a.href;
+    await refreshQuota();
+    const ed = quota?.editions[a.dataset.dl ?? ''];
+    if (ed && ed.left < 1) set('limit', a.dataset.dlName ?? 'ISO', ed.reset);
+    else if (quota?.busy) set('busy');
+    else location.href = href;
+  }));
+}
+
 // Staff mode: download buttons point at the staff links, which always serve the current release uncounted.
 function applyStaff() {
   const token = staffToken();
@@ -419,6 +516,6 @@ function loadStats() {
 
 document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
 document.addEventListener('astro:page-load', initPage);
-document.addEventListener('xero:staff', applyStaff);
+document.addEventListener('xero:staff', () => { applyStaff(); showQuota(); });
 
 initFestive();

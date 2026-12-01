@@ -187,7 +187,9 @@ describe('download', () => {
     expect(await counts()).toEqual([]);
   });
 
-  it('gives each visitor 5 finished downloads for life, shared by a whole IPv6 /64', async () => {
+  it('gives each visitor 5 finished downloads per ISO every 3 hours, shared by a whole IPv6 /64', async () => {
+    await adminPost('/admin/register', reg('nvidia'));
+    await env.ISO.put(`nvidia/${ENTRY.name}`, BODY);
     for (let i = 0; i < 5; i++) {
       const r = await dl(`2001:db8:1:2::${i + 1}`);
       expect(r.status).toBe(200);
@@ -196,14 +198,25 @@ describe('download', () => {
     }
     const r = await dl('2001:db8:1:2:ffff::9');
     expect(r.status).toBe(403);
-    expect(await r.text()).toBe('You have reached your download limit.');
+    expect(await r.text()).toBe('Download limit reached: 5 per ISO every 3 hours. Try again later.');
+    const nv = await dl('2001:db8:1:2::1', 'nvidia');
+    expect(nv.status).toBe(200);
+    await nv.text();
+    await settle();
     const other = await dl('2001:db8:1:3::1');
     expect(other.status).toBe(200);
     await other.text();
     await settle();
-    expect((await counts())[0]).toMatchObject({ n: 6 });
+    expect(await counts()).toMatchObject([{ edition: 'nvidia', n: 1 }, { edition: 'std', n: 6 }]);
     const stored = (await env.DB.prepare('SELECT user FROM links').all<{ user: string }>()).results.map((r) => r.user);
     expect(stored.every((u) => /^[0-9a-f]{64}$/.test(u))).toBe(true);
+
+    await env.DB.prepare('UPDATE links SET t = t - 10800').run();
+    const again = await dl('2001:db8:1:2::1');
+    expect(again.status).toBe(200);
+    await again.text();
+    await settle();
+    expect(await links()).toEqual([1, 1, 1]);
   });
 
   it('caps downloads running at once per visitor and frees the slot when one ends', async () => {
@@ -223,6 +236,36 @@ describe('download', () => {
 
   it('refuses a request with no client IP', async () => {
     expect((await call(`/dl/std?dl=${ENTRY.name}`)).status).toBe(403);
+  });
+
+  it('tells the site, per ISO, how many downloads a visitor has left and when that window resets, and whether they are at the cap', async () => {
+    const quota = async (ip = '4.4.4.4') => {
+      const r = await call('/quota', { ip, headers: { origin: 'https://xerolinux.xyz' } });
+      expect(r.headers.get('access-control-allow-origin')).toBe('https://xerolinux.xyz');
+      return r.json<{ busy: boolean; editions: Record<string, { left: number; reset: number }> }>();
+    };
+    const fresh = { left: 5, reset: 0 };
+    expect(await quota()).toEqual({ busy: false, editions: { std: fresh, nvidia: fresh } });
+    const open = [];
+    for (let i = 0; i < 4; i++) open.push(await dl('4.4.4.4'));
+    expect(await quota()).toEqual({ busy: true, editions: { std: fresh, nvidia: fresh } });
+    const before = Math.floor(Date.now() / 1000);
+    await Promise.all(open.map((r) => r.text()));
+    await settle();
+    const q = await quota();
+    expect(q.busy).toBe(false);
+    expect(q.editions.nvidia).toEqual(fresh);
+    expect(q.editions.std.left).toBe(1);
+    expect(q.editions.std.reset).toBeGreaterThanOrEqual(before + 10800);
+    expect(q.editions.std.reset).toBeLessThanOrEqual(Math.floor(Date.now() / 1000) + 10800);
+    const last = await dl('4.4.4.4');
+    await last.text();
+    await settle();
+    expect((await quota()).editions.std).toEqual({ left: 0, reset: q.editions.std.reset });
+    await env.DB.prepare('UPDATE links SET t = t - 10800').run();
+    expect(await quota()).toEqual({ busy: false, editions: { std: fresh, nvidia: fresh } });
+    const none = { left: 0, reset: 0 };
+    expect(await (await call('/quota')).json()).toEqual({ busy: false, editions: { std: none, nvidia: none } });
   });
 });
 

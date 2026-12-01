@@ -7,7 +7,8 @@ Download service for `dl.xerolinux.xyz`. XeroLinux ISOs are free; the site's Dow
 | Route | What it does |
 | --- | --- |
 | `GET /stats` | Per-edition file, version, size, date, checksums, release and total counts. |
-| `GET` / `HEAD /dl/<edition>?dl=<file>` | Checks the file against the catalog and streams it from the R2 binding, with `Range` support for resuming. A download counts, and uses 1 of the visitor's 5 lifetime downloads, only when the file's last byte is sent; cancelled or failed transfers never count. A visitor can run 4 downloads at once. |
+| `GET` / `HEAD /dl/<edition>?dl=<file>` | Checks the file against the catalog and streams it from the R2 binding, with `Range` support for resuming. A download counts, and uses 1 of the visitor's 5 downloads of that ISO per 3-hour window (the window starts at their first finished download of it), only when the file's last byte is sent; cancelled or failed transfers never count. A visitor can run 4 downloads at once. |
+| `GET /quota` | For the site: `{ busy, editions: { <id>: { left, reset } } }`: whether 4 downloads are running, and per ISO the downloads left in the current window and its reset time (Unix seconds, 0 when no window is open). |
 | `POST /staff/link` | `{ "key": "<STAFF_KEY>" }` from the site's hidden `staff` terminal command; returns the staff link token. Wrong keys are rate limited (10 per 15 minutes per visitor). |
 | `GET` / `HEAD /s/<token>/<edition>` | Staff link: works in any browser, always serves the edition's current release, never counted or limited. Changing `STAFF_KEY` revokes every link. |
 | `POST /admin/register` | Same JSON input and validation as `register-iso.py` (`query` / `register`). Needs `Authorization: Bearer <ADMIN_TOKEN>`. |

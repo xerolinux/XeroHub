@@ -3,6 +3,7 @@ import { Fail, PREFIX, PUBLIC_EDITIONS, current, importVps, register, type Entry
 import { hmac, ipScope, safeEqual } from './crypto';
 
 const LIMIT = 5;
+const WINDOW = 3 * 3600;
 const MAX_ACTIVE = 4;
 const ACTIVE_TTL = 6 * 3600;
 const STAFF_TRIES = 10;
@@ -11,7 +12,7 @@ const STAFF_WINDOW = 900;
 const MSG = {
   notFound: 'File not found.',
   unavailable: 'Downloads are temporarily unavailable. Please try again later.',
-  limit: 'You have reached your download limit.',
+  limit: 'Download limit reached: 5 per ISO every 3 hours. Try again later.',
   busy: 'Too many downloads at once. Wait for one to finish.',
 };
 
@@ -24,6 +25,11 @@ const visitor = (req: Request, env: Env) => {
   const scope = ipScope(req.headers.get('cf-connecting-ip') ?? '');
   return scope ? hmac(env.SALT, `ip:${scope}`) : Promise.resolve('');
 };
+
+async function usage(env: Env, user: string, edition: string, now: number) {
+  const row = await env.DB.prepare('SELECT n, t FROM links WHERE user = ? AND edition = ?').bind(user, edition).first<{ n: number; t: number }>();
+  return row && now - row.t < WINDOW ? { n: row.n, reset: row.t + WINDOW } : { n: 0, reset: 0 };
+}
 
 // Staff links: rotating STAFF_KEY revokes every one.
 const linkToken = (env: Env) => hmac(env.SALT, `staff-link:${env.STAFF_KEY}`);
@@ -102,8 +108,7 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, edition: 
   if (!staff) {
     const now = Math.floor(Date.now() / 1000);
     try {
-      const used = await env.DB.prepare('SELECT n FROM links WHERE user = ?').bind(user).first<{ n: number }>();
-      if (used && used.n >= LIMIT) return text(MSG.limit, 403);
+      if ((await usage(env, user, edition, now)).n >= LIMIT) return text(MSG.limit, 403);
       await env.DB.prepare('DELETE FROM active WHERE t < ?').bind(now - ACTIVE_TTL).run();
       const running = await env.DB.prepare('SELECT COUNT(*) AS n FROM active WHERE user = ?').bind(user).first<{ n: number }>();
       if (running && running.n >= MAX_ACTIVE) return text(MSG.busy, 429);
@@ -128,7 +133,9 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, edition: 
     async () => {
       if (staff || part.offset + part.length !== size) return;
       await env.DB.batch([
-        env.DB.prepare('INSERT INTO links (user, n) VALUES (?, 1) ON CONFLICT(user) DO UPDATE SET n = n + 1').bind(user),
+        env.DB.prepare(
+          'INSERT INTO links (user, edition, n, t) VALUES (?1, ?4, 1, ?2) ON CONFLICT(user, edition) DO UPDATE SET n = CASE WHEN ?2 - t >= ?3 THEN 1 ELSE n + 1 END, t = CASE WHEN ?2 - t >= ?3 THEN ?2 ELSE t END',
+        ).bind(user, Math.floor(Date.now() / 1000), WINDOW, edition),
         env.DB.prepare('INSERT INTO counts (edition, file, n) VALUES (?, ?, 1) ON CONFLICT(edition, file) DO UPDATE SET n = n + 1').bind(edition, file.name),
       ]);
     },
@@ -136,6 +143,18 @@ async function download(req: Request, env: Env, ctx: ExecutionContext, edition: 
   ).finally(release);
   ctx.waitUntil(finished);
   return new Response(readable, { status, headers });
+}
+
+async function quota(req: Request, env: Env) {
+  const user = await visitor(req, env);
+  const now = Math.floor(Date.now() / 1000);
+  const editions: Record<string, { left: number; reset: number }> = {};
+  for (const id of PUBLIC_EDITIONS) {
+    const used = user ? await usage(env, user, id, now) : { n: LIMIT, reset: 0 };
+    editions[id] = { left: Math.max(0, LIMIT - used.n), reset: used.reset };
+  }
+  const running = user ? await env.DB.prepare('SELECT COUNT(*) AS n FROM active WHERE user = ? AND t >= ?').bind(user, now - ACTIVE_TTL).first<{ n: number }>() : null;
+  return { busy: (running?.n ?? 0) >= MAX_ACTIVE, editions };
 }
 
 async function staffLink(req: Request, env: Env) {
@@ -176,6 +195,16 @@ export default {
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
       if (req.method !== 'GET') return text('Method not allowed.', 405);
       return json(await stats(env), 200, { ...cors(req, env), 'cache-control': 'public, max-age=60' });
+    }
+
+    if (path === '/quota') {
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
+      if (req.method !== 'GET') return text('Method not allowed.', 405);
+      try {
+        return json(await quota(req, env), 200, cors(req, env));
+      } catch {
+        return text(MSG.unavailable, 503, cors(req, env));
+      }
     }
 
     const dl = path.match(/^\/dl\/([a-z-]+)$/);

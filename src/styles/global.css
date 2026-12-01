@@ -110,7 +110,7 @@ button{font:inherit;cursor:pointer}
 .big{font-family:'Chakra Petch',sans-serif;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .hash{font-family:'JetBrains Mono',monospace;font-size:.86em;word-break:break-all;line-height:1.45}
 .hrow{display:flex;gap:10px;align-items:flex-start}
-.disc{position:relative;flex:none;width:max(76px, calc(14*var(--qh)));height:max(76px, calc(14*var(--qh)));border-radius:50%;animation:spin 7s linear infinite}
+.disc{position:relative;flex:none;width:max(76px, calc(14*var(--qh)));height:max(76px, calc(14*var(--qh)));border-radius:50%;animation:spin 7s linear infinite;-webkit-mask:radial-gradient(circle,transparent 14%,#000 14.5%);mask:radial-gradient(circle,transparent 14%,#000 14.5%)}
 .disc::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2px,rgba(0,0,0,0.1) 2px 3px);-webkit-mask:radial-gradient(circle,transparent 30%,#000 31%);mask:radial-gradient(circle,transparent 30%,#000 31%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hrow button{flex:none;min-height:32px;padding:0 10px;border-radius:8px;font-size:.86em}
@@ -228,7 +228,7 @@ button{font:inherit;cursor:pointer}
 .wpane[hidden]{display:none}
 .waddr{grid-area:addr;display:flex;gap:8px;align-items:stretch;height:36px}
 .waddr button{flex:none;min-height:0;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--text);font-weight:600}
-.qr{grid-area:qr;align-self:center;width:max(92px,calc(11.5*var(--qh)));height:max(92px,calc(11.5*var(--qh)));border-radius:10px;background:#ffffff;padding:6px;box-sizing:border-box;flex:none;image-rendering:pixelated}
+.qr{grid-area:qr;align-self:center;width:max(104px,calc(13*var(--qh)));height:max(104px,calc(13*var(--qh)));border-radius:14px;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--accentL) 45%,transparent),0 10px 26px rgba(0,0,0,.4),0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
 .addr{flex:1;min-width:0;display:flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;border-radius:10px;color:var(--text);background:var(--glass);border:1px solid var(--line)}
 .dtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:safe center;flex:1 1 auto;min-height:0}
 .dcell{min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
@@ -324,6 +324,22 @@ button{font:inherit;cursor:pointer}
 .staffbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
 .staffbadge[hidden]{display:none}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.clbody.lmpop{width:min(100%,max(420px,30cqw))}
+.lmseal{flex:none;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;border:1px solid color-mix(in srgb,var(--accentL) 50%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%);color:var(--accentL)}
+.lmseal svg{width:30px;height:30px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accentL) 70%,transparent))}
+.lmleds{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.lmok{min-height:48px;border:0;border-radius:12px;background:var(--accent);color:#ffffff;font:700 1em 'Chakra Petch',sans-serif;letter-spacing:.04em;cursor:pointer}
+.qled{--led:#4ade80;display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:500 .8em 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--text2)}
+.qled[hidden]{display:none}
+.qled i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--led);box-shadow:0 0 0 2px color-mix(in srgb,var(--led) 25%,transparent),0 0 10px var(--led)}
+.qled[data-state="red"]{--led:#f87171}
+.qled[data-state="amber"]{--led:#fbbf24}
+.qled[data-state="red"] i{animation:spblink 1.4s steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.qled i{animation:none !important}}
+.wqr{display:none}
+.clbody.qrpop{width:min(100%,360px);align-items:stretch}
+.qrpop .sphead h3{margin:4px 0 0;font:700 1.75em/1 'Chakra Petch',sans-serif;color:var(--text)}
+.qrbig{align-self:center;width:min(100%,260px);height:auto;aspect-ratio:1;border-radius:16px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accentL) 45%,transparent),0 12px 30px rgba(0,0,0,.45),0 0 30px color-mix(in srgb,var(--accent) 35%,transparent)}
 .clwrap{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:max(14px,calc(2*var(--qh)));border-radius:inherit;background:rgba(6,7,11,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:clfade .18s ease-out}
 .clbody{position:relative;display:flex;flex-direction:column;gap:max(12px,calc(1.6*var(--qh)));width:min(100%,max(560px,50cqw));max-height:100%;box-sizing:border-box;padding:max(16px,calc(2.2*var(--qh))) max(18px,1.6cqw);border-radius:18px;overflow-y:auto;background:var(--glassSolid);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--c2) 16%,transparent);font-size:max(13px,calc(1.4*var(--qh)));animation:clin .22s ease-out}
 @keyframes clfade{from{opacity:0}}
@@ -426,7 +442,9 @@ section:has(>.term:not([hidden]))>:not(.term):not([data-winbar]):not(.ring):not(
   .nav{width:100%;gap:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
   .nav button,.nav a{padding:0 12px;font-size:14px}
   .nl{display:none}
-  .qr{justify-self:center;width:180px;height:180px}
+  .crow{grid-template-areas:"kick" "pills" "send" "slogan" "addr" "disc"}
+  .crow .qr{display:none}
+  .wqr{display:inline-grid;place-items:center;padding:0 12px !important}
   .wsend{line-height:normal}
   .waddr{height:auto}.addr{white-space:normal;word-break:break-all;padding:8px 12px}
   .kbtn{flex:1 1 100%}
@@ -451,11 +469,11 @@ section:has(>.term:not([hidden]))>:not(.term):not([data-winbar]):not(.ring):not(
   .fade{transition:none}
   .disc{animation:none}
 }
-@media (max-width:600px){.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;align-self:stretch;justify-items:center}.dock .dk{width:100%;max-width:72px;height:auto;aspect-ratio:1}}
+@media (max-width:600px){.dock{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;overflow:visible;align-self:stretch}.dock::before{content:"";flex-basis:100%;order:1}.dock .dk{order:2;width:calc((100% - 24px)/4);max-width:72px;height:auto;aspect-ratio:1}}
 .kset{flex:none;align-self:center;display:flex;gap:3px;padding:3px;margin-right:max(4px,.4cqw);border-radius:12px;border:1px solid var(--line);background:var(--soft)}
 .kset button{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--text2);font-weight:600;font-size:.9em}
 .kset button[aria-pressed="true"]{background:var(--accent);color:#ffffff}
-@media (max-width:600px){.dock .kset{grid-column:1/-1;justify-self:center;margin:0 0 4px}}
+@media (max-width:600px){.dock .kset{margin:0}}
 .ttywin{position:relative;width:100%;max-width:680px;border-radius:12px;overflow:hidden;background:#000000;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 34px color-mix(in srgb,var(--c3) 22%,transparent)}
 .ttywin::after{content:"";position:absolute;inset:30px 0 0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.45))}
 .ttybar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--glassSolid);border-bottom:1px solid var(--line);font:500 13px 'JetBrains Mono',monospace;color:var(--dim)}
