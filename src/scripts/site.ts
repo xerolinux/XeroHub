@@ -168,7 +168,7 @@ function initPage() {
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-lightbox]').forEach((btn) => btn.addEventListener('click', () => {
-    openLightbox(btn.dataset.lightbox ?? '', btn.querySelector('img')?.alt ?? '');
+    openLightbox(btn.dataset.lightbox ?? '', btn.querySelector('img')?.alt ?? btn.getAttribute('aria-label') ?? '');
   }));
 
   appImageLinks();

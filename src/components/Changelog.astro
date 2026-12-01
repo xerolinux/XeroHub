@@ -1,7 +1,7 @@
 ---
 import { CHANGELOG } from '../data/changelog';
 
-const panels = [['ISO', 'iso', '#2bd05a'], ['T.U.I', 'tui', 'var(--accentL)']] as const;
+const color = '#2bd05a';
 ---
 
 <button type="button" data-cl-open aria-haspopup="dialog" style="min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: .9em; font-weight: 600;">
@@ -20,15 +20,11 @@ const panels = [['ISO', 'iso', '#2bd05a'], ['T.U.I', 'tui', 'var(--accentL)']] a
   {CHANGELOG.map((r) => (
     <section style="display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; align-items: center; gap: 12px;"><span class="chip" style="background: var(--soft); color: var(--accentL);">{r.date}</span><span style="flex: 1; height: 1px; background: var(--line);"></span></div>
-      <div class="clgrid">
-        {panels.map(([name, key, color]) => (
-          <div style={`border-radius: 14px; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-top: 2px solid ${color};`}>
-            <div class="kick" style={`padding: 10px 14px; color: ${color}; border-bottom: 1px solid var(--line);`}>{name}</div>
-            <ul style="margin: 0; padding: 12px 14px; list-style: none; display: flex; flex-direction: column; gap: 10px; color: var(--text2);">
-              {r[key].map((item) => <li style="display: flex; gap: 10px;"><span style={`color: ${color}; font-weight: 700;`}>✓</span><span set:html={item} /></li>)}
-            </ul>
-          </div>
-        ))}
+      <div style={`border-radius: 14px; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-top: 2px solid ${color};`}>
+        <div class="kick" style={`padding: 10px 14px; color: ${color}; border-bottom: 1px solid var(--line);`}>ISO</div>
+        <ul class="clist" style="margin: 0; padding: 12px 14px; list-style: none; color: var(--text2);">
+          {r.iso.map((item) => <li style="display: flex; gap: 10px;"><span style={`color: ${color}; font-weight: 700;`}>✓</span><span set:html={item} /></li>)}
+        </ul>
       </div>
     </section>
   ))}

@@ -7,7 +7,7 @@ import { navigate } from 'astro:transitions/client';
 import { winvaders } from './winvaders';
 
 interface TermData {
-  changelog: { date: string; iso: string[]; tui: string[] }[];
+  changelog: { date: string; iso: string[] }[];
   editions: { name: string; file: string; sizeGB: string; sha256: string; release: number; total: number }[];
   path: string;
 }
@@ -989,7 +989,7 @@ function exec(e: Term, line: string, root = false): 'stop' | void {
     case 'changelog': {
       const r = e.data.changelog[0];
       if (!r) break;
-      print([`XeroLinux ${r.date}`, '[ISO]', ...r.iso.map((i) => `  + ${strip(i)}`), '[T.U.I]', ...r.tui.map((i) => `  + ${strip(i)}`)]);
+      print([`XeroLinux ${r.date}`, '[ISO]', ...r.iso.map((i) => `  + ${strip(i)}`)]);
       break;
     }
     case 'download':

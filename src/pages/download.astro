@@ -2,9 +2,10 @@
 import Shell from '../layouts/Shell.astro';
 import DownloadFree from '../components/DownloadFree.astro';
 import DownloadPaid from '../components/DownloadPaid.astro';
+import { VERSION } from '../data/editions';
 ---
 
-<Shell title="Download" description="Download the latest XeroLinux ISO: Intel/AMD or nVidia edition, quarterly releases, plus the free T.U.I installer." current="/download/" label="Download" winTitle="~/download" winSub="xerolinux-2026.09">
+<Shell title="Download" description="Download the latest XeroLinux ISO: Intel/AMD or nVidia edition, quarterly releases, plus the free T.U.I installer." current="/download/" label="Download" winTitle="~/download" winSub={`xerolinux-${VERSION}`}>
   <div class="mode" data-mode="free"><DownloadFree /></div>
   <div class="mode" data-mode="paid"><DownloadPaid /></div>
 </Shell>

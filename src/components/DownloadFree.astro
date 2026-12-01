@@ -70,7 +70,7 @@ const ghost = 'min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1
     </div>
 
     <ul class="feats pfeats" style="font-size: .9em;">
-      {ISO_FEATURES.map((f) => <li style="display: flex; gap: 8px;"><span style="color: var(--accentL);">▸</span><span>{f}</span></li>)}
+      {ISO_FEATURES.map((f) => <li style="display: flex; gap: 8px;"><span style="color: var(--accentL);">▸</span>{f.includes('Xen') ? <button type="button" class="xenlink" data-lightbox="/media/Xen.webp" aria-label="Watch the Xen installer demo">{f} ↗</button> : <span>{f}</span>}</li>)}
     </ul>
   </div>
 </div>
