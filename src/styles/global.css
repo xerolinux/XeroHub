@@ -286,10 +286,11 @@ button{font:inherit;cursor:pointer}
 .c-xero .pri,.c-xero .navdl{background:linear-gradient(135deg,var(--b1),var(--b2)) !important;box-shadow:0 6px 22px var(--halo)}
 .fade{transition:opacity 2.6s ease-in-out}
 .disc.mini{width:max(36px,calc(4.4*var(--qh)));height:max(36px,calc(4.4*var(--qh)))}
-.accback{padding-left:12px !important;background:rgba(255,255,255,.07);border:1px solid var(--accentL);transition:background .15s,border-color .15s}.accback:hover,.accback:focus-visible{background:var(--soft);border-color:var(--text)}
-.accform{display:flex;flex-direction:column;width:min(100%,max(540px,36cqw));box-sizing:border-box}
 .xenlink{padding:0;border:0;background:none;font:inherit;color:var(--accentL);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accentL) 40%,transparent)}
 .xenlink:hover{color:var(--text)}
+.staffbadge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.14);color:#f87171;font:600 .72em 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.staffbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
+.staffbadge[hidden]{display:none}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
 .clwrap{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:max(14px,calc(2*var(--qh)));border-radius:inherit;background:rgba(6,7,11,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:clfade .18s ease-out}
 .clbody{position:relative;display:flex;flex-direction:column;gap:max(12px,calc(1.6*var(--qh)));width:min(100%,max(560px,50cqw));max-height:100%;box-sizing:border-box;padding:max(16px,calc(2.2*var(--qh))) max(18px,1.6cqw);border-radius:18px;overflow-y:auto;background:var(--glassSolid);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--c2) 16%,transparent);font-size:max(13px,calc(1.4*var(--qh)));animation:clin .22s ease-out}
@@ -308,8 +309,6 @@ button{font:inherit;cursor:pointer}
 .archlogo{flex:none;align-self:stretch;height:auto;width:auto;aspect-ratio:1;max-height:max(84px,calc(14*var(--qh)));margin:auto 0;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--c2) 50%,transparent))}
 .ghbtn{border:1px dashed color-mix(in srgb,var(--accentL) 30%,transparent);transition:border-color .15s,color .15s}.ghbtn:hover,.ghbtn:focus-visible{border-style:solid;border-color:var(--accentL);color:var(--text) !important}
 @media (min-width:1024px) and (max-aspect-ratio:3/2) and (min-aspect-ratio:111/100){.main>section .slg{display:none}}
-.mode{display:contents}
-[data-free="true"] [data-mode="paid"],[data-free="false"] [data-mode="free"]{display:none !important}
 .termbtn{margin-left:10px;min-height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1}
 .termbtn:hover{color:var(--text);border-color:var(--accentL)}
 .term{--pl:color-mix(in srgb,var(--c2L) 65%,transparent);position:absolute;left:0;right:0;bottom:0;top:var(--tbh,0px);z-index:4;display:flex;flex-direction:column;padding:max(12px,calc(1.6*var(--qh))) max(16px,1.4cqw);background:var(--termbg);font-family:'JetBrains Mono',monospace;font-size:max(13px,calc(1.45*var(--qh)));color:var(--text);border-radius:0 0 22px 22px}

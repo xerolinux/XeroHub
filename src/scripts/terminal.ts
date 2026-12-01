@@ -5,6 +5,7 @@ import { FESTIVE_IDS, FESTIVITIES, type FestiveId } from '../data/festive';
 import { festiveState, forceFestive, setFestiveOn } from './festive';
 import { navigate } from 'astro:transitions/client';
 import { winvaders } from './winvaders';
+import { requestStaff, setStaffToken, staffToken } from './staff';
 
 interface TermData {
   changelog: { date: string; iso: string[] }[];
@@ -105,6 +106,7 @@ function load(): State {
 let state = load();
 let saverStop: (() => void) | null = null;
 let clockTimer = 0;
+let askingKey = false;
 
 function save() {
   try { sessionStorage.setItem(KEY, JSON.stringify({ ...state, lines: state.lines.slice(-300) })); } catch { /* storage blocked */ }
@@ -1098,6 +1100,18 @@ function exec(e: Term, line: string, root = false): 'stop' | void {
       else if (args[0] === 'pacman' || args[0] === 'reflector') return exec(e, rest, true);
       else print('darkxero is not in the sudoers file. This incident will be reported.', 'terr');
       break;
+    case 'staff':
+      if (args[0] === 'off') {
+        setStaffToken('');
+        print('staff: off, download buttons are back to normal', 'tok');
+      } else if (staffToken()) {
+        print('staff: already on (staff off to leave)', 'tdim');
+      } else {
+        askingKey = true;
+        e.input.type = 'password';
+        print('staff key:', 'tdim');
+      }
+      break;
     default:
       print(`xsh: command not found: ${cmd}`, 'terr');
   }
@@ -1116,7 +1130,31 @@ function open(e: NonNullable<ReturnType<typeof els>>) {
   e.input.focus();
 }
 
+function endKeyPrompt(e: NonNullable<ReturnType<typeof els>>) {
+  askingKey = false;
+  e.input.type = 'text';
+  e.input.value = '';
+}
+
+const STAFF_REPLY = {
+  ok: ['staff: on, download buttons now use staff links', 'tok'],
+  wrong: ['staff: wrong key', 'terr'],
+  busy: ['staff: too many attempts, try again later', 'terr'],
+  offline: ['staff: could not reach the download service', 'terr'],
+} as const;
+
+async function submitKey(e: NonNullable<ReturnType<typeof els>>) {
+  const key = e.input.value;
+  endKeyPrompt(e);
+  if (!key) { print('staff: cancelled', 'tdim'); return; }
+  const [msg, c] = STAFF_REPLY[await requestStaff(key)];
+  print(msg, c);
+  paint(e);
+  save();
+}
+
 function close(e: NonNullable<ReturnType<typeof els>>) {
+  if (askingKey) { endKeyPrompt(e); print('staff: cancelled', 'tdim'); }
   saverStop?.();
   clearInterval(clockTimer);
   e.term.hidden = true;
@@ -1131,7 +1169,11 @@ export function initTerminal() {
 
   e.term.addEventListener('click', (ev) => { if (!(ev.target as HTMLElement).closest('a, button')) e.input.focus(); });
   e.input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Enter') {
+    if (ev.key === 'Enter' && askingKey) {
+      ev.preventDefault();
+      void submitKey(e);
+      paint(e);
+    } else if (ev.key === 'Enter') {
       ev.preventDefault();
       run(e, e.input.value);
       e.input.value = '';

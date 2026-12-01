@@ -6,10 +6,11 @@ preview_urls = false
 routes = [{ pattern = "dl.xerolinux.xyz", custom_domain = true }]
 
 [vars]
-SETTINGS_URL = "https://xerolinux.xyz/settings.json"
 ORIGINS = "https://xerolinux.xyz,https://www.xerolinux.xyz,http://localhost:4321,http://127.0.0.1:4321"
-R2_ENDPOINT = "https://f5e0b3aa6964c4838b67f4aabdbdb55e.r2.cloudflarestorage.com"
-R2_BUCKET = "xeroiso"
+
+[[r2_buckets]]
+binding = "ISO"
+bucket_name = "xeroiso"
 
 [[d1_databases]]
 binding = "DB"

@@ -11,8 +11,6 @@ export default defineConfig(async () => ({
           SALT: 'test-salt',
           STAFF_KEY: 'test-staff-key',
           ADMIN_TOKEN: 'test-admin-token',
-          R2_ACCESS_KEY_ID: '',
-          R2_SECRET_ACCESS_KEY: '',
         },
       },
     }),

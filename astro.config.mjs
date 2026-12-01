@@ -21,8 +21,9 @@ export default defineConfig({
     '/updates/xerolinux-team': '/',
     '/crypto': '/support/',
     '/videos': '/',
+    '/access': '/download/',
   },
-  integrations: [sitemap({ filter: (page) => !page.includes('/access/') })],
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

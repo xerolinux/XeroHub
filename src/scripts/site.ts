@@ -1,7 +1,7 @@
-import { navigate } from 'astro:transitions/client';
-import { FREE_DEFAULT, SETTINGS_URL } from '../config';
 import { STACKED } from './layout';
 import { applyTheme, currentTheme } from './theme';
+import { setStaffToken, staffToken } from './staff';
+import { DL_API } from '../config';
 import './picker';
 import { initFestive } from './festive';
 
@@ -197,14 +197,6 @@ function initPage() {
     pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   });
 
-  document.querySelectorAll<HTMLElement>('[data-sale-window]').forEach((w) => {
-    const now = Date.now();
-    const on = w.dataset.enabled === 'true'
-      && now >= new Date(`${w.dataset.start}T00:00:00`).getTime()
-      && now <= new Date(`${w.dataset.end}T23:59:59`).getTime();
-    w.querySelectorAll<HTMLElement>('[data-sale]').forEach((el) => { el.hidden = (el.dataset.sale === 'on') !== on; });
-  });
-
   document.querySelectorAll<HTMLButtonElement>('[data-cl-open]').forEach((clOpen) => {
     const cl = clOpen.nextElementSibling as HTMLElement | null;
     const clClose = cl?.querySelector<HTMLButtonElement>('[data-cl-close]');
@@ -221,7 +213,8 @@ function initPage() {
   });
 
   loadStats();
-  void syncSettings();
+  applyStaff();
+  checkStaff();
   void loadSupporters();
   void loadAnnouncements();
   pollAnnouncements();
@@ -375,37 +368,30 @@ async function loadAnnouncements() {
   }
 }
 
-const FREE_KEY = 'xero-free';
-const isFree = () => document.documentElement.dataset.free === 'true';
-
-function setFree(free: boolean) {
-  const changed = isFree() !== free;
-  document.documentElement.dataset.free = String(free);
-  try { localStorage.setItem(FREE_KEY, String(free)); } catch { /* storage blocked */ }
-  return changed;
+// Staff mode: download buttons point at the staff links, which always serve the current release uncounted.
+function applyStaff() {
+  const token = staffToken();
+  document.querySelectorAll<HTMLElement>('[data-staff-badge]').forEach((b) => { b.hidden = !token; });
+  document.querySelectorAll<HTMLAnchorElement>('[data-dl]').forEach((a) => {
+    a.dataset.href ??= a.href;
+    a.href = token ? `${DL_API}/s/${token}/${a.dataset.dl}` : a.dataset.href;
+  });
 }
 
-function applyMode() {
-  if (isFree() && location.pathname.startsWith('/access')) navigate('/download/');
-}
-
-async function syncSettings() {
-  applyMode();
-  try {
-    const r = await fetch(SETTINGS_URL, { cache: 'no-cache' });
-    const d = await r.json() as { free?: unknown };
-    if (typeof d.free === 'boolean' && setFree(d.free)) {
-      loadStats();
-      applyMode();
-    }
-  } catch { /* keep the last known mode */ }
+// A rotated STAFF_KEY revokes the link, so drop a token the Worker no longer knows.
+function checkStaff() {
+  const token = staffToken();
+  if (!token || !document.querySelector('[data-dl]')) return;
+  fetch(`${DL_API}/s/${token}/std`, { method: 'HEAD' })
+    .then((r) => { if (r.status === 404) setStaffToken(''); })
+    .catch(() => {});
 }
 
 interface Edition { file: string; version: string; release: number; total: number }
 interface Stats { editions: Record<string, Edition>; allTime: number; releaseTotal: number }
 
 function loadStats() {
-  const statsEl = document.querySelector<HTMLElement>(`[data-mode="${isFree() ? 'free' : 'paid'}"] [data-stats]`);
+  const statsEl = document.querySelector<HTMLElement>('[data-stats]');
   const url = statsEl?.dataset.stats;
   if (!url) return;
   const fmt = (n: number) => n.toLocaleString('en-US');
@@ -423,19 +409,15 @@ function loadStats() {
         put(`${id}.version`, e.version);
         put(`${id}.file`, e.file);
         const link = document.querySelector<HTMLAnchorElement>(`[data-dl="${id}"]`);
-        if (link) link.href = `${new URL(url).origin}/dl/${id}?dl=${encodeURIComponent(e.file)}`;
+        if (link) link.dataset.href = `${new URL(url).origin}/dl/${id}?dl=${encodeURIComponent(e.file)}`;
       });
+      applyStaff();
     })
     .catch(() => {});
 }
 
-document.addEventListener('astro:after-swap', () => {
-  const root = document.documentElement;
-  let free = String(FREE_DEFAULT);
-  applyTheme(currentTheme());
-  try { free = localStorage.getItem(FREE_KEY) ?? free; } catch { /* storage blocked */ }
-  root.dataset.free = free;
-});
+document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
 document.addEventListener('astro:page-load', initPage);
+document.addEventListener('xero:staff', applyStaff);
 
 initFestive();
