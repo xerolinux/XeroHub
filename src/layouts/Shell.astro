@@ -87,7 +87,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <main class="main" data-current={current} style="position: relative; z-index: 1; gap: max(12px, calc(1.8*var(--qh)));">
     <section transition:persist="hero" style="min-height: 0; display: flex; flex-direction: column; justify-content: safe center; gap: max(14px, calc(2.4*var(--qh))); padding: max(20px, calc(3.4*var(--qh))) max(20px, 2.4cqw); border-radius: 22px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);"><span class="ring" aria-hidden="true"></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: max(12px, calc(1.35*var(--qh))); letter-spacing: .14em; text-transform: uppercase; color: var(--accentL);">Arch Linux · KDE Plasma 6 · Wayland</div>
+      <div class="hkick">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: max(12px, calc(1.35*var(--qh))); letter-spacing: .14em; text-transform: uppercase; color: var(--accentL);">Arch Linux · KDE Plasma 6 · Wayland</span>
+        <button type="button" class="goalbtn" data-goal-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Goal</button>
+      </div>
+      <div data-goal hidden class="clwrap">
+        <div class="clbody goalpop" role="dialog" aria-modal="true" aria-labelledby="goal-title"><span class="ring" aria-hidden="true"></span>
+          <div class="goalhead">
+            <span class="goalmark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span>
+            <div style="flex: 1; min-width: 0;">
+              <div class="kick" style="color: var(--accentL);">// The goal</div>
+              <h3 id="goal-title">Built for the <span>self-reliant</span>.</h3>
+            </div>
+            <button type="button" class="spclose" data-goal-close aria-label="Close">✕</button>
+          </div>
+          <p>XeroLinux is my vision of what a distro <em>should</em> be. Built from the ground up with <strong>zero bloat</strong>, it hands you a clean, polished foundation and the <strong>freedom to shape it into whatever you need</strong>.</p>
+          <p>Nothing is ever forced on you. No preinstalled apps you will never open, no configs you have to undo. The only opinion it ships with is <strong>the look</strong>, and even that is yours to change. Once installed, the system is <strong>yours to build</strong>. A handful of in-house tools help you get started, but <em>it will not hold your hand along the way</em>.</p>
+          <ul class="goalpills">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>No bloat</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Nothing forced</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg>You build it</li>
+          </ul>
+          <p>That is by design. I strongly believe in <strong>self-reliance</strong>. Building your own setup teaches you the ins and outs of Linux in a way no wizard ever could, and turns <em>using</em> a system into <em>understanding</em> one.</p>
+          <blockquote class="goalquote">And the feeling of accomplishment when it all clicks? <em>Like no other.</em></blockquote>
+          <p class="goalend">If you would rather have a distro that holds your hand every step of the way, that is fine, there are great ones out there. <strong>XeroLinux just was not built for you.</strong></p>
+          <p class="goalwelcome">But if you love to tinker, tweak and take things apart just to see what makes them tick, like I do, then <strong>welcome home. This is XeroLinux.</strong></p>
+          <div class="goalsig"><img src="/media/avatar.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>DarkXero</b><small>Creator of XeroLinux</small></span></div>
+        </div>
+      </div>
       <div class="htitle"><svg class="archlogo" viewBox="0 0 24 24" role="img" aria-label="Arch Linux"><defs><linearGradient id="archg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1L)"/><stop offset=".55" style="stop-color:var(--c2L)"/><stop offset="1" style="stop-color:var(--c3L)"/></linearGradient></defs><path fill="url(#archg)" d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.61 6.61 0 0 1-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973 1.426.12 2.534 2.096 2.478 4.409a6.52 6.52 0 0 1-.146 1.243c2.58.505 5.352 1.787 8.914 3.844-.702-1.293-1.33-2.459-1.929-3.57-.943-.73-1.926-1.682-3.933-2.713 1.38.359 2.367.772 3.137 1.234-6.09-11.334-6.582-12.84-8.67-17.74z"/></svg><h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: max(32px, calc(5.4*var(--qh))); line-height: 1.04; font-weight: 700;">Arch, with the <span class="hl">sharp edges</span> filed off.</h1></div>
       <p style="margin: 0; font-size: max(15px, calc(1.85*var(--qh))); line-height: 1.55; color: var(--text2); max-width: 40em;">A configured KDE Plasma 6 desktop on top of Arch, with a working installer, a Kernel Manager for CachyOS and other tuned kernels, and the in-house XeroLinux Toolkit for post-install setup.</p>
       <div class="ctas">

@@ -227,6 +227,29 @@ function initPage() {
     cl.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   });
 
+  const goalOpen = document.querySelector<HTMLButtonElement>('[data-goal-open]');
+  const goal = document.querySelector<HTMLElement>('[data-goal]');
+  // The hero persists across navigation, so bind its popup only once.
+  if (goalOpen && goal && !goalOpen.dataset.bound) {
+    goalOpen.dataset.bound = '1';
+    const close = goal.querySelector<HTMLButtonElement>('[data-goal-close]')!;
+    const home = goal.parentElement!;
+    // The hero's glass blur traps position:fixed, so the popup moves to <body> while open: wider than the hero on desktop, a full sheet on phones.
+    const set = (on: boolean) => {
+      goal.classList.toggle('goalsheet', on);
+      // Carry the frame's sizing unit along, since --qh is only defined inside it.
+      if (on) { goal.style.setProperty('--qh', getComputedStyle(home).getPropertyValue('--qh')); document.body.append(goal); }
+      else if (goal.parentElement !== home) goalOpen.parentElement!.after(goal);
+      goal.hidden = !on;
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      (on ? close : goalOpen).focus({ preventScroll: true });
+    };
+    goalOpen.addEventListener('click', () => set(true));
+    close.addEventListener('click', () => set(false));
+    goal.addEventListener('click', (e) => { if (e.target === goal) set(false); });
+    goal.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+
   loadStats();
   applyStaff();
   checkStaff();
