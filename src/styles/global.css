@@ -359,8 +359,10 @@ button{font:inherit;cursor:pointer}
 .goalbtn:hover{transform:translateY(-1px);box-shadow:0 0 22px color-mix(in srgb,var(--c2) 55%,transparent)}
 .goalbtn:focus-visible{outline:2px solid var(--accentL);outline-offset:3px}
 .clwrap.goalsheet{position:fixed;inset:0;z-index:2147483000;padding:24px;border-radius:0;background:rgba(6,7,11,.6)}
-.clbody.goalpop{width:min(100%,700px);max-height:calc(100dvh - 48px);gap:max(12px,calc(1.5*var(--qh)));line-height:1.6;color:var(--text2)}
+.clbody.goalpop{width:min(100%,700px);max-height:calc(100dvh - 48px);overflow:hidden;gap:max(12px,calc(1.5*var(--qh)));line-height:1.6;color:var(--text2)}
+.goalin{display:flex;flex-direction:column;gap:inherit;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .goalpop p{margin:0}
+.goalpop p:not(.goalwelcome){text-align:justify;hyphens:auto}
 .goalpop em{font-style:italic;color:var(--text)}
 .goalpop strong{font-weight:700;color:var(--text)}
 .goalquote em{font-style:italic;background:linear-gradient(90deg,var(--c2L),var(--c3L));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
