@@ -76,7 +76,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <a href="/gear/" aria-current={current === "/gear/" ? "page" : undefined} style="font-weight: 500; color: var(--text2);"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg><span class="nl">Gear</span></a>
       <a href="/tools/" aria-current={current === "/tools/" ? "page" : undefined} style="font-weight: 500; color: var(--text2);"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg><span class="nl">Tools</span></a>
       <a href="/support/" aria-current={current === "/support/" ? "page" : undefined} style="font-weight: 500; color: var(--text2);"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg><span class="nl">Support</span></a>
-      <a href="/download/" class="navdl" aria-current={current === "/download/" ? "page" : undefined} style="margin-left: 8px; background: var(--accent); color: #ffffff; font-weight: 600;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="nl">Download</span></a>
+      <a href="/download/" aria-current={current === "/download/" ? "page" : undefined} style="font-weight: 500; color: var(--text2);"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span class="nl">Download</span></a>
     </nav>
   </header>
 
@@ -180,7 +180,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </div>
   </div>
 </div>
-{current !== '/download/' && <a href="/download/" class="mdl" data-mdl data-off aria-hidden="true" tabindex="-1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download XeroLinux</a>}
     <script>
       import '../scripts/site.ts';
       import '../scripts/term-loader.ts';

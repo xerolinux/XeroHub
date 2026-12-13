@@ -123,28 +123,11 @@ function openLightbox(src: string, alt: string, isVideo = false) {
   if (isVideo) video.play().catch(() => {});
 }
 
-// Phone-only Download pill: shown once the header (with its own Download link) scrolls out of view.
-let pillWatch: IntersectionObserver | undefined;
-function initDownloadPill() {
-  pillWatch?.disconnect();
-  const pill = document.querySelector<HTMLElement>('[data-mdl]');
-  const hdr = document.querySelector('.hdr');
-  if (!pill || !hdr) return;
-  pillWatch = new IntersectionObserver(([e]) => {
-    const on = !e.isIntersecting;
-    pill.toggleAttribute('data-off', !on);
-    pill.setAttribute('aria-hidden', String(!on));
-    pill.tabIndex = on ? 0 : -1;
-  });
-  pillWatch.observe(hdr);
-}
-
 function initPage() {
   fit();
   syncRings();
   show(slide);
   start();
-  initDownloadPill();
 
   const current = document.querySelector<HTMLElement>('[data-current]')?.dataset.current;
   document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="/"]').forEach((a) => {
