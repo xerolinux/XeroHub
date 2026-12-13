@@ -2,7 +2,7 @@ import type { Palette } from '../data/themes';
 
 export const LEVELS = 12;
 export const BOSS_IDS = ['clippy', 'update', 'bsod', 'recall'] as const;
-export type BossId = (typeof BOSS_IDS)[number];
+type BossId = (typeof BOSS_IDS)[number];
 export const bossFor = (level: number): BossId | null => (level % 3 === 0 ? BOSS_IDS[level / 3 - 1] ?? null : null);
 
 type Drop = 'dbl' | 'rapid' | 'shield' | 'life';

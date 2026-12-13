@@ -12,7 +12,7 @@ const put = (k: string, v: string | null) => { try { if (v === null) localStorag
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stopLoop: (() => void) | null = null;
 
-export function forcedFestive(): FestiveId | null {
+function forcedFestive(): FestiveId | null {
   const f = get(FORCE);
   return f && (FESTIVE_IDS as string[]).includes(f) ? (f as FestiveId) : null;
 }
@@ -206,7 +206,7 @@ function fireworks(colors: string[], foil: string[] = [], poppers = false) {
   stopLoop = () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', size); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, w, h); };
 }
 
-export function applyFestive() {
+function applyFestive() {
   stopLoop?.();
   stopLoop = null;
   const { id, on } = festiveState();

@@ -95,7 +95,7 @@ const lights = (n = 36) => `${svg(`0 0 ${n * 10} 12`, `<path d="M0 2${Array.from
 const heartPath = (s: number, c: string, x = 0, y = 0) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-10-1-5-9 0-3C5-9 10-1 0 6Z" fill="${c}"/>`;
 
 // National days: a commemorative lockup with a cloth-shaded waving flag and a faint aura in the flag colours.
-export interface Nation { sparks: string[]; cloth: string; kicker: string; title: string; colors: [string, string, string] }
+interface Nation { sparks: string[]; cloth: string; kicker: string; title: string; colors: [string, string, string] }
 
 const CEDAR = (() => {
   const r = [[10, 2], [11.6, 4.4], [11, 4.5], [13.6, 6.8], [12.4, 7], [15.8, 9.6], [14, 9.8], [18.2, 12.8], [15.6, 13], [19.6, 15.4], [11, 15.2], [11, 18.6]];

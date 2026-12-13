@@ -43,7 +43,6 @@ let slide = 0;
 let timer: number | undefined;
 function show(i: number) {
   slide = i;
-  document.querySelectorAll<HTMLElement>('[data-bg]').forEach((el, k) => el.classList.toggle('on', k === i));
   const shots = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
   shots.forEach((el, k) => el.classList.toggle('on', k === i));
   document.querySelectorAll<HTMLButtonElement>('[data-slide-btn]').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
@@ -51,7 +50,7 @@ function show(i: number) {
 }
 function start() {
   window.clearInterval(timer);
-  const count = document.querySelectorAll('[data-bg]').length;
+  const count = document.querySelectorAll('[data-slide]').length;
   if (!reduced && count > 1) timer = window.setInterval(() => show((slide + 1) % count), 14000);
 }
 
@@ -124,11 +123,28 @@ function openLightbox(src: string, alt: string, isVideo = false) {
   if (isVideo) video.play().catch(() => {});
 }
 
+// Phone-only Download pill: shown once the header (with its own Download link) scrolls out of view.
+let pillWatch: IntersectionObserver | undefined;
+function initDownloadPill() {
+  pillWatch?.disconnect();
+  const pill = document.querySelector<HTMLElement>('[data-mdl]');
+  const hdr = document.querySelector('.hdr');
+  if (!pill || !hdr) return;
+  pillWatch = new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting;
+    pill.toggleAttribute('data-off', !on);
+    pill.setAttribute('aria-hidden', String(!on));
+    pill.tabIndex = on ? 0 : -1;
+  });
+  pillWatch.observe(hdr);
+}
+
 function initPage() {
   fit();
   syncRings();
   show(slide);
   start();
+  initDownloadPill();
 
   const current = document.querySelector<HTMLElement>('[data-current]')?.dataset.current;
   document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="/"]').forEach((a) => {
@@ -150,6 +166,27 @@ function initPage() {
         if (on && p.dataset.title) setWindow(p.dataset.title, p.dataset.sub);
       });
     }));
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-more-wrap]').forEach((wrap) => {
+    const row = wrap.querySelector<HTMLElement>('[data-more-scroll]');
+    const btn = wrap.querySelector<HTMLButtonElement>('[data-more-btn]');
+    const back = wrap.querySelector<HTMLButtonElement>('[data-more-back]');
+    if (!row || !btn || !back) return;
+    const update = () => {
+      const left = row.scrollLeft > 2;
+      const right = row.scrollLeft + row.clientWidth < row.scrollWidth - 2;
+      wrap.toggleAttribute('data-l', left);
+      wrap.toggleAttribute('data-r', right);
+      btn.hidden = !right;
+      back.hidden = !left;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    const go = (dir: number) => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' });
+    btn.addEventListener('click', () => go(1));
+    back.addEventListener('click', () => go(-1));
+    update();
   });
 
   const kset = [...document.querySelectorAll<HTMLButtonElement>('[data-kset]')];
@@ -252,6 +289,7 @@ function initPage() {
 
   loadStats();
   applyStaff();
+  loadCounts();
   checkStaff();
   watchQuota();
   guardDownloads();
@@ -495,7 +533,8 @@ function guardDownloads() {
 // Staff mode: download buttons point at the staff links, which always serve the current release uncounted.
 function applyStaff() {
   const token = staffToken();
-  document.querySelectorAll<HTMLElement>('[data-staff-badge]').forEach((b) => { b.hidden = !token; });
+  document.querySelectorAll<HTMLElement>('[data-staff-badge], [data-staff-only]').forEach((el) => { el.hidden = !token; });
+  document.querySelectorAll<HTMLElement>('[data-public-only]').forEach((el) => { el.hidden = !!token; });
   document.querySelectorAll<HTMLAnchorElement>('[data-dl]').forEach((a) => {
     a.dataset.href ??= a.href;
     a.href = token ? `${DL_API}/s/${token}/${a.dataset.dl}` : a.dataset.href;
@@ -511,27 +550,23 @@ function checkStaff() {
     .catch(() => {});
 }
 
-interface Edition { file: string; version: string; release: number; total: number }
-interface Stats { editions: Record<string, Edition>; allTime: number; releaseTotal: number }
+interface Edition { file: string; version: string; release?: number; total?: number }
+interface Stats { editions: Record<string, Edition>; allTime?: number; releaseTotal?: number }
+
+const fmt = (n: number) => n.toLocaleString('en-US');
+const putStat = (key: string, value: string) => {
+  document.querySelectorAll<HTMLElement>(`[data-stat="${key}"]`).forEach((el) => { el.textContent = value; });
+};
+const getStats = (url: string) => fetch(url).then((r) => (r.ok ? r.json() as Promise<Stats> : Promise.reject(new Error(String(r.status)))));
 
 function loadStats() {
-  const statsEl = document.querySelector<HTMLElement>('[data-stats]');
-  const url = statsEl?.dataset.stats;
+  const url = document.querySelector<HTMLElement>('[data-stats]')?.dataset.stats;
   if (!url) return;
-  const fmt = (n: number) => n.toLocaleString('en-US');
-  const put = (key: string, value: string) => {
-    document.querySelectorAll<HTMLElement>(`[data-stat="${key}"]`).forEach((el) => { el.textContent = value; });
-  };
-  fetch(url)
-    .then((r) => (r.ok ? r.json() as Promise<Stats> : Promise.reject(new Error(String(r.status)))))
+  getStats(url)
     .then((d) => {
-      put('allTime', fmt(d.allTime));
-      put('releaseTotal', fmt(d.releaseTotal));
       Object.entries(d.editions).forEach(([id, e]) => {
-        put(`${id}.release`, fmt(e.release));
-        put(`${id}.total`, fmt(e.total));
-        put(`${id}.version`, e.version);
-        put(`${id}.file`, e.file);
+        putStat(`${id}.version`, e.version);
+        putStat(`${id}.file`, e.file);
         const link = document.querySelector<HTMLAnchorElement>(`[data-dl="${id}"]`);
         if (link) link.dataset.href = `${new URL(url).origin}/dl/${id}?dl=${encodeURIComponent(e.file)}`;
       });
@@ -540,8 +575,24 @@ function loadStats() {
     .catch(() => {});
 }
 
+// Download counts are staff-only: the Worker hands them out only for a valid staff link token.
+function loadCounts() {
+  const token = staffToken();
+  if (!token || !document.querySelector('[data-staff-only]')) return;
+  getStats(`${DL_API}/s/${token}/stats`)
+    .then((d) => {
+      putStat('allTime', fmt(d.allTime ?? 0));
+      putStat('releaseTotal', fmt(d.releaseTotal ?? 0));
+      Object.entries(d.editions).forEach(([id, e]) => {
+        putStat(`${id}.release`, fmt(e.release ?? 0));
+        putStat(`${id}.total`, fmt(e.total ?? 0));
+      });
+    })
+    .catch(() => {});
+}
+
 document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
 document.addEventListener('astro:page-load', initPage);
-document.addEventListener('xero:staff', () => { applyStaff(); showQuota(); });
+document.addEventListener('xero:staff', () => { applyStaff(); loadCounts(); showQuota(); });
 
 initFestive();

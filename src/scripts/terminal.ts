@@ -9,7 +9,7 @@ import { openStaffPopup } from './staff';
 
 interface TermData {
   changelog: { date: string; iso: string[] }[];
-  editions: { name: string; file: string; sizeGB: string; sha256: string; release: number; total: number }[];
+  editions: { name: string; file: string; sizeGB: string; sha256: string }[];
   path: string;
 }
 interface Line { t: string; c?: string; kind?: 'fetch' | 'help' | 'cmd' | 'themes'; p?: string; at?: number }
@@ -92,7 +92,6 @@ const HELP: [string, [string, string][]][] = [
   ]],
 ];
 const strip = (s: string) => s.replace(/<[^>]+>/g, '');
-const fmt = (n: number) => n.toLocaleString('en-US');
 
 interface State { lines: Line[]; hist: string[]; vim: boolean; inst?: string[] }
 function load(): State {
@@ -235,8 +234,6 @@ function row(parts: [string, string?][]) {
 }
 
 function fastfetch(data: TermData) {
-  const all = data.editions.reduce((n, x) => n + x.total, 0);
-  const rel = data.editions.reduce((n, x) => n + x.release, 0);
   const ver = data.editions[0]?.file.match(/\d{4}\.\d{2}/)?.[0] ?? '';
   const info: [string, string][] = [
     ['OS', 'XeroLinux x86_64'],
@@ -248,7 +245,7 @@ function fastfetch(data: TermData) {
     ['GPU', RIG.gpu],
     ['Memory', RIG.ram],
     ['ISO', `${ver} (Intel/AMD, nVidia)`],
-    ['Downloads', `${fmt(all)} all-time, ${fmt(rel)} this release`],
+    ['Updates', 'Rolling, quarterly ISOs'],
     ['Uptime', `${new Date().getFullYear() - 2020} years (since 2020)`],
     ['Shell', 'xsh 1.0'],
     ['Theme', `${activePalette().name} [Xero]`],

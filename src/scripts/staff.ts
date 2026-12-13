@@ -81,7 +81,7 @@ export function initStaffPopup() {
   });
 }
 
-export async function requestStaff(key: string): Promise<'ok' | 'wrong' | 'busy' | 'offline'> {
+async function requestStaff(key: string): Promise<'ok' | 'wrong' | 'busy' | 'offline'> {
   try {
     const r = await fetch(`${DL_API}/staff/link`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) });
     if (r.status === 403) return 'wrong';

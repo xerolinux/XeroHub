@@ -1,4 +1,4 @@
-// Download service (Cloudflare Worker in dl/); if it can't be reached the counts baked into the page are shown.
+// Download service (Cloudflare Worker in dl/); if it can't be reached the release baked into the page is shown.
 export const DL_API = 'https://dl.xerolinux.xyz';
 
 // Same Firebase project as the old site, so the visit counter carries on from its totals.

@@ -2,11 +2,10 @@
 import Changelog from './Changelog.astro';
 import EditionCol from './EditionCol.astro';
 import { DL_API } from '../config';
-import { EDITIONS, ISO_FEATURES } from '../data/editions';
+import { EDITIONS, ISO_FEATURES, VERSION } from '../data/editions';
 
-const fmt = (n: number) => n.toLocaleString('en-US');
-const allTime = EDITIONS.reduce((s, e) => s + e.total, 0);
-const releaseTotal = EDITIONS.reduce((s, e) => s + e.release, 0);
+const [y, m] = VERSION.split('.').map(Number);
+const next = new Date(Date.UTC(y, m + 2, 1)).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const btn = 'min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; padding: 0 20px; border-radius: 12px; text-decoration: none; font-weight: 700;';
 const ghost = 'min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); color: var(--text); font-weight: 600; font-size: .86em;';
 ---
@@ -17,13 +16,23 @@ const ghost = 'min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1
       <div class="kick" style="color: var(--accentL);">// Get XeroLinux · Free · Quarterly</div>
       <div style="margin-top: 6px; display: flex; align-items: center; gap: 14px;"><h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 2em; line-height: 1; color: var(--text);">Download</h2><Changelog /><span class="staffbadge" data-staff-badge hidden title="Staff mode: downloads skip the count and limit">Staff</span></div>
     </div>
-    <div style="display: flex; gap: max(16px, 2cqw); align-items: flex-end;">
+    <div data-public-only style="display: flex; gap: max(16px, 2cqw); align-items: flex-end;">
       <div style="text-align: right;">
-        <div class="big" data-stat="allTime" style="font-size: 2.8em; color: var(--text);">{fmt(allTime)}</div>
+        <div class="big" data-stat="std.version" style="font-size: min(2.8em, 8.5vw); color: var(--text);">{VERSION}</div>
+        <div class="kick" style="margin-top: 6px;">current release</div>
+      </div>
+      <div style="text-align: right; padding-left: max(16px, 2cqw); border-left: 1px solid var(--line);">
+        <div class="big" style="font-size: min(2.8em, 8.5vw); color: var(--accentL); white-space: nowrap;">{next}</div>
+        <div class="kick" style="margin-top: 6px;">next release</div>
+      </div>
+    </div>
+    <div data-staff-only hidden style="display: flex; gap: max(16px, 2cqw); align-items: flex-end;">
+      <div style="text-align: right;">
+        <div class="big" data-stat="allTime" style="font-size: min(2.8em, 8.5vw); color: var(--text);">…</div>
         <div class="kick" style="margin-top: 6px;">downloads all-time</div>
       </div>
       <div style="text-align: right; padding-left: max(16px, 2cqw); border-left: 1px solid var(--line);">
-        <div class="big" data-stat="releaseTotal" style="font-size: 2.8em; color: var(--accentL);">{fmt(releaseTotal)}</div>
+        <div class="big" data-stat="releaseTotal" style="font-size: min(2.8em, 8.5vw); color: var(--accentL);">…</div>
         <div class="kick" style="margin-top: 6px;">this release</div>
       </div>
     </div>

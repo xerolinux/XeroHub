@@ -4,7 +4,7 @@ import { FESTIVE_IDS, easter, festiveFor } from '../src/data/festive.ts';
 
 const at = (s) => festiveFor(new Date(`${s}T12:00:00`));
 
-test('ids', () => assert.deepEqual(FESTIVE_IDS, ['new-year', 'lunar-new-year', 'valentines', 'st-patricks', 'easter', 'independence-day', 'halloween', 'diwali', 'thanksgiving', 'christmas']));
+test('ids', () => assert.deepEqual(FESTIVE_IDS, ['new-year', 'lunar-new-year', 'valentines', 'st-patricks', 'easter', 'independence-day', 'greek-independence', 'lebanese-independence', 'halloween', 'diwali', 'thanksgiving', 'christmas']));
 
 test('easter computus', () => {
   assert.equal(easter(2026).toDateString(), new Date(2026, 3, 5).toDateString());

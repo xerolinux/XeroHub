@@ -40,7 +40,7 @@ function cors(req: Request, env: Env): Record<string, string> {
   return ok ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, HEAD, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600', vary: 'Origin' } : { vary: 'Origin' };
 }
 
-async function stats(env: Env) {
+async function stats(env: Env, counts = false) {
   const rows = (await env.DB.prepare('SELECT edition, file, n FROM counts').all<{ edition: string; file: string; n: number }>()).results;
   const editions: Record<string, unknown> = {};
   let allTime = 0, releaseTotal = 0;
@@ -52,12 +52,13 @@ async function stats(env: Env) {
     if (!f) continue;
     const release = mine.find((r) => r.file === f.name)?.n ?? 0;
     releaseTotal += release;
-    editions[id] = {
+    const info = {
       file: f.name, version: f.name.match(/\d{4}\.\d{2}(?:\.\d+)?/)?.[0] ?? '', size: f.size, date: f.modified,
-      md5: f.md5, sha1: f.sha1, sha256: f.sha256, release, total,
+      md5: f.md5, sha1: f.sha1, sha256: f.sha256,
     };
+    editions[id] = counts ? { ...info, release, total } : info;
   }
-  return { editions, allTime, releaseTotal };
+  return counts ? { editions, allTime, releaseTotal } : { editions };
 }
 
 type Span = { offset: number; length: number } | 'full' | 'bad';
@@ -213,6 +214,7 @@ export default {
     const link = path.match(/^\/s\/([0-9a-f]{64})\/([a-z-]+)$/);
     if (link && (req.method === 'GET' || req.method === 'HEAD')) {
       if (!env.STAFF_KEY || !(await safeEqual(link[1], await linkToken(env), env.SALT))) return text(MSG.notFound, 404, cors(req, env));
+      if (link[2] === 'stats') return json(await stats(env, true), 200, { ...cors(req, env), 'cache-control': 'no-store' });
       const r = await download(req, env, ctx, link[2], null);
       Object.entries(cors(req, env)).forEach(([k, v]) => r.headers.set(k, v));
       return r;

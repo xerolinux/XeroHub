@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { THEMES, THEME_IDS, contrast, resolveTheme, themeCss } from '../src/data/themes.ts';
 
-const IDS = ['layan', 'layan-dark', 'catppuccin-mocha', 'dracula', 'nord', 'gruvbox', 'tokyo-night', 'rose-pine', 'everforest', 'kanagawa'];
+const IDS = ['layan', 'layan-dark', 'nord', 'gruvbox', 'everforest'];
 const TEXT = ['text', 'text2', 'dim', 'accentL', 'green', 'red', 'yellow', 'cyan', 'c1L', 'c2L', 'c3L'];
 const FILLS = ['accent', 'btn1', 'btn2', 'c1', 'c2', 'c3'];
 const KEYS = ['bg', 'surface', 'term', 'line', 'text', 'text2', 'dim', 'accent', 'accentL', 'btn1', 'btn2', 'c1', 'c2', 'c3', 'c1L', 'c2L', 'c3L', 'green', 'red', 'yellow', 'cyan'];
@@ -48,6 +48,7 @@ test('resolveTheme', () => {
   assert.equal(resolveTheme(null), 'layan');
   assert.equal(resolveTheme('nope'), 'layan');
   assert.equal(resolveTheme('nord'), 'nord');
+  for (const gone of ['catppuccin-mocha', 'dracula', 'tokyo-night', 'rose-pine', 'kanagawa']) assert.equal(resolveTheme(gone), 'layan');
 });
 
 test('themeCss blocks', () => {
@@ -57,4 +58,5 @@ test('themeCss blocks', () => {
   for (const id of IDS.slice(1)) assert.ok(css.includes(`:root[data-theme="${id}"]{`), id);
   assert.match(css, /:root\{[^}]*--line:rgba\(96,97,248,0\.36\)/);
   assert.match(css, /:root\{[^}]*--glass:rgba\(42,44,52,0\.5\)/);
+  for (const v of ['--bgdim', '--dimc', '--orb', '--tint']) assert.ok(!css.includes(`${v}:`), v);
 });

@@ -12,7 +12,8 @@ import Shell from '../layouts/Shell.astro';
             <p>Some people call me an <strong style="color: var(--text);">Arch</strong> &amp; <strong style="color: var(--text);">KDE Plasma</strong> shill, and I don't see the problem with that. I use what works for me, and <strong style="color: var(--text);">Arch</strong> has been great. Sure, there are issues, but none have been deal-breakers for my use case. I've tried other distros, but <strong style="color: var(--text);">Arch</strong> is the one I can easily adapt to and fix when problems arise. Just wanted to cover these facts before moving on with the Hardware &amp; Software I use...</p>
             <p>Between here and back home in <strong style="color: var(--text);">Lebanon</strong>, I run 2 Desktops (one of which is an HTPC back home), 2 Laptops, a Mini PC, a Steam Deck, and a Raspberry Pi. Details on each below.</p>
           </div>
-          <div class="gtabs" style="flex: none;">
+          <div class="gtwrap" data-more-wrap style="flex: none;">
+          <div class="gtabs" data-more-scroll>
               <button type="button" class="gt" data-tab="0" aria-pressed="true" style="color: var(--text);">
                 <img src="/media/XeroMain.webp" alt="">
                 <span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-weight: 600; font-size: .92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">StationXero</span><span style="font-size: .86em; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Main Rig</span></span>
@@ -33,6 +34,9 @@ import Shell from '../layouts/Shell.astro';
                 <img src="/media/Deck.webp" alt="">
                 <span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-weight: 600; font-size: .92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Other Devices</span><span style="font-size: .86em; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Deck, XPS, Pi</span></span>
               </button>
+          </div>
+            <button type="button" class="gtmore gtback" data-more-back hidden aria-label="Show previous devices"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>
+            <button type="button" class="gtmore" data-more-btn hidden aria-label="Show more devices"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></button>
           </div>
           <div class="gwrap">
             <div class="gp" data-pane="0">

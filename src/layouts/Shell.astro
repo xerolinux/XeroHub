@@ -63,12 +63,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body>
 <div class="root c-xero">
   <canvas class="fescanvas" data-festive-canvas aria-hidden="true" transition:persist="festive"></canvas>
-  <div class="bg" aria-hidden="true" transition:persist="bg">
-      <img class="fade on" data-bg="0" src="/media/bg-desktop.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12);">
-      <img class="fade" data-bg="1" src="/media/bg-xen.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12);">
-      <img class="fade" data-bg="2" src="/media/bg-toolkit.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12);">
-    <div class="bgtint"></div><div class="bgdim"></div><div class="grid"></div><div class="scan"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  </div>
+  <div class="bg" aria-hidden="true" transition:persist="bg"><i class="bgc"></i></div>
 
   <div class="frame" data-frame>
   <div class="stage" style="gap: max(12px, calc(1.8*var(--qh)));">
@@ -178,13 +173,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <footer class="ftr" transition:persist="ftr" style="position: relative; z-index: 1; padding: max(10px, calc(1.1*var(--qh))) max(16px, 1.4cqw); border-radius: 14px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); font-size: max(13px, calc(1.4*var(--qh))); color: var(--text2);">
     <span class="ring" aria-hidden="true"></span>
-    <span>XeroLinux · Powered by Arch Linux &amp; KDE Plasma</span>
+    <span class="fcred">XeroLinux · Powered by Arch Linux &amp; KDE Plasma</span>
     <span class="visits" title="Unique visits across xerolinux.xyz"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-visits-n>-</b> visits</span>
-    <span style="display: flex; align-items: center; gap: 14px;"><span style="font-family: 'JetBrains Mono', monospace;">Free to download · Quarterly releases</span><button type="button" class="themebtn fesbtn" data-festive-toggle hidden aria-pressed="false" aria-label="Festive decorations"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></button><button type="button" class="themebtn" data-theme-toggle popovertarget="theme-pop" aria-haspopup="listbox" aria-expanded="false">Theme</button><div id="theme-pop" class="tpop" popover role="listbox" aria-label="Site theme">{THEME_IDS.map((id) => <button type="button" role="option" aria-selected="false" data-theme-id={id}><span class="tsw" aria-hidden="true">{[THEMES[id].bg, THEMES[id].c1, THEMES[id].c2, THEMES[id].c3, THEMES[id].c1L].map((c) => <i style={`background:${c}`}></i>)}</span>{THEMES[id].name}</button>)}</div></span>
+    <span style="display: flex; align-items: center; gap: 14px;"><span class="ftag" style="font-family: 'JetBrains Mono', monospace;">Free to download · Quarterly releases</span><button type="button" class="themebtn fesbtn" data-festive-toggle hidden aria-pressed="false" aria-label="Festive decorations"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></button><button type="button" class="themebtn" data-theme-toggle popovertarget="theme-pop" aria-haspopup="listbox" aria-expanded="false">Theme</button><div id="theme-pop" class="tpop" popover role="listbox" aria-label="Site theme">{THEME_IDS.map((id) => <button type="button" role="option" aria-selected="false" data-theme-id={id}><span class="tsw" aria-hidden="true">{[THEMES[id].bg, THEMES[id].c1, THEMES[id].c2, THEMES[id].c3, THEMES[id].c1L].map((c) => <i style={`background:${c}`}></i>)}</span>{THEMES[id].name}</button>)}</div></span>
   </footer>
   </div>
   </div>
 </div>
+{current !== '/download/' && <a href="/download/" class="mdl" data-mdl data-off aria-hidden="true" tabindex="-1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Download XeroLinux</a>}
     <script>
       import '../scripts/site.ts';
       import '../scripts/term-loader.ts';

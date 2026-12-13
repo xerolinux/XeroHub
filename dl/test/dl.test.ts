@@ -99,20 +99,31 @@ describe('admin', () => {
 });
 
 describe('stats', () => {
-  it('reports release and all-time counts per edition, with CORS for the site only', async () => {
-    await adminPost('/admin/import', {
-      catalog: { std: [{ ...ENTRY, key: `std/${ENTRY.name}`, modified: 1788378373 }] },
-      counts: { std: { [ENTRY.name]: 171, 'xerolinux-2026.06-x86_64.iso': 873, 'notes.txt': 4 }, nvidia: { 'xerolinux-nvidia-2026.06-x86_64.iso': 500 } },
-    });
-    const r = await call('/stats', { headers: { origin: 'https://xerolinux.xyz' } });
-    expect(r.headers.get('access-control-allow-origin')).toBe('https://xerolinux.xyz');
-    expect(await r.json()).toEqual({
-      editions: { std: { file: ENTRY.name, version: '2026.09', size: ENTRY.size, date: 1788378373, md5: ENTRY.md5, sha1: ENTRY.sha1, sha256: ENTRY.sha256, release: 171, total: 1044 } },
-      allTime: 1544,
-      releaseTotal: 171,
-    });
+  const SITE = 'https://xerolinux.xyz';
+  const seed = () => adminPost('/admin/import', {
+    catalog: { std: [{ ...ENTRY, key: `std/${ENTRY.name}`, modified: 1788378373 }] },
+    counts: { std: { [ENTRY.name]: 171, 'xerolinux-2026.06-x86_64.iso': 873, 'notes.txt': 4 }, nvidia: { 'xerolinux-nvidia-2026.06-x86_64.iso': 500 } },
+  });
+  const file = { file: ENTRY.name, version: '2026.09', size: ENTRY.size, date: 1788378373, md5: ENTRY.md5, sha1: ENTRY.sha1, sha256: ENTRY.sha256 };
+
+  it('reports the current release per edition without download counts, with CORS for the site only', async () => {
+    await seed();
+    const r = await call('/stats', { headers: { origin: SITE } });
+    expect(r.headers.get('access-control-allow-origin')).toBe(SITE);
+    expect(await r.json()).toEqual({ editions: { std: file } });
     const other = await call('/stats', { headers: { origin: 'https://evil.example' } });
     expect(other.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
+  it('gives download counts only to a valid staff link, uncached', async () => {
+    await seed();
+    const t = (await (await call('/staff/link', { method: 'POST', ip: '9.9.9.9', headers: { origin: SITE, 'content-type': 'application/json' }, body: JSON.stringify({ key: 'test-staff-key' }) })).json<{ token: string }>()).token;
+    const r = await call(`/s/${t}/stats`, { headers: { origin: SITE } });
+    expect(r.headers.get('access-control-allow-origin')).toBe(SITE);
+    expect(r.headers.get('cache-control')).toBe('no-store');
+    expect(await r.json()).toEqual({ editions: { std: { ...file, release: 171, total: 1044 } }, allTime: 1544, releaseTotal: 171 });
+    expect((await call(`/s/${'0'.repeat(64)}/stats`)).status).toBe(404);
+    expect((await call(`/s/${t}/stats`, {}, { ...live, STAFF_KEY: 'rotated' })).status).toBe(404);
   });
 });
 
