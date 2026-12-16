@@ -10,7 +10,7 @@ import Shell from '../layouts/Shell.astro';
           </div>
           <div class="gintro" style="flex: none; font-size: .94em;">
             <p>Some people call me an <strong style="color: var(--text);">Arch</strong> &amp; <strong style="color: var(--text);">KDE Plasma</strong> shill, and I don't see the problem with that. I use what works for me, and <strong style="color: var(--text);">Arch</strong> has been great. Sure, there are issues, but none have been deal-breakers for my use case. I've tried other distros, but <strong style="color: var(--text);">Arch</strong> is the one I can easily adapt to and fix when problems arise. Just wanted to cover these facts before moving on with the Hardware &amp; Software I use...</p>
-            <p>Between here and back home in <strong style="color: var(--text);">Lebanon</strong>, I run 2 Desktops (one of which is an HTPC back home), 2 Laptops, a Mini PC, a Steam Deck, and a Raspberry Pi. Details on each below.</p>
+            <p>My setup is made up of 2 Desktops (one of which is an HTPC), 2 Laptops, a Mini PC, a Steam Deck, and a Raspberry Pi. Details on each below.</p>
           </div>
           <div class="gtwrap" data-more-wrap style="flex: none;">
           <div class="gtabs" data-more-scroll>
@@ -40,60 +40,69 @@ import Shell from '../layouts/Shell.astro';
           </div>
           <div class="gwrap">
             <div class="gp" data-pane="0">
-              <div class="gdet" style="gap: max(14px, 1.8cqw);">
+              <div class="gdet">
                 <button type="button" class="gzoom" data-lightbox="/media/XeroMain.webp" aria-label="Enlarge photo: StationXero desktop"><img class="gimg" src="/media/XeroMain.webp" alt="StationXero desktop"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
                 <div class="gtxt">
-                  <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 1.6em; color: var(--text);">StationXero</h3>
-                  <div class="kick" style="margin: 4px 0 12px; color: var(--accentL);">The Beast · Main Rig</div>
-                  <div class="chips" style="margin-bottom: 14px;"><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">GPU</b>RX 7800XT</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">CPU</b>Ryzen 9 5950X</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">RAM</b>32GB DDR4</span></div>
-                  <p>Main rig, the one I do all my <em>Development</em>, <em>Gaming</em> and other things on. It has an <code>RX 7800XT</code> and a <code>Ryzen 9 5950X</code> with a whopping <code>32GB DDR4@3200Mt/s</code> RAM. I think this machine still has a few years of reliable service left in it in this economy.</p>
+                  <h3>StationXero</h3>
+                  <div class="kick">The Beast · Main Rig</div>
+                  <div class="gspecs"><span class="gcard" data-spec="gpu"><b>GPU</b>RX 7800XT</span><span class="gcard" data-spec="cpu"><b>CPU</b>Ryzen 9 5950X</span><span class="gcard" data-spec="ram"><b>RAM</b>32GB DDR4</span></div>
+                  <div class="gcard gsay"><p>Main rig, the one I do all my <em>Development</em>, <em>Gaming</em> and other things on. It has an <code>RX 7800XT</code> and a <code>Ryzen 9 5950X</code> with a whopping <code>32GB DDR4@3200Mt/s</code> RAM. I think this machine still has a few years of reliable service left in it in this economy.</p></div>
                 </div>
               </div>
             </div>
             <div class="gp" data-pane="1" hidden>
-              <div class="gdet" style="gap: max(14px, 1.8cqw);">
+              <div class="gdet">
                 <button type="button" class="gzoom" data-lightbox="/media/XeroMini.webp" aria-label="Enlarge photo: XeroMini PC"><img class="gimg" loading="lazy" decoding="async" src="/media/XeroMini.webp" alt="XeroMini PC"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
                 <div class="gtxt">
-                  <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 1.6em; color: var(--text);">XeroMini</h3>
-                  <div class="kick" style="margin: 4px 0 12px; color: var(--accentL);">Mini Workstation</div>
-                  <div class="chips" style="margin-bottom: 14px;"><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">CPU</b>Ryzen 5 7530U</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">RAM</b>32GB</span></div>
-                  <p>This is my awesome Mini PC. It has <code>32GB RAM</code> after upgrade, with a <code>Ryzen 5 7530U</code>. That thing is not showing any signs of slowing down. It's a great little machine. It is my portable <strong style="color: var(--text);">XeroLinux</strong> project system, where I store all my files and I use it when I travel to work on the project.</p>
+                  <h3>XeroMini</h3>
+                  <div class="kick">Mini Workstation</div>
+                  <div class="gspecs"><span class="gcard" data-spec="cpu"><b>CPU</b>Ryzen 5 7530U</span><span class="gcard" data-spec="ram"><b>RAM</b>32GB</span></div>
+                  <div class="gcard gsay"><p>This is my awesome Mini PC. It has <code>32GB RAM</code> after upgrade, with a <code>Ryzen 5 7530U</code>. That thing is not showing any signs of slowing down. It's a great little machine. It is my portable <strong style="color: var(--text);">XeroLinux</strong> project system, where I store all my files and I use it when I travel to work on the project.</p></div>
                 </div>
               </div>
             </div>
             <div class="gp" data-pane="2" hidden>
-              <div class="gdet" style="gap: max(14px, 1.8cqw);">
+              <div class="gdet">
                 <button type="button" class="gzoom" data-lightbox="/media/XeroCosmic.webp" aria-label="Enlarge photo: Lenovo Thinkpad T14 Gen 1"><img class="gimg" loading="lazy" decoding="async" src="/media/XeroCosmic.webp" alt="Lenovo Thinkpad T14 Gen 1"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
                 <div class="gtxt">
-                  <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 1.6em; color: var(--text);">Lenovo Thinkpad T14 Gen 1</h3>
-                  <div class="kick" style="margin: 4px 0 12px; color: var(--accentL);">Laptop</div>
-                  <div class="chips" style="margin-bottom: 14px;"><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">CPU</b>Ryzen 5 PRO 4650U</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">RAM</b>16GB</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">SSD</b>1TB NVMe</span></div>
-                  <p>Used in the office, with <code>1Tb nVme</code>, a <code>Ryzen 5 PRO 4650U</code>, <code>16Gb RAM</code> and an iGPU. I mainly use this thing for testing <strong style="color: var(--text);">Cosmic Epoch</strong>. I love this D.E behind KDE, I think the devs are on to something great. It will never see <strong style="color: var(--text);">Windows</strong> mark my words. It's the most <strong style="color: var(--text);">Linux</strong> friendly laptop on the market today...</p>
+                  <h3>Lenovo Thinkpad T14 Gen 1</h3>
+                  <div class="kick">Laptop</div>
+                  <div class="gspecs"><span class="gcard" data-spec="cpu"><b>CPU</b>Ryzen 5 PRO 4650U</span><span class="gcard" data-spec="ram"><b>RAM</b>16GB</span><span class="gcard" data-spec="disk"><b>SSD</b>1TB NVMe</span></div>
+                  <div class="gcard gsay"><p>Used in the office, with <code>1Tb nVme</code>, a <code>Ryzen 5 PRO 4650U</code>, <code>16Gb RAM</code> and an iGPU. I mainly use this thing for testing <strong style="color: var(--text);">Cosmic Epoch</strong>. I love this D.E behind KDE, I think the devs are on to something great. It will never see <strong style="color: var(--text);">Windows</strong> mark my words. It's the most <strong style="color: var(--text);">Linux</strong> friendly laptop on the market today...</p></div>
                 </div>
               </div>
             </div>
             <div class="gp" data-pane="3" hidden>
-              <div class="gdet" style="gap: max(14px, 1.8cqw);">
-                <button type="button" class="gzoom" data-lightbox="/media/HTPC.webp" aria-label="Enlarge photo: The HTPC"><img class="gimg" loading="lazy" decoding="async" src="/media/HTPC.webp" alt="The HTPC"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
+              <div class="gdet">
+                <button type="button" class="gzoom" data-lightbox="/media/HTPC.webp" aria-label="Enlarge photo: The HTPC"><img class="gimg" loading="lazy" decoding="async" src="/media/HTPC.webp" alt="The HTPC" style="object-fit: contain; background: #000b25;"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
                 <div class="gtxt">
-                  <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 1.6em; color: var(--text);">The HTPC</h3>
-                  <div class="kick" style="margin: 4px 0 12px; color: var(--accentL);">Media Server</div>
-                  <div class="chips" style="margin-bottom: 14px;"><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">CPU</b>Core i7 6800K</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">GPU</b>GTX 1080</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">RAM</b>16GB</span><span class="chip" style="background: var(--soft);"><b style="color: var(--accentL);">Storage</b>~68TB</span></div>
-                  <p>Has a <code>Core-i7 6800K</code>, with a <code>GTX 1080</code> GPU, and <code>16GB RAM</code>. Being my HTPC, it has 14 Drives of various sizes totalling <code>~68TB</code> of storage. The only app installed on that thing is <a href="https://jellyfin.org" target="_blank" rel="noopener noreferrer" style="color: var(--accentL);">Jellyfin</a> as a <em>Flatpak</em>. It's currently running <strong style="color: var(--text);">XeroLinux</strong>.</p>
+                  <h3>The HTPC</h3>
+                  <div class="kick">Media Server</div>
+                  <div class="gspecs"><span class="gcard" data-spec="cpu"><b>CPU</b>Core i7 6800K</span><span class="gcard" data-spec="gpu"><b>GPU</b>GTX 1080</span><span class="gcard" data-spec="ram"><b>RAM</b>16GB</span><span class="gcard" data-spec="disk"><b>Storage</b>~68TB</span></div>
+                  <div class="gcard gsay"><p>Has a <code>Core-i7 6800K</code>, with a <code>GTX 1080</code> GPU, and <code>16GB RAM</code>. Being my HTPC, it has 14 Drives of various sizes totalling <code>~68TB</code> of storage. The only app installed on that thing is <a href="https://jellyfin.org" target="_blank" rel="noopener noreferrer" style="color: var(--accentL);">Jellyfin</a> as a <em>Flatpak</em>. It's currently running <strong style="color: var(--text);">XeroLinux</strong>.</p></div>
                 </div>
               </div>
             </div>
             <div class="gp" data-pane="4" hidden>
-              <div class="gdet" style="gap: max(14px, 1.8cqw);">
-                <button type="button" class="gzoom" data-lightbox="/media/Deck.webp" aria-label="Enlarge photo: Steam Deck"><img class="gimg" loading="lazy" decoding="async" src="/media/Deck.webp" alt="Steam Deck" style="aspect-ratio: 1088 / 483;"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
-                <div class="gtxt">
-                  <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 1.6em; color: var(--text);">Other Random Devices</h3>
-                  <div class="kick" style="margin: 4px 0 12px; color: var(--accentL);">Portable Workstation &amp; More</div>
-                  <div class="chips" style="margin-bottom: 14px;"><span class="chip" style="background: var(--soft);">Steam Deck</span><span class="chip" style="background: var(--soft);">Dell XPS 13</span><span class="chip" style="background: var(--soft);">Raspberry Pi 4</span></div>
-                  <p>A <strong style="color: var(--text);">Steam Deck</strong> which used to be my retro gaming console, but repurposed as portable Workstation with <strong style="color: var(--text);">XeroLinux</strong> installed on it. It's the perfect little compact on the go tool that just sits there quietly doing its thing.</p>
-                  <p>And last but not least, an old-ass <strong style="color: var(--text);">Dell-XPS</strong>, 13' Capacitive 4K Touch screen, with an <code>Intel Core i7 7600</code> and <code>16GB RAM</code>. That thing sits around, maybe try a few Distros on it every now and then.</p>
-                  <p>And as an honorable mention, a <strong style="color: var(--text);">Raspberry Pi 4</strong> <code>4GB</code> that is gathering dust as with many of my other unused devices. Maybe one day will find a good use for it lol.</p>
-                </div>
+              <div class="godd">
+                <article class="gdeck">
+                  <button type="button" class="gzoom" data-lightbox="/media/Deck.webp" aria-label="Enlarge photo: Steam Deck"><img class="gimg" loading="lazy" decoding="async" src="/media/Deck.webp" alt="Steam Deck"><span class="gzbadge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></button>
+                  <div>
+                    <h3>Steam Deck</h3>
+                    <div class="kick">Portable Workstation</div>
+                    <p>A <strong style="color: var(--text);">Steam Deck</strong> which used to be my retro gaming console, but repurposed as portable Workstation with <strong style="color: var(--text);">XeroLinux</strong> installed on it. It's the perfect little compact on the go tool that just sits there quietly doing its thing.</p>
+                  </div>
+                </article>
+                <article class="gcard">
+                  <h3>Dell XPS 13</h3>
+                  <div class="kick">Distro Tester</div>
+                  <p>An old-ass <strong style="color: var(--text);">Dell-XPS</strong>, 13' Capacitive 4K Touch screen, with an <code>Intel Core i7 7600</code> and <code>16GB RAM</code>. That thing sits around, maybe try a few Distros on it every now and then.</p>
+                </article>
+                <article class="gcard">
+                  <h3>Raspberry Pi 4</h3>
+                  <div class="kick">Honorable Mention</div>
+                  <p>A <strong style="color: var(--text);">Raspberry Pi 4</strong> <code>4GB</code> that is gathering dust as with many of my other unused devices. Maybe one day will find a good use for it lol.</p>
+                </article>
               </div>
             </div>
           </div>
