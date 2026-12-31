@@ -13,7 +13,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.5",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
@@ -21,6 +21,8 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
